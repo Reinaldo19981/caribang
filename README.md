@@ -1,10 +1,11 @@
 # Caribang
 
-Lokale site: WordPress als headless CMS, Astro als frontend.
-Local site: WordPress as a headless CMS, Astro as the frontend.
+Public site: the TanStack Start app in `frontend`.
+Publieke site: de TanStack Start-app in `frontend`.
 
-WordPress: http://localhost:8080
-Astro: http://localhost:4321
+Local WordPress (optional, not used by the public site): http://localhost:8080
+Lokale WordPress (optioneel, niet gebruikt door de publieke site): http://localhost:8080
+Frontend: http://localhost:5173
 
 De wachtwoorden in Docker zijn lokale standaardwaarden. Zet deze stack niet op het internet.
 The Docker passwords are local defaults. Do not expose this stack on the internet.
@@ -26,35 +27,33 @@ Gegevens blijven in de volumes `db_data` (MariaDB) en `wp_data` (WordPress-besta
 `docker compose down` stopt de containers en laat de volumes staan.
 `docker compose down -v` verwijdert de volumes ook.
 
-### Astro starten
+### Frontend starten
 
-Node.js 22.23.4 of nieuwer.
+Node.js 22.
 
 ```bash
 cd frontend
-cp .env.example .env
 npm install
 npm run dev
 ```
 
-Open http://localhost:4321.
+Open http://localhost:5173.
 
-`npm run dev` leest WordPress bij elk verzoek. `npm run build` leest het één keer tijdens de build. Zonder gepubliceerde berichten slaagt de build alsnog en blijft de Verhalen-sectie weg.
+`npm run build` bouwt de app met Vite. Nitro’s Netlify-preset schrijft de publiceerbare map `dist` en de serverfunctie.
 
 ### Omgevingsvariabelen
 
-- `WP_URL` in `frontend/.env` — basis-URL van WordPress, zonder slash aan het eind. De app gebruikt `http://localhost:8080` als de variabele ontbreekt. Verplicht zodra WordPress op een andere URL draait.
-- `WORDPRESS_PORT` — hostpoort, standaard `8080`, alleen op localhost.
+- `WORDPRESS_PORT` — hostpoort, standaard `8080`, alleen op localhost. De publieke frontend leest deze URL niet.
 - `MYSQL_DATABASE` — standaard `wordpress`.
 - `MYSQL_USER` — standaard `wordpress`.
 - `MYSQL_PASSWORD` — standaard `wordpress`.
 - `MYSQL_ROOT_PASSWORD` — standaard `wordpressroot`.
 
-De MySQL-variabelen en `WORDPRESS_PORT` zijn optioneel. Wijzig je de poort, zet dan dezelfde oorsprong in `WP_URL`.
+De MySQL-variabelen en `WORDPRESS_PORT` zijn optioneel.
 
 ### Permalinks en de REST API (eenmalig)
 
-De frontend vraagt `WP_URL/wp-json/wp/v2/posts` op.
+Dit geldt alleen voor de lokale WordPress-installatie. De publieke site leest de REST API niet.
 
 Doe dit één keer na de installatie:
 
@@ -67,7 +66,7 @@ Opslaan ververst de rewrite-regels. Bij “Gewoon” kan `/wp-json/` een 404 gev
 
 ### Netlify
 
-`netlify.toml` bouwt de map `frontend` met Node.js 22 en publiceert de Astro-build (`dist`).
+`netlify.toml` bouwt de map `frontend` met Node.js 22 (`npm run build`) en publiceert `dist`. Nitro levert daarbij de Netlify-serverfunctie.
 
 1. Ga naar https://app.netlify.com en log in.
 2. Kies **Add new project** → **Import an existing project**.
@@ -75,11 +74,9 @@ Opslaan ververst de rewrite-regels. Bij “Gewoon” kan `/wp-json/` een 404 gev
 4. Zet de productiebranch op **main**. Netlify leest `netlify.toml`. Laat deze waarden staan:
    - Base directory: `frontend`
    - Build command: `npm run build`
-   - Publish directory: `dist` (de Astro-map `frontend/dist`; paden in het bestand zijn relatief aan de base directory)
-   - Node.js: `22` (`NODE_VERSION`; de nieuwste 22.x, de app vraagt 22.23.4 of nieuwer)
-5. Zet de variabele `WP_URL` vóór de eerste deploy. In de import-wizard, of daarna via **Project configuration → Environment variables → Add a variable**. Sleutel: `WP_URL`. Waarde: de basis-URL van WordPress, zonder slash aan het eind. Netlify moet dat adres tijdens de build kunnen bereiken. `http://localhost:8080` werkt alleen op je eigen machine.
-6. Deploy de site. Netlify geeft het site-adres; deze repo legt er geen vast.
-7. Na een nieuw WordPress-bericht start je een nieuwe deploy. De statische build legt berichten vast op het moment van bouwen. Zonder berichten slaagt de deploy alsnog en toont de homepage de Verhalen-sectie niet.
+   - Publish directory: `dist` (relatief aan de base directory `frontend`)
+   - Node.js: `22`
+5. Deploy de site. Netlify geeft het site-adres; deze repo legt er geen vast.
 
 ## English
 
@@ -98,35 +95,33 @@ Data stays in the `db_data` volume (MariaDB) and the `wp_data` volume (WordPress
 `docker compose down` stops the containers and keeps the volumes.
 `docker compose down -v` deletes the volumes too.
 
-### Start Astro
+### Start the frontend
 
-Node.js 22.23.4 or newer.
+Node.js 22.
 
 ```bash
 cd frontend
-cp .env.example .env
 npm install
 npm run dev
 ```
 
-Open http://localhost:4321.
+Open http://localhost:5173.
 
-`npm run dev` reads WordPress on each request. `npm run build` reads it once at build time. With no published posts, the build still succeeds and the stories section is left off the homepage.
+`npm run build` builds the app with Vite. Nitro’s Netlify preset writes the publishable `dist` directory and the server function.
 
 ### Environment variables
 
-- `WP_URL` in `frontend/.env` — WordPress base URL, no trailing slash. The app uses `http://localhost:8080` when the variable is unset. Required once WordPress is on another URL.
-- `WORDPRESS_PORT` — host port, default `8080`, bound to localhost only.
+- `WORDPRESS_PORT` — host port, default `8080`, bound to localhost only. The public frontend does not read this URL.
 - `MYSQL_DATABASE` — default `wordpress`.
 - `MYSQL_USER` — default `wordpress`.
 - `MYSQL_PASSWORD` — default `wordpress`.
 - `MYSQL_ROOT_PASSWORD` — default `wordpressroot`.
 
-The MySQL variables and `WORDPRESS_PORT` are optional. If you change the port, set the same origin in `WP_URL`.
+The MySQL variables and `WORDPRESS_PORT` are optional.
 
 ### Permalinks and the REST API (one time)
 
-The frontend requests `WP_URL/wp-json/wp/v2/posts`.
+This applies only to the local WordPress install. The public site does not read the REST API.
 
 Do this once after installation:
 
@@ -139,7 +134,7 @@ Saving flushes rewrite rules. With “Plain”, `/wp-json/` can 404. The choice 
 
 ### Netlify
 
-`netlify.toml` builds the `frontend` directory with Node.js 22 and publishes the Astro build (`dist`).
+`netlify.toml` builds the `frontend` directory with Node.js 22 (`npm run build`) and publishes `dist`. Nitro also emits the Netlify server function.
 
 1. Open https://app.netlify.com and log in.
 2. Choose **Add new project** → **Import an existing project**.
@@ -147,8 +142,6 @@ Saving flushes rewrite rules. With “Plain”, `/wp-json/` can 404. The choice 
 4. Set the production branch to **main**. Netlify reads `netlify.toml`. Leave these values:
    - Base directory: `frontend`
    - Build command: `npm run build`
-   - Publish directory: `dist` (Astro’s `frontend/dist`; paths in the file are relative to the base directory)
-   - Node.js: `22` (`NODE_VERSION`; the latest 22.x, and the app requires 22.23.4 or newer)
-5. Set `WP_URL` before the first deploy. In the import wizard, or afterwards under **Project configuration → Environment variables → Add a variable**. Key: `WP_URL`. Value: the WordPress base URL, with no trailing slash. Netlify must be able to reach that address during the build. `http://localhost:8080` only works on your own machine.
-6. Deploy the site. Netlify assigns the site address; this repo does not set one.
-7. After you publish a new WordPress post, start a new deploy. The static build snapshots posts at build time. With no posts, the deploy still succeeds and the homepage leaves out the stories section.
+   - Publish directory: `dist` (relative to the `frontend` base directory)
+   - Node.js: `22`
+5. Deploy the site. Netlify assigns the site address; this repo does not set one.

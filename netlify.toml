@@ -1,5 +1,5 @@
 # Paths are relative to the base directory.
-# Astro 7 needs Node.js >= 22.23.4. "22" installs the latest 22.x.
+# The frontend is TanStack Start. Nitro's Netlify preset publishes `dist`.
 [build]
   base = "frontend"
   command = "npm run build"
@@ -7,3 +7,4 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  NPM_FLAGS = "--legacy-peer-deps"
