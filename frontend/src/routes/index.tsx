@@ -254,10 +254,11 @@ function Index() {
   );
 }
 
-// Placed on the stylised map: both islands sit just north of the South American coast.
+// Stylised map coordinates (viewBox 1259×477). Aruba is the western island
+// just north of the South American coast; Curaçao is the island to its east.
 const globeMarkers = [
-  { id: "aruba", x: 355, y: 200, label: "Aruba, 27 Dec", emoji: "1f1e6-1f1fc" },
-  { id: "curacao", x: 403, y: 210, label: "Curaçao, 19 Dec", emoji: "1f1e8-1f1fc", below: true },
+  { id: "aruba", x: 338, y: 212, label: "Aruba, 27 Dec", emoji: "1f1e6-1f1fc" },
+  { id: "curacao", x: 363, y: 207, label: "Curaçao, 19 Dec", emoji: "1f1e8-1f1fc", below: true },
 ];
 
 const festivalFrames = [
