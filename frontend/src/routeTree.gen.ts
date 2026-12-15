@@ -11,11 +11,17 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AmsterdamRouteImport } from './routes/amsterdam'
+import { Route as ArubaRouteImport } from './routes/aruba'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as EventsRouteImport } from './routes/events'
+import { Route as CuracaoRouteImport } from './routes/curacao'
+import { Route as DenHaagRouteImport } from './routes/den-haag'
 import { Route as FlavorsRouteImport } from './routes/flavors'
 import { Route as MediaRouteImport } from './routes/media'
+import { Route as RotterdamRouteImport } from './routes/rotterdam'
 import { Route as StoryRouteImport } from './routes/story'
+import { Route as EventsIndexRouteImport } from './routes/events/index'
+import { Route as EventsSlugRouteImport } from './routes/events/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -27,14 +33,29 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AmsterdamRoute = AmsterdamRouteImport.update({
+  id: '/amsterdam',
+  path: '/amsterdam',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArubaRoute = ArubaRouteImport.update({
+  id: '/aruba',
+  path: '/aruba',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EventsRoute = EventsRouteImport.update({
-  id: '/events',
-  path: '/events',
+const CuracaoRoute = CuracaoRouteImport.update({
+  id: '/curacao',
+  path: '/curacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DenHaagRoute = DenHaagRouteImport.update({
+  id: '/den-haag',
+  path: '/den-haag',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FlavorsRoute = FlavorsRouteImport.update({
@@ -47,65 +68,135 @@ const MediaRoute = MediaRouteImport.update({
   path: '/media',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RotterdamRoute = RotterdamRouteImport.update({
+  id: '/rotterdam',
+  path: '/rotterdam',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StoryRoute = StoryRouteImport.update({
   id: '/story',
   path: '/story',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsIndexRoute = EventsIndexRouteImport.update({
+  id: '/events/',
+  path: '/events/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsSlugRoute = EventsSlugRouteImport.update({
+  id: '/events/$slug',
+  path: '/events/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/amsterdam': typeof AmsterdamRoute
+  '/aruba': typeof ArubaRoute
   '/contact': typeof ContactRoute
-  '/events': typeof EventsRoute
+  '/curacao': typeof CuracaoRoute
+  '/den-haag': typeof DenHaagRoute
   '/flavors': typeof FlavorsRoute
   '/media': typeof MediaRoute
+  '/rotterdam': typeof RotterdamRoute
   '/story': typeof StoryRoute
+  '/events/$slug': typeof EventsSlugRoute
+  '/events/': typeof EventsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/amsterdam': typeof AmsterdamRoute
+  '/aruba': typeof ArubaRoute
   '/contact': typeof ContactRoute
-  '/events': typeof EventsRoute
+  '/curacao': typeof CuracaoRoute
+  '/den-haag': typeof DenHaagRoute
   '/flavors': typeof FlavorsRoute
   '/media': typeof MediaRoute
+  '/rotterdam': typeof RotterdamRoute
   '/story': typeof StoryRoute
+  '/events/$slug': typeof EventsSlugRoute
+  '/events': typeof EventsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/amsterdam': typeof AmsterdamRoute
+  '/aruba': typeof ArubaRoute
   '/contact': typeof ContactRoute
-  '/events': typeof EventsRoute
+  '/curacao': typeof CuracaoRoute
+  '/den-haag': typeof DenHaagRoute
   '/flavors': typeof FlavorsRoute
   '/media': typeof MediaRoute
+  '/rotterdam': typeof RotterdamRoute
   '/story': typeof StoryRoute
+  '/events/$slug': typeof EventsSlugRoute
+  '/events/': typeof EventsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/about' | '/contact' | '/events' | '/flavors' | '/media' | '/story'
+    | '/'
+    | '/about'
+    | '/amsterdam'
+    | '/aruba'
+    | '/contact'
+    | '/curacao'
+    | '/den-haag'
+    | '/flavors'
+    | '/media'
+    | '/rotterdam'
+    | '/story'
+    | '/events/$slug'
+    | '/events/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/contact' | '/events' | '/flavors' | '/media' | '/story'
+  to:
+    | '/'
+    | '/about'
+    | '/amsterdam'
+    | '/aruba'
+    | '/contact'
+    | '/curacao'
+    | '/den-haag'
+    | '/flavors'
+    | '/media'
+    | '/rotterdam'
+    | '/story'
+    | '/events/$slug'
+    | '/events'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/amsterdam'
+    | '/aruba'
     | '/contact'
-    | '/events'
+    | '/curacao'
+    | '/den-haag'
     | '/flavors'
     | '/media'
+    | '/rotterdam'
     | '/story'
+    | '/events/$slug'
+    | '/events/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AmsterdamRoute: typeof AmsterdamRoute
+  ArubaRoute: typeof ArubaRoute
   ContactRoute: typeof ContactRoute
-  EventsRoute: typeof EventsRoute
+  CuracaoRoute: typeof CuracaoRoute
+  DenHaagRoute: typeof DenHaagRoute
   FlavorsRoute: typeof FlavorsRoute
   MediaRoute: typeof MediaRoute
+  RotterdamRoute: typeof RotterdamRoute
   StoryRoute: typeof StoryRoute
+  EventsSlugRoute: typeof EventsSlugRoute
+  EventsIndexRoute: typeof EventsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -124,6 +215,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/amsterdam': {
+      id: '/amsterdam'
+      path: '/amsterdam'
+      fullPath: '/amsterdam'
+      preLoaderRoute: typeof AmsterdamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aruba': {
+      id: '/aruba'
+      path: '/aruba'
+      fullPath: '/aruba'
+      preLoaderRoute: typeof ArubaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -131,11 +236,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/events': {
-      id: '/events'
-      path: '/events'
-      fullPath: '/events'
-      preLoaderRoute: typeof EventsRouteImport
+    '/curacao': {
+      id: '/curacao'
+      path: '/curacao'
+      fullPath: '/curacao'
+      preLoaderRoute: typeof CuracaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/den-haag': {
+      id: '/den-haag'
+      path: '/den-haag'
+      fullPath: '/den-haag'
+      preLoaderRoute: typeof DenHaagRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/flavors': {
@@ -152,11 +264,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MediaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rotterdam': {
+      id: '/rotterdam'
+      path: '/rotterdam'
+      fullPath: '/rotterdam'
+      preLoaderRoute: typeof RotterdamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/story': {
       id: '/story'
       path: '/story'
       fullPath: '/story'
       preLoaderRoute: typeof StoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events/': {
+      id: '/events/'
+      path: '/events'
+      fullPath: '/events/'
+      preLoaderRoute: typeof EventsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events/$slug': {
+      id: '/events/$slug'
+      path: '/events/$slug'
+      fullPath: '/events/$slug'
+      preLoaderRoute: typeof EventsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -165,11 +298,17 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AmsterdamRoute: AmsterdamRoute,
+  ArubaRoute: ArubaRoute,
   ContactRoute: ContactRoute,
-  EventsRoute: EventsRoute,
+  CuracaoRoute: CuracaoRoute,
+  DenHaagRoute: DenHaagRoute,
   FlavorsRoute: FlavorsRoute,
   MediaRoute: MediaRoute,
+  RotterdamRoute: RotterdamRoute,
   StoryRoute: StoryRoute,
+  EventsSlugRoute: EventsSlugRoute,
+  EventsIndexRoute: EventsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
