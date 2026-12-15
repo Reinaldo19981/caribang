@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { DesignCredit } from "@/components/DesignCredit";
 import logoWit from "@/assets/caribang-woordmerk-wit.png.asset.json";
 import { SocialTooltip } from "@/components/ui/social-media";
 import { socialItems } from "@/lib/social-links";
@@ -37,6 +38,7 @@ export function CaribangPageLayout({ title, description, children }: CaribangPag
         <p className="mt-12 font-display text-2xl text-cream md:text-3xl">Follow us</p>
         <SocialTooltip className="mt-5 justify-center gap-3" items={socialItems} />
         <p className="mt-6 text-sm text-cream/60">© 2026 Caribang</p>
+        <DesignCredit />
       </footer>
     </div>
   );

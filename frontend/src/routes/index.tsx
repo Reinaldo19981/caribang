@@ -32,6 +32,7 @@ import festival2 from "@/assets/caribang-festival-2.jpg.asset.json";
 import festival3 from "@/assets/caribang-festival-3.jpg.asset.json";
 import festival4 from "@/assets/caribang-festival-4.jpg.asset.json";
 import { SocialTooltip } from "@/components/ui/social-media";
+import { DesignCredit } from "@/components/DesignCredit";
 import { socialItems } from "@/lib/social-links";
 import { pageSeo } from "@/lib/seo";
 import partnerEA from "@/assets/partner-e-logo.webp.asset.json";
@@ -237,17 +238,7 @@ function Index() {
           </p>
           <SocialTooltip className="mt-5 gap-3" items={socialItems} />
           <p className="mt-6 text-sm opacity-60">© 2026 Caribang</p>
-          <p className="mt-1 text-sm opacity-60">
-            Design by:{" "}
-            <a
-              className="underline underline-offset-2"
-              href="https://studiocreativo.nl"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Studio Creativo
-            </a>
-          </p>
+          <DesignCredit />
         </footer>
       </div>
     </MotionConfig>
