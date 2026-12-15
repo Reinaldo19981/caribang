@@ -1,26 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Instagram, Mail } from "lucide-react";
 import { CaribangPageLayout } from "@/components/CaribangPageLayout";
+import { pageSeo } from "@/lib/seo";
 
 const description =
   "For any questions or uncertainties, contact us via DM on Instagram @caribang or send an email to info@caribang.com.";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact us | Caribang" },
-      { name: "description", content: description },
-      { property: "og:title", content: "Contact us | Caribang" },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://caribang.com/social-image.png" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Caribang" },
-      { name: "twitter:image", content: "https://caribang.com/social-image.png" },
-    ],
-  }),
+  head: () => pageSeo("Contact us | Caribang", description, "/contact"),
   component: ContactPage,
 });
 

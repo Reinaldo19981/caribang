@@ -1,26 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CaribangPageLayout } from "@/components/CaribangPageLayout";
+import { pageSeo } from "@/lib/seo";
 import festivalImage from "@/assets/caribang-festival-1.jpg.asset.json";
 
 const description =
   "Caribang, Caribbean Bangers, is a dynamic music platform that showcases Caribbean club genres through digital content, live events, and cultural storytelling. We connect global audiences with the energy, rhythm, and innovation of Caribbean music.";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Caribang | Caribbean music and culture" },
-      { name: "description", content: description },
-      { property: "og:title", content: "About Caribang | Caribbean music and culture" },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://caribang.com/social-image.png" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Caribang" },
-      { name: "twitter:image", content: "https://caribang.com/social-image.png" },
-    ],
-  }),
+  head: () => pageSeo("About Caribang | Caribbean music and culture", description, "/about"),
   component: AboutPage,
 });
 

@@ -2,25 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CaribangPageLayout } from "@/components/CaribangPageLayout";
 import { EventCard } from "@/components/ui/event-card";
 import { caribangEvents } from "@/lib/caribang-events";
+import { pageSeo } from "@/lib/seo";
 
 const description = "Discover the next Caribang events in Curaçao and Aruba, with official tickets, venues and times.";
 
 export const Route = createFileRoute("/events")({
-  head: () => ({
-    meta: [
-      { title: "Upcoming events | Caribang" },
-      { name: "description", content: description },
-      { property: "og:title", content: "Upcoming events | Caribang" },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://caribang.com/social-image.png" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Caribang" },
-      { name: "twitter:image", content: "https://caribang.com/social-image.png" },
-    ],
-  }),
+  head: () => pageSeo("Upcoming events | Caribang", description, "/events"),
   component: EventsPage,
 });
 

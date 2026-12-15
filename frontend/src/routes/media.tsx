@@ -2,25 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { CaribangPageLayout } from "@/components/CaribangPageLayout";
 import { caribangLiveSets } from "@/lib/caribang-media";
+import { pageSeo } from "@/lib/seo";
 
 const description = "Watch Essovilla live DJ sets from Caribang events, Aruba's Carnival and Caribang Worldwide.";
 
 export const Route = createFileRoute("/media")({
-  head: () => ({
-    meta: [
-      { title: "Live sets and media | Caribang" },
-      { name: "description", content: description },
-      { property: "og:title", content: "Live sets and media | Caribang" },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://caribang.com/social-image.png" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Caribang" },
-      { name: "twitter:image", content: "https://caribang.com/social-image.png" },
-    ],
-  }),
+  head: () => pageSeo("Live sets and media | Caribang", description, "/media"),
   component: MediaPage,
 });
 

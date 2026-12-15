@@ -33,6 +33,7 @@ import festival3 from "@/assets/caribang-festival-3.jpg.asset.json";
 import festival4 from "@/assets/caribang-festival-4.jpg.asset.json";
 import { SocialTooltip } from "@/components/ui/social-media";
 import { socialItems } from "@/lib/social-links";
+import { pageSeo } from "@/lib/seo";
 import partnerEA from "@/assets/partner-e-logo.webp.asset.json";
 const retailerLogos = [
   { name: "Amsterdam Dance Event", src: adeA.url },
@@ -47,28 +48,12 @@ const retailerLogos = [
   { name: "Partner logo", src: partnerEA.url },
 ] as const;
 
+const homeTitle = "Caribang | Caribbean Music & Events";
+const homeDescription =
+  "Discover Caribang events around the globe, explore past editions and get tickets for upcoming shows.";
+
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Caribang | Caribbean Music & Events" },
-      {
-        name: "description",
-        content: "Discover Caribang events around the globe, explore past editions and get tickets for upcoming shows.",
-      },
-      { property: "og:title", content: "Caribang | Caribbean Music & Events" },
-      {
-        property: "og:description",
-        content: "Discover Caribang events around the globe, explore past editions and get tickets for upcoming shows.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://caribang.com/social-image.png" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Caribang" },
-      { name: "twitter:image", content: "https://caribang.com/social-image.png" },
-    ],
-  }),
+  head: () => pageSeo(homeTitle, homeDescription, "/"),
   component: Index,
 });
 
@@ -107,6 +92,7 @@ function Index() {
   return (
     <MotionConfig reducedMotion="user">
       <div ref={motionRef} className="caribang-motion min-h-screen bg-background text-foreground">
+        <h1 className="sr-only">{homeTitle}</h1>
         <div className="bg-immersive-plain">
           <section
             id="top"
@@ -118,9 +104,9 @@ function Index() {
 
         <section id="events" aria-labelledby="events-heading" className="section-space bg-immersive px-6 text-cream">
           <div className="content-shell">
-            <h1 id="events-heading" className="section-heading text-center font-display font-extrabold!">
+            <h2 id="events-heading" className="section-heading text-center font-display font-extrabold!">
               Upcoming events
-            </h1>
+            </h2>
             <div className="mt-8 grid gap-7 md:mt-12 md:grid-cols-2 md:gap-10 md:justify-items-center">
               {caribangEvents.map((event) => (
                 <EventCard key={event.title} {...event} />
