@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { MotionConfig, motion } from "framer-motion";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { WordReveal, ease, once, useFinePointer } from "@/components/motion-kit";
@@ -22,7 +22,7 @@ import danceFloorImage from "@/assets/caribang-dance-floor.jpg.asset.json";
 import festivalMomentImage from "@/assets/caribang-dj-moment.jpg.asset.json";
 import { caribangPastEvents } from "@/lib/caribang-past-events";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, BadgeCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck } from "lucide-react";
 import { EventGlobe } from "@/components/ui/event-globe";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { ReelVideo } from "@/components/ReelVideo";
@@ -33,6 +33,7 @@ import festival3 from "@/assets/caribang-festival-3.jpg.asset.json";
 import festival4 from "@/assets/caribang-festival-4.jpg.asset.json";
 import { SocialTooltip } from "@/components/ui/social-media";
 import { DesignCredit } from "@/components/DesignCredit";
+import { FooterLinks } from "@/components/FooterLinks";
 import { socialItems } from "@/lib/social-links";
 import { pageSeo } from "@/lib/seo";
 import partnerEA from "@/assets/partner-e-logo.webp.asset.json";
@@ -49,9 +50,9 @@ const retailerLogos = [
   { name: "Partner logo", src: partnerEA.url },
 ] as const;
 
-const homeTitle = "Caribang | Caribbean Music & Events";
+const homeTitle = "Caribang | Caribbean Music & Events in Europe and the Caribbean";
 const homeDescription =
-  "Discover Caribang events around the globe, explore past editions and get tickets for upcoming shows.";
+  "Experience Caribang in Amsterdam, Rotterdam, The Hague, Aruba and Curaçao. Discover Caribbean music festivals, unforgettable parties and upcoming events.";
 
 export const Route = createFileRoute("/")({
   head: () => pageSeo(homeTitle, homeDescription, "/"),
@@ -59,6 +60,17 @@ export const Route = createFileRoute("/")({
 });
 
 const dropTilts = [-6, 4, -3, 5];
+
+function StoryLink({ to, children }: { to: "/aruba" | "/curacao" | "/amsterdam" | "/rotterdam" | "/den-haag"; children: string }) {
+  return (
+    <Link
+      to={to}
+      className="font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+    >
+      {children}
+    </Link>
+  );
+}
 
 const storyCards = [
   {
@@ -113,6 +125,15 @@ function Index() {
                 <EventCard key={event.title} {...event} />
               ))}
             </div>
+            <p className="mt-8 text-center md:mt-10">
+              <Link
+                to="/events"
+                className="inline-flex items-center gap-2 rounded-full text-sm font-semibold text-cream/80 transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
+              >
+                Event details and previous events
+                <ArrowRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+              </Link>
+            </p>
           </div>
         </section>
 
@@ -160,9 +181,16 @@ function Index() {
             >
               <h2 className="section-heading font-display">Our Story</h2>
               <div className="contents md:flex md:items-center md:gap-6">
-                <p className="max-w-sm text-[15px] text-white md:text-base">
-                  Caribbean music, big stages and one island family. From Aruba and Curaçao to Amsterdam.
-                </p>
+                <div className="max-w-md">
+                  <p className="font-display text-xl text-white md:text-2xl">One Caribbean Family. Worldwide.</p>
+                  <p className="mt-3 text-[15px] text-white/80 md:text-base">
+                    From the islands of <StoryLink to="/aruba">Aruba</StoryLink> and{" "}
+                    <StoryLink to="/curacao">Curaçao</StoryLink> to the cities of{" "}
+                    <StoryLink to="/amsterdam">Amsterdam</StoryLink>, <StoryLink to="/rotterdam">Rotterdam</StoryLink>{" "}
+                    and <StoryLink to="/den-haag">The Hague</StoryLink>, Caribang brings Caribbean music, culture and
+                    people together across borders.
+                  </p>
+                </div>
                 <img
                   src={palmWit.url}
                   alt=""
@@ -237,6 +265,7 @@ function Index() {
             Follow us
           </p>
           <SocialTooltip className="mt-5 gap-3" items={socialItems} />
+          <FooterLinks />
           <p className="mt-6 text-sm opacity-60">© 2026 Caribang</p>
           <DesignCredit />
         </footer>

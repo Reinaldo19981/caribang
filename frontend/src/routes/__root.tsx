@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -11,6 +12,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { SiteHeader } from "@/components/SiteHeader";
+import { langForPath } from "@/lib/seo";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -101,8 +103,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // Dutch city pages declare lang="nl"; everything else is English.
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={langForPath(pathname)} suppressHydrationWarning>
       <head>
         <HeadContent />
         {/* kk-embed-inline: runs before React, so the preview failsafe works even if hydration stalls */}
