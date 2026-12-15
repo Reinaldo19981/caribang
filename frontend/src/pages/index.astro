@@ -8,108 +8,158 @@ import {
 } from "../lib/wordpress";
 
 const result = await getPosts(6);
-const description =
-	"Keda Keto is a keto food brand. Clear plates, bright flavor, and a short list of ingredients.";
+const description = "Discover Caribang events around the Caribbean and Amsterdam.";
+const festivalTickets =
+	"https://www.eventbrite.nl/e/caribang-festival-2026-tickets-2003819359646";
+const curacaoTickets = "https://theeventoapp.com/@caribang/caribang-curacao";
 
-const featured = [
+const upcoming = [
 	{
-		name: "Lemon avocado",
-		line: "Ripe avocado, lemon, salt, and olive oil.",
-		image: "/images/plate-avocado.jpg",
-		alt: "Avocado halves with lemon and olive oil on a dark plate",
+		name: "Caribang Curaçao",
+		line: "19 December 2026, Skondi, Curaçao",
+		image: "/caribang/event-curacao.png",
+		alt: "Caribang Curaçao official event artwork",
+		href: curacaoTickets,
 	},
 	{
-		name: "Herb eggs",
-		line: "Eggs, soft herbs, and plenty of pepper.",
-		image: "/images/plate-eggs.jpg",
-		alt: "Herb eggs with pepper on a dark plate",
+		name: "Caribang Festival Aruba",
+		line: "27 December 2026, Mainstreet, Aruba",
+		image: "/caribang/event-aruba.png",
+		alt: "Caribang Festival Aruba official event artwork",
+		href: festivalTickets,
 	},
 ];
 
-const notes = [
+const partners = [
+	["/caribang/partner-ade.png", "ADE"],
+	["/caribang/partner-vunzige.png", "Vunzige Deuntjes"],
+	["/caribang/partner-paradiso.png", "Paradiso"],
+	["/caribang/partner-basshall.png", "Basshall"],
+	["/caribang/partner-thalia.png", "Villa Thalia"],
+	["/caribang/partner-voltage.png", "Voltage"],
+	["/caribang/partner-paard.png", "Paard"],
+	["/caribang/partner-bitterzoet.png", "Bitterzoet"],
+	["/caribang/partner-maassilo.png", "Maassilo"],
+	["/caribang/partner-e.webp", "Elite"],
+];
+
+const story = [
 	{
-		name: "Fat first",
-		line: "Olive oil, avocado, eggs, and butter do the heavy lifting.",
-		image: "/images/plate-avocado.jpg",
-		alt: "Avocado with lemon",
+		name: "Island roots",
+		line: "Caribbean sounds and island energy are at the heart of every Caribang celebration.",
+		image: "/caribang/stage.jpg",
+		alt: "Stage lights at a Caribang night",
 	},
 	{
-		name: "Vegetables in the middle",
-		line: "Leaves and citrus sit between the fat and the fruit.",
-		image: "/images/plate-greens.jpg",
-		alt: "Greens with orange",
+		name: "One island family",
+		line: "From Aruba and Curaçao to Amsterdam, Caribang brings people together through music.",
+		image: "/caribang/crowd.jpg",
+		alt: "Crowd at a Caribang event",
 	},
 	{
-		name: "A short list",
-		line: "If it needs a paragraph of ingredients, it does not go on the plate.",
-		image: "/images/plate-eggs.jpg",
-		alt: "Eggs with herbs",
+		name: "Made for the dance floor",
+		line: "Latin, urban and Caribbean rhythms keep the energy moving all night.",
+		image: "/caribang/dance.jpg",
+		alt: "Friends at the front of the Caribang dance floor",
 	},
 	{
-		name: "Bright flavor",
-		line: "Lemon, herbs, and a few berries. That is the brightness.",
-		image: "/images/plate-berries.jpg",
-		alt: "Cream with a few berries",
+		name: "Moments to remember",
+		line: "Big stages, bright lights and shared moments. This is the Caribang experience.",
+		image: "/caribang/dj.jpg",
+		alt: "A DJ moment at Caribang",
 	},
 ];
 
-const plates = [
-	...featured,
+const past = [
 	{
-		name: "Citrus greens",
-		line: "Bitter leaves, orange, and olive oil.",
-		image: "/images/plate-greens.jpg",
-		alt: "Citrus greens on a dark plate",
+		name: "Rum Punch × Caribang",
+		line: "Westeweelde, Amsterdam",
+		image: "/caribang/fest-1.jpg",
+		alt: "Caribang festival atmosphere",
 	},
 	{
-		name: "Berry cream",
-		line: "Thick cream and a few berries. Nothing else.",
-		image: "/images/plate-berries.jpg",
-		alt: "Berry cream",
+		name: "Caribang ADE Brunch",
+		line: "Cut Throat, Amsterdam",
+		image: "/caribang/ade.png",
+		alt: "Official Caribang ADE Brunch 2026 poster",
+	},
+	{
+		name: "Caribang",
+		line: "Bitterzoet, Amsterdam",
+		image: "/caribang/fest-3.jpg",
+		alt: "Caribang festival atmosphere",
+	},
+	{
+		name: "Caribang presents Essovilla",
+		line: "Sahara, Rotterdam",
+		image: "/caribang/fest-4.jpg",
+		alt: "Caribang festival atmosphere",
+	},
+	{
+		name: "Pikaboo Halloween Party",
+		line: "Superdisco, Rotterdam",
+		image: "/caribang/fest-1.jpg",
+		alt: "Caribang festival atmosphere",
+	},
+	{
+		name: "Caribang ADE Brunch",
+		line: "Cut Throat, Amsterdam",
+		image: "/caribang/fest-2.jpg",
+		alt: "Caribang festival atmosphere",
+	},
+	{
+		name: "Caribang At The Beach",
+		line: "Beachclub Pep, Hoek van Holland",
+		image: "/caribang/fest-3.jpg",
+		alt: "Caribang festival atmosphere",
+	},
+	{
+		name: "Caribang Kingsnight Special",
+		line: "Cut Throat, Amsterdam",
+		image: "/caribang/fest-4.jpg",
+		alt: "Caribang festival atmosphere",
+	},
+	{
+		name: "Caribang",
+		line: "Bitterzoet, Amsterdam",
+		image: "/caribang/fest-2.jpg",
+		alt: "Caribang festival atmosphere",
 	},
 ];
 
-const ingredients = [
-	"Butter",
-	"Eggs",
-	"Greens",
-	"Olive oil",
-	"Lemon",
-	"Berries",
-	"Herbs",
-	"Avocado",
+const reels = [
+	"/caribang/event-aruba.png",
+	"/caribang/fest-2.jpg",
+	"/caribang/event-curacao.png",
+	"/caribang/fest-1.jpg",
+	"/caribang/fest-4.jpg",
 ];
 ---
 
-<Base title="Keda Keto" description={description}>
-	<section class="hero" id="top" aria-label="Keda Keto">
-		<img
-			src="/images/hero-plate.jpg"
-			alt="A keto plate with avocado, egg, greens, and lemon"
-		/>
-		<div class="hero-shade"></div>
-		<div class="hero-lockup">
-			<p>Keto food</p>
-			<h1>Keda Keto</h1>
-		</div>
+<Base title="Caribang | Caribbean Music & Events" description={description}>
+	<section class="hero" id="top" aria-label="Caribang Festival">
+		<picture>
+			<source media="(max-width: 767px)" srcset="/caribang/hero-mobile.jpg" />
+			<img src="/caribang/hero.jpg" alt="Caribang Festival" />
+		</picture>
+		<h1 class="sr-only">Caribang Festival</h1>
 	</section>
 
-	<section class="band-dark" id="table" aria-labelledby="table-heading">
+	<section class="band-dark" id="events" aria-labelledby="events-heading">
 		<div class="shell">
-			<h2 id="table-heading" class="section-heading center">On the table</h2>
+			<h2 id="events-heading" class="section-heading center">Upcoming events</h2>
 			<div class="feature-grid">
 				{
-					featured.map((plate) => (
+					upcoming.map((event) => (
 						<article class="feature-card">
-							<a class="poster" href="#plates">
-								<img src={plate.image} alt={plate.alt} />
-								<span class="poster-copy">
-									<strong>{plate.name}</strong>
-									<span>{plate.line}</span>
+							<a class="poster" href={event.href} target="_blank" rel="noopener noreferrer">
+								<img src={event.image} alt={event.alt} />
+								<span class="sr-only">
+									{event.name}. {event.line}
 								</span>
 							</a>
-							<a class="pill" href="#plates">
-								See the plate <span aria-hidden="true">↗</span>
+							<a class="pill" href={event.href} target="_blank" rel="noopener noreferrer">
+								Get tickets <span aria-hidden="true">↗</span>
 							</a>
 						</article>
 					))
@@ -118,14 +168,14 @@ const ingredients = [
 		</div>
 	</section>
 
-	<section class="ingredient-marquee" aria-label="On the plate">
-		<p>On the plate</p>
+	<section class="ingredient-marquee" aria-label="Featured with">
+		<p>Featured with</p>
 		<div class="marquee">
-			<div class="marquee-track">
+			<div class="marquee-track partner-track">
 				{
 					[0, 1].map(() =>
-						ingredients.map((item) => (
-							<span>{item}</span>
+						partners.map(([src, name]) => (
+							<img src={src} alt={name} />
 						)),
 					)
 				}
@@ -133,20 +183,20 @@ const ingredients = [
 		</div>
 	</section>
 
-	<section class="band-dark story" id="how" aria-labelledby="how-heading">
+	<section class="band-dark story" id="story" aria-labelledby="story-heading">
 		<div class="shell story-head">
-			<h2 id="how-heading" class="section-heading">How we eat</h2>
+			<h2 id="story-heading" class="section-heading">Our Story</h2>
 			<div class="story-aside">
 				<p>
-					Fat first, vegetables in the middle, and a short list. The plate stays
-					clear, and the flavor stays bright.
+					Caribbean music, big stages and one island family. From Aruba and Curaçao to
+					Amsterdam.
 				</p>
-				<span class="mark" aria-hidden="true">K</span>
+				<img class="mark-palm" src="/caribang/palm.png" alt="" />
 			</div>
 		</div>
 		<div class="note-row">
 			{
-				notes.map((note) => (
+				story.map((note) => (
 					<article class="note-card">
 						<img src={note.image} alt={note.alt} />
 						<h3>{note.name}</h3>
@@ -157,29 +207,26 @@ const ingredients = [
 		</div>
 	</section>
 
-	<section class="showcase" aria-label="Keda Keto">
-		<img
-			src="/images/table-spread.jpg"
-			alt="Several keto plates on a kitchen table"
-		/>
+	<section class="showcase" aria-label="Caribang">
+		<img src="/caribang/fest-1.jpg" alt="Performers on stage at Caribang Festival" />
 		<div class="showcase-panel">
-			<p>Keda Keto</p>
+			<img src="/caribang/wordmark.png" alt="Caribang" />
 		</div>
 	</section>
 
-	<section class="band-dark" id="plates" aria-labelledby="plates-heading">
+	<section class="band-dark" id="past" aria-labelledby="past-heading">
 		<div class="shell">
-			<h2 id="plates-heading" class="section-heading">
-				Plates we <span class="dim">come back to</span>
+			<h2 id="past-heading" class="section-heading">
+				Previous <span class="dim">events</span>
 			</h2>
-			<p class="lede">Four plates. No prices, no extras, nothing hiding in the list.</p>
+			<p class="lede">A look back at the nights we danced together, globally.</p>
 			<div class="plate-row">
 				{
-					plates.map((plate) => (
+					past.map((event) => (
 						<article class="plate-card">
-							<img src={plate.image} alt={plate.alt} />
-							<h3>{plate.name}</h3>
-							<p>{plate.line}</p>
+							<img src={event.image} alt={event.alt} />
+							<h3>{event.name}</h3>
+							<p>{event.line}</p>
 						</article>
 					))
 				}
@@ -191,9 +238,7 @@ const ingredients = [
 		result.posts.length > 0 && (
 			<section class="band-dark stories" id="stories" aria-labelledby="stories-heading">
 				<div class="shell">
-					<h2 id="stories-heading" class="section-heading">
-						Stories <span class="dim">from the kitchen</span>
-					</h2>
+					<h2 id="stories-heading" class="section-heading">Stories</h2>
 					<ol class="story-list">
 						{result.posts.map((post) => {
 							const href = publicPostUrl(post.link);
@@ -225,50 +270,51 @@ const ingredients = [
 		)
 	}
 
-	<section class="gradient-band" aria-labelledby="kitchen-note">
+	<section class="gradient-band" aria-labelledby="instagram-heading">
 		<div class="shell gradient-head">
-			<h2 id="kitchen-note">
-				Cooked
+			<h2 id="instagram-heading">
+				Watch us on
 				<br />
-				simply.
+				Instagram
 			</h2>
-			<p>The same plates, written down when there is something new to say.</p>
+			<a
+				class="follow"
+				href="https://www.instagram.com/caribang/"
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				Follow us <span aria-hidden="true">↗</span>
+			</a>
 		</div>
 		<div class="reel-row">
-			{
-				plates.map((plate) => (
-					<img src={plate.image} alt="" />
-				))
-			}
+			{reels.map((src) => <img src={src} alt="" />)}
 		</div>
 	</section>
 
-	<section class="band-dark kitchen" id="kitchen" aria-labelledby="kitchen-heading">
+	<section class="band-dark kitchen" id="visit" aria-labelledby="visit-heading">
 		<div class="shell kitchen-grid">
 			<div>
-				<h2 id="kitchen-heading" class="section-heading">
-					What stays <span class="dim">on the plate</span>
+				<h2 id="visit-heading" class="section-heading">
+					Where we go <span class="dim">next</span>
 				</h2>
-				<p class="lede">Fat, greens, and one bright note. The list does not grow.</p>
+				<p class="lede">Our upcoming events across the globe. Grab your tickets.</p>
 			</div>
 			<ul class="kitchen-list">
 				{
-					featured.map((plate) => (
+					upcoming.map((event) => (
 						<li>
 							<div>
-								<strong>{plate.name}</strong>
-								<span>{plate.line}</span>
+								<strong>{event.name}</strong>
+								<span>{event.line}</span>
 							</div>
-							<a class="pill pill-small" href="#plates">
-								See it <span aria-hidden="true">↗</span>
+							<a class="pill pill-small" href={event.href} target="_blank" rel="noopener noreferrer">
+								Get tickets <span aria-hidden="true">↗</span>
 							</a>
 						</li>
 					))
 				}
 			</ul>
 		</div>
-		<div class="plate-orb" aria-hidden="true">
-			<img src="/images/hero-plate.jpg" alt="" />
-		</div>
+		<img class="visit-palm" src="/caribang/palm.png" alt="" />
 	</section>
 </Base>

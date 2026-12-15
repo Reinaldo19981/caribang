@@ -1,4 +1,4 @@
-# Keda Keto
+# Caribang
 
 Lokale site: WordPress als headless CMS, Astro als frontend.
 Local site: WordPress as a headless CMS, Astro as the frontend.
