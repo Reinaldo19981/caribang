@@ -7,6 +7,13 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+
+const ticker = [
+	"Cooked simply",
+	"A short list",
+	"Bright flavor",
+	"Fat first",
+];
 ---
 
 <html lang="en">
@@ -16,7 +23,7 @@ const { title, description } = Astro.props;
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
 			rel="stylesheet"
 		/>
 		<meta name="viewport" content="width=device-width" />
@@ -28,37 +35,71 @@ const { title, description } = Astro.props;
 	</head>
 	<body>
 		<a class="skip" href="#content">Skip to content</a>
-		<header class="site-header">
-			<div class="bar">
-				<a class="brand" href="/">Keda Keto</a>
-				<nav class="bar-links" aria-label="On this page">
-					<a href="#how">How we eat</a>
-					<a href="#plates">Plates</a>
-					<a href="#questions">Questions</a>
-				</nav>
-				<div class="bar-actions">
-					<p class="bar-note">Cooked simply</p>
-					<a class="bar-button" href="#write">Write</a>
-				</div>
+		<div class="ticker">
+			<p class="sr-only">
+				{ticker.join(". ")}.
+			</p>
+			<div class="ticker-track" aria-hidden="true">
+				{
+					[0, 1].map(() =>
+						ticker.map((item) => (
+							<span class="ticker-item">
+								{item}
+								<span class="ticker-mark" aria-hidden="true">
+									*
+								</span>
+							</span>
+						)),
+					)
+				}
 			</div>
+		</div>
+		<header class="island">
+			<a class="island-logo" href="/">Keda Keto</a>
+			<button
+				class="menu-toggle"
+				type="button"
+				aria-expanded="false"
+				aria-controls="site-nav"
+			>
+				Menu
+			</button>
+			<nav id="site-nav" class="island-nav" aria-label="On this page">
+				<a href="#how">How we eat</a>
+				<a href="#plates">Plates</a>
+				<a href="#kitchen">Kitchen</a>
+			</nav>
+			<a class="island-cta" href="#plates">
+				See plates
+				<span aria-hidden="true">↗</span>
+			</a>
 		</header>
 		<main id="content">
 			<slot />
 		</main>
 		<footer class="site-footer">
-			<div class="shell footer-top">
-				<p class="footer-name">Keda Keto</p>
-				<p class="footer-line">Keto food with a short list and a bright flavor.</p>
-			</div>
-			<div class="shell footer-bottom">
-				<nav aria-label="Footer">
-					<a href="#how">How we eat</a>
-					<a href="#plates">Plates</a>
-					<a href="#questions">Questions</a>
-					<a href="#stories">Stories</a>
-				</nav>
-				<p>Notes from the kitchen, when they are ready.</p>
-			</div>
+			<p class="footer-mark">Keda Keto</p>
+			<p class="footer-line">Keto food with a short list and a bright flavor.</p>
+			<nav class="footer-nav" aria-label="Footer">
+				<a href="#how">How we eat</a>
+				<a href="#plates">Plates</a>
+				<a href="#kitchen">Kitchen</a>
+			</nav>
+			<p class="footer-copy">© {new Date().getFullYear()} Keda Keto</p>
 		</footer>
+		<script>
+			const toggle = document.querySelector(".menu-toggle");
+			const nav = document.querySelector(".island-nav");
+			toggle?.addEventListener("click", () => {
+				const open = nav?.classList.toggle("is-open") ?? false;
+				toggle.setAttribute("aria-expanded", String(open));
+			});
+			nav?.addEventListener("click", (event) => {
+				if ((event.target as HTMLElement).closest("a")) {
+					nav.classList.remove("is-open");
+					toggle?.setAttribute("aria-expanded", "false");
+				}
+			});
+		</script>
 	</body>
 </html>
