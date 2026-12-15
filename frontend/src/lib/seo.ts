@@ -1,6 +1,6 @@
 export const SITE_ORIGIN = "https://caribang.netlify.app";
 export const SITE_NAME = "Caribang";
-export const SOCIAL_IMAGE = `${SITE_ORIGIN}/social-image.png`;
+export const SOCIAL_IMAGE = `${SITE_ORIGIN}/social-image.png?v=palm-95f89af`;
 
 export function pageSeo(title: string, description: string, path: string) {
   const url = path === "/" ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${path}`;
