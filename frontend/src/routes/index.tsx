@@ -120,7 +120,7 @@ function Index() {
             <h2 id="events-heading" className="section-heading text-center font-display font-extrabold!">
               Upcoming events
             </h2>
-            <div className="mt-8 grid gap-7 md:mt-12 md:grid-cols-2 md:gap-10 md:justify-items-center">
+            <div className="mt-8 flex justify-center md:mt-12">
               {upcomingCaribangEvents.map((event) => (
                 <EventCard key={event.title} {...event} />
               ))}
