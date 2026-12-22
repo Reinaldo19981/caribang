@@ -14,7 +14,7 @@ import paardA from "@/assets/caribang-partner-paard.png.asset.json";
 import bitterzoetA from "@/assets/caribang-partner-bitterzoet.png.asset.json";
 import maassiloA from "@/assets/caribang-partner-maassilo.png.asset.json";
 import { EventCard } from "@/components/ui/event-card";
-import { caribangEvents } from "@/lib/caribang-events";
+import { upcomingCaribangEvents } from "@/lib/caribang-events";
 import { HeroVideo } from "@/components/HeroVideo";
 import islandRootsImage from "@/assets/caribang-stage-night.jpg.asset.json";
 import islandFamilyImage from "@/assets/caribang-djs-crowd.jpg.asset.json";
@@ -121,7 +121,7 @@ function Index() {
               Upcoming events
             </h2>
             <div className="mt-8 grid gap-7 md:mt-12 md:grid-cols-2 md:gap-10 md:justify-items-center">
-              {caribangEvents.map((event) => (
+              {upcomingCaribangEvents.map((event) => (
                 <EventCard key={event.title} {...event} />
               ))}
             </div>
@@ -486,7 +486,7 @@ function CaribangSections() {
               </p>
             </div>
             <ul className="grid gap-3">
-              {caribangEvents.map((event) => (
+              {upcomingCaribangEvents.map((event) => (
                 <li key={event.title}>
                   <a
                     href={event.href}

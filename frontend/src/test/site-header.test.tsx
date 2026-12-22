@@ -42,7 +42,7 @@ it("links the festival announcement to the ticket page", () => {
   expect(link?.textContent?.trim()).toBe("GET TICKETS");
   expect(link?.getAttribute("target")).toBe("_blank");
   const bar = container.querySelector('[aria-label="Announcement"]');
-  expect(bar?.textContent).toContain("CARIBANG FESTIVAL 27 DEC");
+  expect(bar?.textContent).toContain("CARIBANG FESTIVAL ARUBA 27 DEC");
   expect(bar?.textContent).not.toContain("Fresh ice cream");
 });
 
@@ -58,12 +58,10 @@ it("links the main navigation to the Caribang content pages", () => {
   ]);
 });
 
-it("links the Curaçao announcement to its own ticket page", () => {
+it("announces only the 27 December festival", () => {
   const { container } = render(<SiteHeader />);
   const bar = container.querySelector('[aria-label="Announcement"]');
-  expect(bar?.textContent).toContain("CARIBANG CURAÇAO 19 DEC");
-  const link = bar?.querySelector<HTMLAnchorElement>('a[href="https://theeventoapp.com/@caribang/caribang-curacao"]');
-  expect(link?.textContent?.trim()).toBe("GET TICKETS");
-  expect(link?.getAttribute("target")).toBe("_blank");
-  expect(link?.previousElementSibling?.textContent).toContain("CARIBANG CURAÇAO 19 DEC");
+  expect(bar?.textContent).toContain("CARIBANG FESTIVAL ARUBA 27 DEC");
+  expect(bar?.textContent).not.toMatch(/Curaçao|CURAÇAO|19 DEC/i);
+  expect(bar?.querySelector('a[href="https://theeventoapp.com/@caribang/caribang-curacao"]')).toBeNull();
 });

@@ -3,18 +3,18 @@ import { ArrowRight } from "lucide-react";
 import { CaribangPageLayout } from "@/components/CaribangPageLayout";
 import { OtherPlaces, PastEditions } from "@/components/LocalSections";
 import { EventCard } from "@/components/ui/event-card";
-import { caribangEvents } from "@/lib/caribang-events";
+import { upcomingCaribangEvents } from "@/lib/caribang-events";
 import { caribangPastEvents } from "@/lib/caribang-past-events";
 import { pageSeo } from "@/lib/seo";
 
 const description =
-  "Discover the next Caribang events in Curaçao and Aruba, with official tickets, venues and times.";
+  "Discover the next Caribang event in Aruba, with official tickets, venue and time.";
 const seoDescription =
-  "Upcoming Caribang events: Caribang Curaçao at Skondi on 19 December 2026 and Caribang Festival Aruba on Mainstreet on 27 December 2026. Official tickets.";
+  "Upcoming Caribang event: Caribang Festival Aruba on Mainstreet on 27 December 2026. Official tickets.";
 
 export const Route = createFileRoute("/events/")({
   head: () =>
-    pageSeo("Caribang Events | Upcoming Parties in Curaçao and Aruba", seoDescription, "/events"),
+    pageSeo("Caribang Events | Upcoming Party in Aruba", seoDescription, "/events"),
   component: EventsPage,
 });
 
@@ -23,7 +23,7 @@ function EventsPage() {
     <CaribangPageLayout eyebrow="Caribang events" title="Upcoming events" description={description}>
       <section className="bg-immersive text-cream" aria-label="Upcoming Caribang events">
         <div className="content-shell section-space grid gap-16 px-6 md:grid-cols-2 md:gap-10">
-          {caribangEvents.map((event) => (
+          {upcomingCaribangEvents.map((event) => (
             <div key={event.title} className="min-w-0">
               <div className="mx-auto mb-8 max-w-sm">
                 <h2 className="font-display text-3xl">

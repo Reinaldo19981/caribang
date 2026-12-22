@@ -3,6 +3,7 @@ import festival2 from "@/assets/caribang-festival-2.jpg.asset.json";
 import festival3 from "@/assets/caribang-festival-3.jpg.asset.json";
 import festival4 from "@/assets/caribang-festival-4.jpg.asset.json";
 import ade2026 from "@/assets/caribang-ade-2026.png.asset.json";
+import curacao from "@/assets/caribang-event-1.png.asset.json";
 
 export type PastEvent = { title: string; date: string; venue: string; city: string; image: string; imageAlt: string; atmosphere: boolean };
 
@@ -21,7 +22,7 @@ const pastEvents = [
   { title: "Caribang", date: "23 May 2024", venue: "Bitterzoet", city: "Amsterdam" },
 ];
 
-export const caribangPastEvents: PastEvent[] = pastEvents.map((event, index) => {
+const earlierPastEvents: PastEvent[] = pastEvents.map((event, index) => {
   const officialPoster = event.title === "Caribang ADE Brunch" && event.date === "24 Oct 2026";
   return {
     ...event,
@@ -30,3 +31,17 @@ export const caribangPastEvents: PastEvent[] = pastEvents.map((event, index) => 
     atmosphere: !officialPoster,
   };
 });
+
+// Confirmed on the official ticket page: Skondi, Curaçao, 19 December 2026.
+export const caribangPastEvents: PastEvent[] = [
+  {
+    title: "Caribang Curaçao",
+    date: "19 Dec 2026",
+    venue: "Skondi",
+    city: "Curaçao",
+    image: curacao.url,
+    imageAlt: "Caribang Curaçao official event artwork",
+    atmosphere: false,
+  },
+  ...earlierPastEvents,
+];

@@ -6,15 +6,12 @@ import logoWit from "@/assets/caribang-woordmerk-wit.png.asset.json";
 import palmWit from "@/assets/caribang-palm-wit.png.asset.json";
 import { socialItems } from "@/lib/social-links";
 import { SocialTooltip } from "@/components/ui/social-media";
-import { caribangEvents } from "@/lib/caribang-events";
 
 const TICKETS_URL = "https://www.eventbrite.nl/e/caribang-festival-2026-tickets-2003819359646";
 
 const announcements = [
   { text: "CARIBANG FESTIVAL ARUBA 27 DEC" },
   { text: "GET TICKETS", href: TICKETS_URL },
-  { text: "CARIBANG CURAÇAO 19 DEC" },
-  { text: "GET TICKETS", href: caribangEvents[0].href },
 ];
 
 const navLinks = [
@@ -80,7 +77,7 @@ export function SiteHeader() {
         aria-label="Announcement"
         className="fixed inset-x-0 top-0 z-20 h-9 overflow-hidden bg-announcement-bg text-cream"
       >
-        <p className="sr-only">Caribang Festival 27 Dec. Get tickets. Caribang Curaçao 19 Dec. Get tickets.</p>
+        <p className="sr-only">Caribang Festival Aruba 27 Dec. Get tickets.</p>
         <div
           aria-hidden="true"
           className="flex h-full w-max items-center animate-[story-marquee_60s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none"
