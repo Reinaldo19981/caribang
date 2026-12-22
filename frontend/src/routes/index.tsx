@@ -121,7 +121,7 @@ function Index() {
               Upcoming events
             </h2>
             <div className="mt-8 flex flex-col items-center md:mt-12">
-              <p className="mb-5 rounded-full bg-cream px-3.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-ink">
+              <p className="mb-5 rounded-full bg-destructive px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-destructive-foreground">
                 LAST TICKETS
               </p>
               {upcomingCaribangEvents.map((event) => (
