@@ -213,7 +213,7 @@ export function SiteHeader() {
         </div>
       </motion.header>
 
-      {!heroPage && <div aria-hidden="true" className="h-[156px]" />}
+      {!heroPage && <div aria-hidden="true" className="h-[100px]" />}
     </>
   );
 }
