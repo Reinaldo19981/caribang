@@ -23,7 +23,7 @@ import festivalMomentImage from "@/assets/caribang-dj-moment.jpg.asset.json";
 import { caribangPastEvents } from "@/lib/caribang-past-events";
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, BadgeCheck } from "lucide-react";
-import { EventGlobe } from "@/components/ui/event-globe";
+import { EventGlobe, type GlobeMarker } from "@/components/ui/event-globe";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { ReelVideo } from "@/components/ReelVideo";
 import { caribangReels } from "@/lib/caribang-reels";
@@ -277,12 +277,7 @@ function Index() {
   );
 }
 
-// Stylised map coordinates (viewBox 1259×477). Aruba is the western island
-// just north of the South American coast; Curaçao is the island to its east.
-const globeMarkers = [
-  { id: "aruba", x: 338, y: 212, label: "Aruba, 27 Dec", emoji: "1f1e6-1f1fc" },
-  { id: "curacao", x: 363, y: 207, label: "Curaçao, 19 Dec", emoji: "1f1e8-1f1fc", below: true },
-];
+const globeMarkers: GlobeMarker[] = [];
 
 const festivalFrames = [
   {
