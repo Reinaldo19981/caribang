@@ -66,14 +66,14 @@ it("announces only the 27 December festival", () => {
   expect(bar?.querySelector('a[href="https://theeventoapp.com/@caribang/caribang-curacao"]')).toBeNull();
 });
 
-it("places a countdown above the announcement that ends 28 December 2026 at 19:00 Aruba time", () => {
+it("places a countdown above the announcement that ends 27 December 2026 at 19:00 Aruba time", () => {
   const { container } = render(<SiteHeader />);
   const countdown = container.querySelector('[role="timer"]');
   const announcement = container.querySelector('[aria-label="Announcement"]');
   expect(countdown).not.toBeNull();
   expect(announcement).not.toBeNull();
   expect(countdown!.compareDocumentPosition(announcement!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-  expect(countdown).toHaveAttribute("data-countdown-target", "2026-12-28T19:00:00-04:00");
+  expect(countdown).toHaveAttribute("data-countdown-target", "2026-12-27T19:00:00-04:00");
   expect(countdown).toHaveAttribute("data-countdown-timezone", "America/Aruba");
   expect(countdown?.textContent).toMatch(/CARIBANG FESTIVAL BEGINS IN:/);
   expect(countdown?.textContent).toMatch(/Days/);
@@ -81,7 +81,7 @@ it("places a countdown above the announcement that ends 28 December 2026 at 19:0
   expect(countdown?.textContent).toMatch(/Min/);
   expect(countdown?.textContent).toMatch(/Sec/);
   expect(
-    new Date("2026-12-28T19:00:00-04:00").toLocaleString("en-US", {
+    new Date("2026-12-27T19:00:00-04:00").toLocaleString("en-US", {
       timeZone: "America/Aruba",
       weekday: "long",
       year: "numeric",
@@ -91,5 +91,5 @@ it("places a countdown above the announcement that ends 28 December 2026 at 19:0
       minute: "2-digit",
       hour12: false,
     }),
-  ).toBe("Monday, December 28, 2026 at 19:00");
+  ).toBe("Sunday, December 27, 2026 at 19:00");
 });

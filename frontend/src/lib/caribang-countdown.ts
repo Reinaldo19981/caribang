@@ -1,5 +1,5 @@
-// Monday 28 December 2026, 19:00 America/Aruba (AST, UTC-4, no DST).
-export const CARIBANG_COUNTDOWN_TARGET = "2026-12-28T19:00:00-04:00";
+// Sunday 27 December 2026, 19:00 America/Aruba (AST, UTC-4, no DST).
+export const CARIBANG_COUNTDOWN_TARGET = "2026-12-27T19:00:00-04:00";
 export const CARIBANG_COUNTDOWN_TIMEZONE = "America/Aruba";
 export const CARIBANG_COUNTDOWN_TARGET_MS = Date.parse(CARIBANG_COUNTDOWN_TARGET);
 

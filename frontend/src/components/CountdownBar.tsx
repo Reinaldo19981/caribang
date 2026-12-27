@@ -32,7 +32,7 @@ export function CountdownBar() {
     <div
       role="timer"
       aria-live="polite"
-      aria-label="Countdown to 28 December 2026, 19:00 Aruba time"
+      aria-label="Countdown to 27 December 2026, 19:00 Aruba time"
       data-countdown-target={CARIBANG_COUNTDOWN_TARGET}
       data-countdown-timezone={CARIBANG_COUNTDOWN_TIMEZONE}
       className="fixed inset-x-0 top-0 z-20 flex h-14 flex-col items-center justify-center gap-0.5 bg-announcement-bg px-4 text-cream"
