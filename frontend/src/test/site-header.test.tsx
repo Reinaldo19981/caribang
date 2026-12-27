@@ -75,7 +75,7 @@ it("places a countdown above the announcement that ends 28 December 2026 at 19:0
   expect(countdown!.compareDocumentPosition(announcement!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   expect(countdown).toHaveAttribute("data-countdown-target", "2026-12-28T19:00:00-04:00");
   expect(countdown).toHaveAttribute("data-countdown-timezone", "America/Aruba");
-  expect(countdown?.textContent).toMatch(/Ends 28 Dec · 19:00 Aruba/);
+  expect(countdown?.textContent).toMatch(/CARIBANG FESTIVAL BEGINS IN:/);
   expect(countdown?.textContent).toMatch(/Days/);
   expect(countdown?.textContent).toMatch(/Hrs/);
   expect(countdown?.textContent).toMatch(/Min/);

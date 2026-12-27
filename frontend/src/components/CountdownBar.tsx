@@ -38,7 +38,7 @@ export function CountdownBar() {
       className="fixed inset-x-0 top-0 z-20 flex h-14 flex-col items-center justify-center gap-0.5 bg-announcement-bg px-4 text-cream"
     >
       <p className="text-[11px] font-semibold uppercase tracking-widest md:text-xs">
-        Ends 28 Dec · 19:00 Aruba
+        CARIBANG FESTIVAL BEGINS IN:
       </p>
       <p className="sr-only">{formatRemaining(parts)}</p>
       <div aria-hidden="true" className="flex items-baseline gap-3 md:gap-5">
