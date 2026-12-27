@@ -6,6 +6,7 @@ import logoWit from "@/assets/caribang-woordmerk-wit.png.asset.json";
 import palmWit from "@/assets/caribang-palm-wit.png.asset.json";
 import { socialItems } from "@/lib/social-links";
 import { SocialTooltip } from "@/components/ui/social-media";
+import { CountdownBar } from "@/components/CountdownBar";
 
 const TICKETS_URL = "https://www.eventbrite.nl/e/caribang-festival-2026-tickets-2003819359646";
 
@@ -72,10 +73,11 @@ export function SiteHeader() {
   }, [open]);
   return (
     <>
+      <CountdownBar />
       <div
         role="region"
         aria-label="Announcement"
-        className="fixed inset-x-0 top-0 z-20 h-9 overflow-hidden bg-announcement-bg text-cream"
+        className="fixed inset-x-0 top-14 z-20 h-9 overflow-hidden bg-announcement-bg text-cream"
       >
         <p className="sr-only">Caribang Festival Aruba 27 Dec. Get tickets.</p>
         <div
@@ -112,7 +114,7 @@ export function SiteHeader() {
           ))}
         </div>
       </div>
-      <div aria-hidden="true" className="h-9" />
+      <div aria-hidden="true" className="h-[92px]" />
       <motion.header
         data-m
         initial={false}
@@ -211,7 +213,7 @@ export function SiteHeader() {
         </div>
       </motion.header>
 
-      {!heroPage && <div aria-hidden="true" className="h-[100px]" />}
+      {!heroPage && <div aria-hidden="true" className="h-[156px]" />}
     </>
   );
 }
