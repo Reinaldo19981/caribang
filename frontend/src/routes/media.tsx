@@ -15,7 +15,7 @@ function MediaPage() {
   return (
     <CaribangPageLayout eyebrow="Caribang media" title="Live sets" description={description}>
       <section className="bg-immersive text-cream" aria-label="Caribang live DJ sets">
-        <div className="content-shell section-space grid gap-8 px-6 md:grid-cols-2">
+        <div className="unvrs-gutter section-space grid gap-8 md:grid-cols-2">
           {caribangLiveSets.map((set, index) => (
             <article key={set.id} className="overflow-hidden rounded-[20px] border border-cream/15 bg-cream/5">
               <a

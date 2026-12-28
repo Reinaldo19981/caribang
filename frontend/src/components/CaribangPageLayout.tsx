@@ -46,7 +46,7 @@ export function CaribangPageLayout({
         </header>
         {children}
       </main>
-      <footer className="bg-immersive-plain px-6 pb-14 pt-20 text-center text-cream md:pb-16 md:pt-24">
+      <footer className="unvrs-gutter bg-immersive-plain pb-14 pt-20 text-center text-cream md:pb-16 md:pt-24">
         <Link
           to="/"
           aria-label="Caribang home"

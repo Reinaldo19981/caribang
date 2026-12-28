@@ -18,7 +18,7 @@ function AboutPage() {
       title="Connecting Caribbean culture worldwide"
       description={description}
     >
-      <section aria-label="Caribang event atmosphere" className="content-shell px-6 pb-16 md:pb-24">
+      <section aria-label="Caribang event atmosphere" className="unvrs-gutter pb-16 md:pb-24">
         <div className="aspect-[16/10] overflow-hidden rounded-[20px] bg-announcement-bg">
           <img
             src={festivalImage.url}
@@ -30,7 +30,7 @@ function AboutPage() {
         </div>
       </section>
       <section className="bg-immersive text-cream" aria-labelledby="about-story-heading">
-        <div className="content-shell section-space grid gap-10 px-6 md:grid-cols-2 md:gap-16">
+        <div className="unvrs-gutter section-space grid gap-10 md:grid-cols-2 md:gap-16">
           <div>
             <h2 id="about-story-heading" className="font-display text-4xl leading-tight md:text-5xl">
               From a YouTube channel to dance floors worldwide

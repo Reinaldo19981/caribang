@@ -15,7 +15,7 @@ function ContactPage() {
   return (
     <CaribangPageLayout eyebrow="Caribang contact" title="Contact us" description={description}>
       <section className="bg-immersive text-cream" aria-label="Ways to contact Caribang">
-        <div className="content-shell section-space grid gap-6 px-6 md:grid-cols-2">
+        <div className="unvrs-gutter section-space grid gap-6 md:grid-cols-2">
           <a
             href="https://www.instagram.com/caribang/"
             target="_blank"

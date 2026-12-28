@@ -14,7 +14,7 @@ export function FooterLinks({ lang = "en" }: { lang?: PageLang }) {
   return (
     <nav
       aria-label={lang === "nl" ? "Caribang per stad" : "Caribang by city"}
-      className="mx-auto mt-10 max-w-xl px-6"
+      className="mx-auto mt-10 max-w-xl"
     >
       <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-cream/60">
         {places.map((place) => (

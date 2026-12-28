@@ -51,7 +51,7 @@ export function LocalIntro({
 }) {
   return (
     <section className="bg-immersive text-cream" aria-labelledby={id}>
-      <div className="content-shell section-space grid items-center gap-12 px-6 md:grid-cols-2 md:gap-16">
+      <div className="unvrs-gutter section-space grid items-center gap-12 md:grid-cols-2 md:gap-16">
         <div className="min-w-0">
           <h2 id={id} className="section-heading font-display">
             {heading}
@@ -93,7 +93,7 @@ export function BrandPanel({ bgClass }: { bgClass: string }) {
 export function NoDatesListed({ city }: { city: string }) {
   return (
     <section className="bg-immersive-plain text-cream" aria-labelledby="dates-heading">
-      <div className="content-shell px-6 pb-20 md:pb-28">
+      <div className="unvrs-gutter pb-20 md:pb-28">
         <div className={`${card} p-6 md:p-10`}>
           <h2 id="dates-heading" className="font-display text-3xl md:text-4xl">
             Aankomende data in {city}
@@ -154,7 +154,7 @@ export function PastEditions({
   if (events.length === 0) return null;
   return (
     <section className="bg-immersive-plain text-cream" aria-labelledby="past-heading">
-      <div className="content-shell px-6 pb-20 md:pb-28">
+      <div className="unvrs-gutter pb-20 md:pb-28">
         <h2 id="past-heading" className="font-display text-3xl md:text-4xl">
           {heading}
         </h2>
@@ -179,7 +179,7 @@ export function PastEditions({
 export function UpcomingEventFeature({ event }: { event: CaribangEvent }) {
   return (
     <section className="bg-immersive-plain text-cream" aria-labelledby="upcoming-heading">
-      <div className="content-shell grid items-center gap-12 px-6 pb-20 md:grid-cols-2 md:gap-16 md:pb-28">
+      <div className="unvrs-gutter grid items-center gap-12 pb-20 md:grid-cols-2 md:gap-16 md:pb-28">
         <div className="min-w-0 md:order-2">
           <h2 id="upcoming-heading" className="font-display text-3xl md:text-4xl">
             Next up: {event.title}
@@ -239,7 +239,7 @@ export function LiveSetsFor({
   if (sets.length === 0) return null;
   return (
     <section className="bg-immersive-plain text-cream" aria-labelledby="sets-heading">
-      <div className="content-shell px-6 pb-20 md:pb-28">
+      <div className="unvrs-gutter pb-20 md:pb-28">
         <h2 id="sets-heading" className="font-display text-3xl md:text-4xl">
           {heading}
         </h2>
@@ -292,7 +292,7 @@ const placeLinks = [
 export function OtherPlaces({ current, lang }: { current: string; lang: PageLang }) {
   return (
     <section className="bg-immersive-plain text-cream" aria-labelledby="places-heading">
-      <div className="content-shell border-t border-cream/10 px-6 py-16 md:py-20">
+      <div className="unvrs-gutter border-t border-cream/10 py-16 md:py-20">
         <h2 id="places-heading" className="font-display text-2xl md:text-3xl">
           {lang === "nl" ? "Caribang op andere plekken" : "Caribang in other places"}
         </h2>

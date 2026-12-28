@@ -67,7 +67,7 @@ function EventPage() {
       back={{ to: "/events", label: "Back to events" }}
     >
       <section className="bg-immersive text-cream" aria-labelledby="details-heading">
-        <div className="content-shell section-space grid items-center gap-12 px-6 md:grid-cols-2 md:gap-16">
+        <div className="unvrs-gutter section-space grid items-center gap-12 md:grid-cols-2 md:gap-16">
           <div className="min-w-0">
             <EventCard {...event} />
           </div>
@@ -103,7 +103,7 @@ function EventPage() {
       </section>
       {other && (
         <section className="bg-immersive-plain text-cream" aria-labelledby="also-heading">
-          <div className="content-shell px-6 pb-20 md:pb-28">
+          <div className="unvrs-gutter pb-20 md:pb-28">
             <h2 id="also-heading" className="font-display text-2xl md:text-3xl">
               Also coming up
             </h2>
