@@ -36,7 +36,7 @@ export function EventCard({ title, date, location, image, href }: {
                 <h3 style={{ transform: z(50) }} className="font-display text-2xl font-bold leading-tight">{title}</h3>
                 <p style={{ transform: z(40) }} className="text-sm font-light text-white/80">{date}, {location}</p>
               </div>
-              <motion.a href={href} target="_blank" rel="noopener noreferrer" aria-label={`View ${title} tickets`}
+              <motion.a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${title} listing`}
                 whileHover={{ scale: 1.1, rotate: 2.5 }} whileTap={{ scale: 0.9 }} style={{ transform: z(60) }}
                 className="flex size-10 shrink-0 items-center justify-center rounded-full bg-black/60 ring-1 ring-inset ring-white/30 backdrop-blur-sm transition-colors hover:bg-black/75">
                 <ArrowUpRight className="size-5 text-white" aria-hidden="true" />
@@ -45,10 +45,10 @@ export function EventCard({ title, date, location, image, href }: {
           </div>
         </div>
       </motion.article>
-      <motion.a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Get tickets for ${title}`}
+      <motion.a href={href} target="_blank" rel="noopener noreferrer" aria-label={`View ${title}`}
         whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
         className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-white py-3 font-semibold text-black transition-colors hover:bg-white/90">
-        Get tickets
+        View event
         <ArrowUpRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
       </motion.a>
     </div>

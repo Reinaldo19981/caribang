@@ -168,8 +168,8 @@
   --catalog-surface: oklch(1 0 0);
   --ink: oklch(0.18 0.03 20);
   --store-outline: oklch(0.85 0 0);
-  --background: oklch(0.16 0 0);
-  --foreground: oklch(0.97 0 0);
+  --background: oklch(0.9 0 0);
+  --foreground: oklch(0.18 0 0);
   --card: oklch(0.9627 0.0154 67.64);
   --card-foreground: oklch(0.2 0.04 20);
   --primary: oklch(0.56 0.21 25);
@@ -225,7 +225,11 @@ h6 {
 .unvrs-gutter {
   padding-inline: 20px;
 }
-.unvrs-rail-title {
+.ade-gutter {
+  padding-inline: 20px;
+}
+.unvrs-rail-title,
+.ade-title {
   font-size: clamp(2.4rem, 6vw, 4.75rem);
   line-height: 0.95;
   letter-spacing: -0.04em;
@@ -238,8 +242,14 @@ h6 {
   .section-space {
     padding-block: 120px;
   }
-  .unvrs-gutter {
+  .unvrs-gutter,
+  .ade-gutter {
     padding-inline: 40px;
+  }
+}
+@media (min-width: 1100px) {
+  .ade-gutter {
+    padding-inline: 72px;
   }
 }
 
@@ -501,7 +511,7 @@ html {
 }
 
 .dynamic-island {
-  top: 92px;
+  top: 36px;
   left: 0;
   right: 0;
   width: 100%;
@@ -543,8 +553,31 @@ html {
   visibility: visible;
 }
 .dynamic-island[data-compact="true"] {
-  top: 92px;
-  background: oklch(0.1 0 0 / 0.9);
+  top: 36px;
+  background: oklch(1 0 0 / 0.96);
+  color: oklch(0.18 0 0);
+}
+.dynamic-island[data-compact="true"] .island-link,
+.dynamic-island[data-compact="true"] .island-tickets,
+.dynamic-island[data-compact="true"] .island-toggle {
+  color: oklch(0.18 0 0);
+}
+.dynamic-island[data-compact="true"] .island-logo img[data-mark="palm"],
+.dynamic-island[data-compact="true"] .island-logo img[data-mark="wordmark"] {
+  filter: brightness(0);
+}
+.dynamic-island[data-compact="true"][data-open="true"] {
+  background: oklch(0.12 0 0 / 0.96);
+  color: oklch(1 0 0);
+}
+.dynamic-island[data-compact="true"][data-open="true"] .island-link,
+.dynamic-island[data-compact="true"][data-open="true"] .island-tickets,
+.dynamic-island[data-compact="true"][data-open="true"] .island-toggle {
+  color: oklch(1 0 0);
+}
+.dynamic-island[data-compact="true"][data-open="true"] .island-logo img[data-mark="palm"],
+.dynamic-island[data-compact="true"][data-open="true"] .island-logo img[data-mark="wordmark"] {
+  filter: none;
 }
 @supports (backdrop-filter: blur(1px)) {
   .dynamic-island[data-compact="true"] {

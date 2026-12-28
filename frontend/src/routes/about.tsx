@@ -18,7 +18,7 @@ function AboutPage() {
       title="Connecting Caribbean culture worldwide"
       description={description}
     >
-      <section aria-label="Caribang event atmosphere" className="unvrs-gutter pb-16 md:pb-24">
+      <section aria-label="Caribang event atmosphere" className="ade-gutter pb-16 md:pb-24">
         <div className="aspect-[16/10] overflow-hidden rounded-[20px] bg-announcement-bg">
           <img
             src={festivalImage.url}
@@ -29,14 +29,14 @@ function AboutPage() {
           />
         </div>
       </section>
-      <section className="bg-immersive text-cream" aria-labelledby="about-story-heading">
-        <div className="unvrs-gutter section-space grid gap-10 md:grid-cols-2 md:gap-16">
+      <section className="bg-background text-ink" aria-labelledby="about-story-heading">
+        <div className="ade-gutter section-space grid gap-10 md:grid-cols-2 md:gap-16">
           <div>
             <h2 id="about-story-heading" className="font-display text-4xl leading-tight md:text-5xl">
               From a YouTube channel to dance floors worldwide
             </h2>
           </div>
-          <div className="space-y-6 text-[15px] leading-relaxed text-cream/75 md:text-base">
+          <div className="space-y-6 text-[15px] leading-relaxed text-ink/75 md:text-base">
             <p>
               Caribang was founded in 2019 as a YouTube channel, dedicated to sharing Caribbean music. With a strong
               social media presence, the platform evolved into a thriving community for Caribbean music lovers and

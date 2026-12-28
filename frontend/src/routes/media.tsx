@@ -14,15 +14,15 @@ export const Route = createFileRoute("/media")({
 function MediaPage() {
   return (
     <CaribangPageLayout eyebrow="Caribang media" title="Live sets" description={description}>
-      <section className="bg-immersive text-cream" aria-label="Caribang live DJ sets">
-        <div className="unvrs-gutter section-space grid gap-8 md:grid-cols-2">
+      <section className="bg-background text-ink" aria-label="Caribang live DJ sets">
+        <div className="ade-gutter section-space grid gap-8 md:grid-cols-2">
           {caribangLiveSets.map((set, index) => (
-            <article key={set.id} className="overflow-hidden rounded-[20px] border border-cream/15 bg-cream/5">
+            <article key={set.id} className="overflow-hidden rounded-[20px] border border-ink/10 bg-white/40">
               <a
                 href={`https://www.youtube.com/watch?v=${set.id}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
+                className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
                 aria-label={`Watch ${set.title} on YouTube`}
               >
                 <div className="aspect-video overflow-hidden bg-ink">
@@ -39,7 +39,7 @@ function MediaPage() {
                 </div>
                 <div className="p-5 md:p-6">
                   <h2 className="font-display text-xl leading-snug">{set.title}</h2>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cream">
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ink">
                     Watch on YouTube
                     <ArrowUpRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
                   </span>

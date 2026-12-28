@@ -14,7 +14,6 @@ export function musicEventJsonLd(event: CaribangEvent, description: string) {
     image: [absoluteUrl(event.image)],
     startDate: event.startDate,
     endDate: event.endDate,
-    eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
       "@type": "Place",

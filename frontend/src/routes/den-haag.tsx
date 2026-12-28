@@ -46,7 +46,7 @@ function DenHaagPage() {
           <Link
             to="/rotterdam"
             hrefLang="nl"
-            className="font-semibold text-cream underline decoration-cream/30 underline-offset-4 hover:decoration-cream"
+            className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
           >
             Rotterdam
           </Link>{" "}
@@ -56,7 +56,7 @@ function DenHaagPage() {
           Tot die tijd kun je de live sets van Essovilla terugkijken op onze{" "}
           <Link
             to="/media"
-            className="font-semibold text-cream underline decoration-cream/30 underline-offset-4 hover:decoration-cream"
+            className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
           >
             mediapagina
           </Link>

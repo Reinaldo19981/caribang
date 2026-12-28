@@ -4,6 +4,7 @@ import festival3 from "@/assets/caribang-festival-3.jpg.asset.json";
 import festival4 from "@/assets/caribang-festival-4.jpg.asset.json";
 import ade2026 from "@/assets/caribang-ade-2026.png.asset.json";
 import curacao from "@/assets/caribang-event-1.png.asset.json";
+import aruba from "@/assets/caribang-event-2.png.asset.json";
 
 export type PastEvent = { title: string; date: string; venue: string; city: string; image: string; imageAlt: string; atmosphere: boolean };
 
@@ -32,8 +33,18 @@ const earlierPastEvents: PastEvent[] = pastEvents.map((event, index) => {
   };
 });
 
-// Confirmed on the official ticket page: Skondi, Curaçao, 19 December 2026.
+// Confirmed on the official ticket pages: Aruba, Mainstreet, 27 December 2026,
+// and Skondi, Curaçao, 19 December 2026.
 export const caribangPastEvents: PastEvent[] = [
+  {
+    title: "Caribang Festival",
+    date: "27 Dec 2026",
+    venue: "Mainstreet",
+    city: "Aruba",
+    image: aruba.url,
+    imageAlt: "Caribang Festival Aruba official event artwork",
+    atmosphere: false,
+  },
   {
     title: "Caribang Curaçao",
     date: "19 Dec 2026",

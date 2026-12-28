@@ -12,10 +12,10 @@ import { INSTAGRAM_URL } from "@/lib/social-links";
 import type { PageLang } from "@/lib/seo";
 
 const primaryButton =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-cream px-6 py-3 text-sm font-semibold text-ink transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream";
+  "inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink";
 const secondaryButton =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-cream/25 px-6 py-3 text-sm font-semibold text-cream transition-colors hover:bg-cream/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream";
-const card = "rounded-[20px] border border-cream/15 bg-cream/5";
+  "inline-flex items-center justify-center gap-2 rounded-full border border-ink/25 px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink";
+const card = "rounded-[20px] border border-ink/10 bg-white/40";
 
 const dutchMonths: Record<string, string> = {
   Jan: "jan",
@@ -50,13 +50,13 @@ export function LocalIntro({
   media: ReactNode;
 }) {
   return (
-    <section className="bg-immersive text-cream" aria-labelledby={id}>
-      <div className="unvrs-gutter section-space grid items-center gap-12 md:grid-cols-2 md:gap-16">
+    <section className="bg-background text-ink" aria-labelledby={id}>
+      <div className="ade-gutter section-space grid items-center gap-12 md:grid-cols-2 md:gap-16">
         <div className="min-w-0">
           <h2 id={id} className="section-heading font-display">
             {heading}
           </h2>
-          <div className="mt-6 space-y-5 text-[15px] leading-relaxed text-cream/75 md:text-base">
+          <div className="mt-6 space-y-5 text-[15px] leading-relaxed text-ink/75 md:text-base">
             {children}
           </div>
         </div>
@@ -92,13 +92,13 @@ export function BrandPanel({ bgClass }: { bgClass: string }) {
 /** Dutch notice for cities without announced dates. */
 export function NoDatesListed({ city }: { city: string }) {
   return (
-    <section className="bg-immersive-plain text-cream" aria-labelledby="dates-heading">
-      <div className="unvrs-gutter pb-20 md:pb-28">
+    <section className="bg-background text-ink" aria-labelledby="dates-heading">
+      <div className="ade-gutter pb-20 md:pb-28">
         <div className={`${card} p-6 md:p-10`}>
           <h2 id="dates-heading" className="font-display text-3xl md:text-4xl">
-            Aankomende data in {city}
+            Data in {city}
           </h2>
-          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-cream/75 md:text-base">
+          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink/75 md:text-base">
             Er staan op dit moment geen data gepland voor {city}. Nieuwe edities kondigen we als
             eerste aan op Instagram, dus volg @caribang om niets te missen.
           </p>
@@ -117,15 +117,15 @@ export function NoDatesListed({ city }: { city: string }) {
               <ArrowRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
             </Link>
           </div>
-          <p className="mt-10 border-t border-cream/15 pt-6 text-sm text-cream/70">
-            Deze maand staat Caribang in het Caribisch gebied:{" "}
+          <p className="mt-10 border-t border-ink/15 pt-6 text-sm text-ink/70">
+            Recente Caribang-nachten in het Caribisch gebied:{" "}
             {caribangEvents.map((event, i) => (
               <span key={event.slug}>
                 {i > 0 && " en "}
                 <Link
                   to="/events/$slug"
                   params={{ slug: event.slug }}
-                  className="font-semibold text-cream underline decoration-cream/30 underline-offset-4 hover:decoration-cream"
+                  className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
                 >
                   {event.title}
                 </Link>
@@ -153,18 +153,18 @@ export function PastEditions({
 }) {
   if (events.length === 0) return null;
   return (
-    <section className="bg-immersive-plain text-cream" aria-labelledby="past-heading">
-      <div className="unvrs-gutter pb-20 md:pb-28">
+    <section className="bg-background text-ink" aria-labelledby="past-heading">
+      <div className="ade-gutter pb-20 md:pb-28">
         <h2 id="past-heading" className="font-display text-3xl md:text-4xl">
           {heading}
         </h2>
-        {intro && <p className="mt-4 max-w-xl text-[15px] text-cream/75 md:text-base">{intro}</p>}
+        {intro && <p className="mt-4 max-w-xl text-[15px] text-ink/75 md:text-base">{intro}</p>}
         <ul className="mt-8 grid gap-3 md:grid-cols-2">
           {events.map((event) => (
             <li key={`${event.title}-${event.date}`} className={`${card} p-5`}>
-              <p className="text-sm text-cream/60">{formatPastDate(event.date, lang)}</p>
+              <p className="text-sm text-ink/60">{formatPastDate(event.date, lang)}</p>
               <h3 className="mt-1 font-display text-xl">{event.title}</h3>
-              <p className="mt-1 text-sm text-cream/70">
+              <p className="mt-1 text-sm text-ink/70">
                 {event.venue}, {event.city}
               </p>
             </li>
@@ -175,14 +175,14 @@ export function PastEditions({
   );
 }
 
-/** Upcoming island event with poster, details and links. */
-export function UpcomingEventFeature({ event }: { event: CaribangEvent }) {
+/** Past island event with poster, details and links. */
+export function PastEventFeature({ event }: { event: CaribangEvent }) {
   return (
-    <section className="bg-immersive-plain text-cream" aria-labelledby="upcoming-heading">
-      <div className="unvrs-gutter grid items-center gap-12 pb-20 md:grid-cols-2 md:gap-16 md:pb-28">
+    <section className="bg-background text-ink" aria-labelledby="past-event-heading">
+      <div className="ade-gutter grid items-center gap-12 pb-20 md:grid-cols-2 md:gap-16 md:pb-28">
         <div className="min-w-0 md:order-2">
-          <h2 id="upcoming-heading" className="font-display text-3xl md:text-4xl">
-            Next up: {event.title}
+          <h2 id="past-event-heading" className="font-display text-3xl md:text-4xl">
+            {event.title}
           </h2>
           <EventFacts event={event} className="mt-6" />
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -217,7 +217,7 @@ export function EventFacts({
     <dl className={`grid grid-cols-2 gap-3 ${className}`}>
       {facts.map((fact) => (
         <div key={fact.label} className={`${card} p-4`}>
-          <dt className="text-xs font-semibold text-cream/60">{fact.label}</dt>
+          <dt className="text-xs font-semibold text-ink/60">{fact.label}</dt>
           <dd className="mt-1 font-display text-lg leading-snug">{fact.value}</dd>
         </div>
       ))}
@@ -238,12 +238,12 @@ export function LiveSetsFor({
   const sets = caribangLiveSets.filter((set) => set.title.includes(match));
   if (sets.length === 0) return null;
   return (
-    <section className="bg-immersive-plain text-cream" aria-labelledby="sets-heading">
-      <div className="unvrs-gutter pb-20 md:pb-28">
+    <section className="bg-background text-ink" aria-labelledby="sets-heading">
+      <div className="ade-gutter pb-20 md:pb-28">
         <h2 id="sets-heading" className="font-display text-3xl md:text-4xl">
           {heading}
         </h2>
-        <p className="mt-4 max-w-xl text-[15px] text-cream/75 md:text-base">{intro}</p>
+        <p className="mt-4 max-w-xl text-[15px] text-ink/75 md:text-base">{intro}</p>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {sets.map((set) => (
             <a
@@ -252,7 +252,7 @@ export function LiveSetsFor({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Watch ${set.title} on YouTube`}
-              className={`group block overflow-hidden ${card} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream`}
+              className={`group block overflow-hidden ${card} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink`}
             >
               <div className="aspect-video overflow-hidden bg-ink">
                 <img
@@ -291,8 +291,8 @@ const placeLinks = [
 /** Links to the other Caribang places, excluding the current page. */
 export function OtherPlaces({ current, lang }: { current: string; lang: PageLang }) {
   return (
-    <section className="bg-immersive-plain text-cream" aria-labelledby="places-heading">
-      <div className="unvrs-gutter border-t border-cream/10 py-16 md:py-20">
+    <section className="bg-background text-ink" aria-labelledby="places-heading">
+      <div className="ade-gutter border-t border-ink/10 py-16 md:py-20">
         <h2 id="places-heading" className="font-display text-2xl md:text-3xl">
           {lang === "nl" ? "Caribang op andere plekken" : "Caribang in other places"}
         </h2>

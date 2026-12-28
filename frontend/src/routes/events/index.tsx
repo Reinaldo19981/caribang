@@ -1,64 +1,24 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
 import { CaribangPageLayout } from "@/components/CaribangPageLayout";
 import { OtherPlaces, PastEditions } from "@/components/LocalSections";
-import { EventCard } from "@/components/ui/event-card";
-import { upcomingCaribangEvents } from "@/lib/caribang-events";
 import { caribangPastEvents } from "@/lib/caribang-past-events";
 import { pageSeo } from "@/lib/seo";
 
-const description =
-  "Discover the next Caribang event in Aruba, with official tickets, venue and time.";
+const description = "A look back at Caribang nights in Europe and the Caribbean, including Caribang Festival.";
 const seoDescription =
-  "Upcoming Caribang event: Caribang Festival Aruba on Mainstreet on 27 December 2026. Official tickets.";
+  "Previous Caribang events, including Caribang Festival on Mainstreet, Aruba on 27 December 2026.";
 
 export const Route = createFileRoute("/events/")({
-  head: () =>
-    pageSeo("Caribang Events | Upcoming Party in Aruba", seoDescription, "/events"),
+  head: () => pageSeo("Caribang Events | Previous nights and festivals", seoDescription, "/events"),
   component: EventsPage,
 });
 
 function EventsPage() {
   return (
-    <CaribangPageLayout eyebrow="Caribang events" title="Upcoming events" description={description}>
-      <section className="bg-immersive text-cream" aria-label="Upcoming Caribang events">
-        <div className="unvrs-gutter section-space grid gap-16 md:grid-cols-2 md:gap-10">
-          {upcomingCaribangEvents.map((event) => (
-            <div key={event.title} className="min-w-0">
-              <div className="mb-8 max-w-sm">
-                <h2 className="font-display text-3xl">
-                  <Link
-                    to="/events/$slug"
-                    params={{ slug: event.slug }}
-                    className="rounded-sm hover:underline hover:decoration-cream/40 hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
-                  >
-                    {event.title}
-                  </Link>
-                </h2>
-                <p className="mt-3 text-sm text-cream/70">{event.location}</p>
-                <p className="mt-1 text-sm text-cream/70">
-                  {event.date} · {event.time}
-                </p>
-              </div>
-              <EventCard {...event} />
-              <div className="mt-4 max-w-sm">
-                <Link
-                  to="/events/$slug"
-                  params={{ slug: event.slug }}
-                  aria-label={`Event details for ${event.title}`}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-cream/80 transition-colors hover:text-cream"
-                >
-                  Event details
-                  <ArrowRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+    <CaribangPageLayout eyebrow="Caribang events" title="Previous events" description={description}>
       <PastEditions
         lang="en"
-        heading="Previous events"
+        heading="All nights"
         intro="Earlier Caribang nights, as listed on public event listings."
         events={caribangPastEvents}
       />

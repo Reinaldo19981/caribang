@@ -41,7 +41,7 @@ function AmsterdamPage() {
                 className="h-full w-full object-contain"
               />
             </div>
-            <figcaption className="mt-3 text-sm text-cream/60">
+            <figcaption className="mt-3 text-sm text-ink/60">
               Officiële poster, Caribang ADE Brunch 2026
             </figcaption>
           </figure>
@@ -60,14 +60,14 @@ function AmsterdamPage() {
           Benieuwd hoe dat klinkt? Kijk de live sets terug op onze{" "}
           <Link
             to="/media"
-            className="font-semibold text-cream underline decoration-cream/30 underline-offset-4 hover:decoration-cream"
+            className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
           >
             mediapagina
           </Link>{" "}
           of lees{" "}
           <Link
             to="/about"
-            className="font-semibold text-cream underline decoration-cream/30 underline-offset-4 hover:decoration-cream"
+            className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
           >
             het verhaal van Caribang
           </Link>

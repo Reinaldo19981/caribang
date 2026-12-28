@@ -51,7 +51,7 @@ function RotterdamPage() {
           Wil je de sets van Essovilla terugkijken? Ze staan op onze{" "}
           <Link
             to="/media"
-            className="font-semibold text-cream underline decoration-cream/30 underline-offset-4 hover:decoration-cream"
+            className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
           >
             mediapagina
           </Link>

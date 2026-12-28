@@ -6,14 +6,8 @@ import logoWit from "@/assets/caribang-woordmerk-wit.png.asset.json";
 import palmWit from "@/assets/caribang-palm-wit.png.asset.json";
 import { socialItems } from "@/lib/social-links";
 import { SocialTooltip } from "@/components/ui/social-media";
-import { CountdownBar } from "@/components/CountdownBar";
 
-const TICKETS_URL = "https://www.eventbrite.nl/e/caribang-festival-2026-tickets-2003819359646";
-
-const announcements = [
-  { text: "CARIBANG FESTIVAL ARUBA 27 DEC" },
-  { text: "GET TICKETS", href: TICKETS_URL },
-];
+const announcements = [{ text: "CARIBBEAN MUSIC AND EVENTS" }, { text: "CARIBANG" }];
 
 const navLinks = [
   { to: "/about", hash: "", label: "About" },
@@ -73,13 +67,12 @@ export function SiteHeader() {
   }, [open]);
   return (
     <>
-      <CountdownBar />
       <div
         role="region"
         aria-label="Announcement"
-        className="fixed inset-x-0 top-14 z-20 h-9 overflow-hidden bg-announcement-bg text-cream"
+        className="fixed inset-x-0 top-0 z-20 h-9 overflow-hidden bg-announcement-bg text-cream"
       >
-        <p className="sr-only">Caribang Festival Aruba 27 Dec. Get tickets.</p>
+        <p className="sr-only">Caribang is Caribbean music and events.</p>
         <div
           aria-hidden="true"
           className="flex h-full w-max items-center animate-[story-marquee_60s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none"
@@ -87,34 +80,21 @@ export function SiteHeader() {
           {[0, 1].map((dup) => (
             <div key={dup} className="flex shrink-0 items-center">
               {[0, 1, 2, 3, 4, 5, 6, 7].map((rep) =>
-                announcements.map(({ text, href }) => {
-                  const className =
-                    "flex shrink-0 items-center gap-5 pr-5 text-[11px] font-semibold uppercase tracking-widest md:text-xs";
-                  const icon = <img src={palmWit.url} alt="" className="h-5 w-auto" />;
-                  return href ? (
-                    <a
-                      key={rep + "-" + href}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`${className} hover:opacity-70`}
-                    >
-                      {text}
-                      {icon}
-                    </a>
-                  ) : (
-                    <span key={rep + "-" + text} className={className}>
-                      {text}
-                      {icon}
-                    </span>
-                  );
-                }),
+                announcements.map(({ text }) => (
+                  <span
+                    key={rep + "-" + text}
+                    className="flex shrink-0 items-center gap-5 pr-5 text-[11px] font-semibold uppercase tracking-widest md:text-xs"
+                  >
+                    {text}
+                    <img src={palmWit.url} alt="" className="h-5 w-auto" />
+                  </span>
+                )),
               )}
             </div>
           ))}
         </div>
       </div>
-      <div aria-hidden="true" className="h-[92px]" />
+      <div aria-hidden="true" className="h-9" />
       <motion.header
         data-m
         initial={false}
@@ -128,6 +108,10 @@ export function SiteHeader() {
         className="dynamic-island fixed z-20 text-cream"
       >
         <div className="island-top">
+        <Link to="/" aria-label="Caribang home" className="island-logo flex items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream">
+          <img data-mark="palm" src={palmWit.url} alt="" aria-hidden="true" className="h-6 w-6 object-contain" />
+          <img data-mark="wordmark" src={logoWit.url} alt="Caribang" className="h-4 w-auto sm:h-[18px]" />
+        </Link>
         <nav aria-label="Main navigation" className="hidden items-center gap-6 font-display text-[13px] font-bold tracking-normal sm:flex">
           {navLinks.map(({ to, hash, label }) => (
             <Link key={label} to={to} hash={hash} activeOptions={{ exact: true, includeHash: true }} className="island-link relative rounded-sm py-2.5 focus-visible:outline-2 focus-visible:outline-cream" aria-current={pathname === to && !hash ? "page" : undefined}>
@@ -135,14 +119,10 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Link to="/" aria-label="Caribang home" className="island-logo flex items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream sm:absolute sm:left-1/2 sm:-translate-x-1/2">
-          <img src={palmWit.url} alt="" aria-hidden="true" className="h-6 w-6 object-contain" />
-          <img src={logoWit.url} alt="Caribang" className="h-4 w-auto sm:h-[18px]" />
-        </Link>
-        <a href={TICKETS_URL} target="_blank" rel="noopener noreferrer" className="island-tickets ml-auto inline-flex shrink-0 items-center justify-center gap-1.5 text-[13px] font-semibold text-cream transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream sm:ml-0">
-          Get tickets
+        <Link to="/contact" className="island-tickets ml-auto hidden shrink-0 items-center justify-center gap-1.5 text-[13px] font-semibold transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream sm:inline-flex">
+          Contact
           <ArrowUpRight className="size-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
-        </a>
+        </Link>
         <button
           type="button"
           className="island-toggle rounded-full p-2.5 focus-visible:outline-2 focus-visible:outline-cream sm:hidden"
@@ -196,16 +176,14 @@ export function SiteHeader() {
           style={{ transitionDelay: open ? "240ms" : "0ms" }}
           className={`mt-4 space-y-4 border-t border-cream/15 px-2 pb-3 pt-4 transition-all duration-300 ease-out ${open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
         >
-          <a
-            href={TICKETS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/contact"
             onClick={() => setOpen(false)}
             className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-cream px-5 py-3 font-semibold text-ink transition active:scale-[0.98]"
           >
-            Get Tickets
+            Contact
             <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
-          </a>
+          </Link>
           <div className="flex justify-center">
             <SocialTooltip className="justify-center gap-3" items={socialItems} />
           </div>

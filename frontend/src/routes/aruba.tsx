@@ -5,14 +5,14 @@ import {
   LiveSetsFor,
   LocalIntro,
   OtherPlaces,
-  UpcomingEventFeature,
+  PastEventFeature,
 } from "@/components/LocalSections";
 import { caribangEvents } from "@/lib/caribang-events";
 import { pageSeo } from "@/lib/seo";
 
-const title = "Caribang Aruba | Caribang Festival Aruba 2026 and Live Sets";
+const title = "Caribang Aruba | Caribang Festival and Live Sets";
 const description =
-  "Caribang Festival Aruba comes to Mainstreet on 27 December 2026. Get official tickets and watch live sets from previous Caribang nights on Aruba.";
+  "Caribang Festival took place on Mainstreet, Aruba on 27 December 2026. Watch live sets from Caribang nights on Aruba.";
 
 export const Route = createFileRoute("/aruba")({
   head: () => pageSeo(title, description, "/aruba"),
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/aruba")({
 
 const festival = caribangEvents.find((event) => event.slug === "caribang-festival-aruba-2026")!;
 const linkClass =
-  "font-semibold text-cream underline decoration-cream/30 underline-offset-4 hover:decoration-cream";
+  "font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink";
 
 function ArubaPage() {
   return (
@@ -42,7 +42,7 @@ function ArubaPage() {
           Essovilla also played Aruba's Carnival Grand Parade 2026.
         </p>
         <p>
-          On 27 December 2026, Caribang Festival Aruba takes over Mainstreet from 19:00 to 01:00,
+          On 27 December 2026, Caribang Festival took over Mainstreet from 19:00 to 01:00,
           eight days after{" "}
           <Link to="/curacao" className={linkClass}>
             Caribang Curaçao
@@ -56,12 +56,12 @@ function ArubaPage() {
           </Link>{" "}
           or see{" "}
           <Link to="/events" className={linkClass}>
-            all upcoming events
+            previous events
           </Link>
           .
         </p>
       </LocalIntro>
-      <UpcomingEventFeature event={festival} />
+      <PastEventFeature event={festival} />
       <LiveSetsFor
         match="Aruba"
         heading="Live sets from Aruba"

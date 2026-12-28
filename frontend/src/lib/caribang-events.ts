@@ -38,8 +38,6 @@ export const caribangEvents = [
 
 export type CaribangEvent = (typeof caribangEvents)[number];
 
-// Curaçao on 19 December 2026 has already taken place. Keep it in the catalog
-// so the island and event pages still resolve, and list only Aruba as upcoming.
-export const upcomingCaribangEvents = caribangEvents.filter(
-  (event) => event.slug === "caribang-festival-aruba-2026",
-);
+// Both December 2026 island nights have taken place. Keep the catalog so the
+// island and event pages still resolve, and list no remaining upcoming dates.
+export const upcomingCaribangEvents: CaribangEvent[] = [];
