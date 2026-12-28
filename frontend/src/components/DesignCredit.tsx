@@ -11,10 +11,10 @@ export function DesignCredit() {
         Design in collaboration with
         <img
           src="/studio-creativo-logo.png"
-          alt=""
-          width={216}
-          height={156}
-          className="h-4 w-auto"
+          alt="Studio Creativo"
+          width={1873}
+          height={199}
+          className="h-3.5 w-auto"
         />
       </a>
     </p>
