@@ -109,9 +109,9 @@ function Index() {
             aria-hidden="true"
             className="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-transparent" aria-hidden="true" />
-          <div className="ade-gutter relative z-10 flex min-h-[calc(100svh-36px)] flex-col justify-center pb-28 pt-24 md:pb-24 md:pt-20">
+          <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/20" aria-hidden="true" />
+          <div className="hero-copy ade-gutter relative z-10 flex min-h-[calc(100svh-36px)] flex-col justify-end pb-12 pt-28 md:pb-16 md:pt-24">
             <p className="font-display text-[2rem] leading-none tracking-[-0.04em] text-cream sm:text-5xl md:text-[4.75rem]">
               Amsterdam to Curaçao
             </p>
