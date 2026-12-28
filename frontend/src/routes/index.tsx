@@ -271,7 +271,7 @@ function Index() {
                           height={800}
                           loading="lazy"
                           decoding="async"
-                          className={`h-full w-full ${ev.atmosphere ? "object-cover" : "object-contain"}`}
+                          className="h-full w-full object-cover"
                         />
                       </div>
                       <div className="p-5">
