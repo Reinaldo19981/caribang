@@ -54,7 +54,7 @@ export function HeroVideo() {
         <source media="(max-width: 767px)" srcSet={mobilePoster.url} />
         <img src={poster.url} alt="" aria-hidden="true" width={1920} height={1080} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
       </picture>
-      <video ref={ref} data-testid="caribang-hero-video" muted loop playsInline preload="auto" aria-hidden="true" className="absolute inset-0 h-full w-full bg-ink object-contain md:object-cover motion-reduce:hidden" />
+      <video ref={ref} data-testid="caribang-hero-video" muted loop playsInline preload="auto" aria-hidden="true" className="absolute inset-0 h-full w-full bg-ink object-cover motion-reduce:hidden" />
     </>
   );
 }

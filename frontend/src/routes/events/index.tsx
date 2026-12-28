@@ -21,11 +21,11 @@ export const Route = createFileRoute("/events/")({
 function EventsPage() {
   return (
     <CaribangPageLayout eyebrow="Caribang events" title="Upcoming events" description={description}>
-      <section className="bg-immersive text-cream" aria-label="Upcoming Caribang events">
-        <div className="content-shell section-space grid gap-16 px-6 md:grid-cols-2 md:gap-10">
+      <section className="bg-immersive-plain text-cream" aria-label="Upcoming Caribang events">
+        <div className="preview-gutter section-space grid gap-16 md:grid-cols-2 md:gap-10">
           {upcomingCaribangEvents.map((event) => (
             <div key={event.title} className="min-w-0">
-              <div className="mx-auto mb-8 max-w-sm">
+              <div className="mb-8 max-w-sm">
                 <h2 className="font-display text-3xl">
                   <Link
                     to="/events/$slug"
@@ -41,7 +41,7 @@ function EventsPage() {
                 </p>
               </div>
               <EventCard {...event} />
-              <div className="mx-auto mt-4 max-w-sm">
+              <div className="mt-4 max-w-sm">
                 <Link
                   to="/events/$slug"
                   params={{ slug: event.slug }}

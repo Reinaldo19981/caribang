@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { DesignCredit } from "@/components/DesignCredit";
 import { FooterLinks } from "@/components/FooterLinks";
 import logoWit from "@/assets/caribang-woordmerk-wit.png.asset.json";
+import palmWit from "@/assets/caribang-palm-wit.png.asset.json";
 import { SocialTooltip } from "@/components/ui/social-media";
 import { socialItems } from "@/lib/social-links";
 import type { PageLang } from "@/lib/seo";
@@ -25,46 +26,43 @@ export function CaribangPageLayout({
   back,
 }: CaribangPageLayoutProps) {
   return (
-    <div className="min-h-screen bg-background text-ink">
+    <div className="min-h-screen bg-immersive-plain text-cream">
       <main>
-        <header className="content-shell px-6 pb-16 pt-10 md:pb-24 md:pt-16">
+        <header className="preview-gutter preview-open">
           {back && (
             <Link
               to={back.to}
-              className="mb-8 inline-flex items-center gap-2 rounded-full text-sm font-semibold text-ink/70 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:mb-10"
+              className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-cream/70 transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream md:mb-10"
             >
               <ArrowLeft className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
               {back.label}
             </Link>
           )}
-          <h1 className="max-w-4xl font-display text-5xl leading-[1.04] tracking-[-0.04em] md:text-8xl">
-            {title}
-          </h1>
-          <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-ink/70 md:text-lg">
-            {description}
-          </p>
+          <h1 className="preview-statement max-w-5xl font-display text-cream">{title}</h1>
+          <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-cream/70 md:text-lg">{description}</p>
         </header>
         {children}
       </main>
-      <footer className="bg-immersive-plain px-6 pb-14 pt-20 text-center text-cream md:pb-16 md:pt-24">
+      <footer className="bg-immersive-plain px-6 pb-10 pt-20 text-cream md:pb-12 md:pt-28">
         <Link
-          to="/"
-          aria-label="Caribang home"
-          className="inline-block rounded-md focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-cream"
+          to="/contact"
+          className="mx-auto block max-w-4xl text-center font-display text-4xl leading-tight tracking-[-0.04em] text-cream underline decoration-cream/40 underline-offset-8 transition-colors hover:decoration-cream focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-cream md:text-6xl"
         >
-          <img
-            src={logoWit.url}
-            alt="Caribang"
-            loading="lazy"
-            className="mx-auto h-16 w-auto max-w-[85%] object-contain md:h-24"
-          />
+          {lang === "nl" ? "Neem contact op" : "Get in touch"}
         </Link>
-        <p className="mt-12 font-display text-2xl text-cream md:text-3xl">
-          {lang === "nl" ? "Volg ons" : "Follow us"}
-        </p>
-        <SocialTooltip className="mt-5 justify-center gap-3" items={socialItems} />
+        <div className="mt-16 grid items-center gap-6 border-t border-cream/15 pt-6 text-sm text-cream/60 md:grid-cols-3">
+          <Link
+            to="/"
+            aria-label="Caribang home"
+            className="inline-flex items-center gap-2 justify-self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
+          >
+            <img src={palmWit.url} alt="" aria-hidden="true" className="h-6 w-6 object-contain" />
+            <img src={logoWit.url} alt="Caribang" loading="lazy" className="h-4 w-auto object-contain" />
+          </Link>
+          <SocialTooltip className="justify-center gap-3" items={socialItems} />
+          <p className="md:justify-self-end">© 2026 Caribang</p>
+        </div>
         <FooterLinks lang={lang} />
-        <p className="mt-6 text-sm text-cream/60">© 2026 Caribang</p>
         <DesignCredit />
       </footer>
     </div>
