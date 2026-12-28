@@ -7,7 +7,7 @@ export function DesignCredit() {
         rel="noopener noreferrer"
         className="inline-flex items-center justify-center gap-2 text-cream/60"
       >
-        Design in collaboration with Studio Creativo
+        Design in collaboration with
         <img
           src="/studio-creativo-logo.png"
           alt="Studio Creativo"
