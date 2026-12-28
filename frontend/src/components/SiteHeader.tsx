@@ -10,10 +10,10 @@ import { SocialTooltip } from "@/components/ui/social-media";
 const announcements = [{ text: "CARIBBEAN MUSIC AND EVENTS" }, { text: "CARIBANG" }];
 
 const navLinks = [
-  { to: "/about", hash: "", label: "ABOUT" },
-  { to: "/events", hash: "", label: "EVENTS" },
-  { to: "/media", hash: "", label: "MEDIA" },
-  { to: "/contact", hash: "", label: "CONTACT" },
+  { to: "/about", hash: "", label: "ABOUT", mobileLabel: "About" },
+  { to: "/events", hash: "", label: "EVENTS", mobileLabel: "Events" },
+  { to: "/media", hash: "", label: "MEDIA", mobileLabel: "Media" },
+  { to: "/contact", hash: "", label: "CONTACT", mobileLabel: "Contact" },
 ] as const;
 
 export function SiteHeader() {
@@ -148,9 +148,9 @@ export function SiteHeader() {
         <div className="island-mobile-inner">
         <nav aria-label="Mobile links" className="px-2 pt-3">
           <ul className="space-y-3">
-            {navLinks.map(({ to, hash, label }, i) => (
+            {navLinks.map(({ to, hash, mobileLabel }, i) => (
               <li
-                key={label}
+                key={mobileLabel}
                 style={{ transitionDelay: open ? `${60 + i * 50}ms` : "0ms" }}
                 className={`transition-all duration-300 ease-out ${open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
               >
@@ -160,7 +160,7 @@ export function SiteHeader() {
                   onClick={() => setOpen(false)}
                   className="group flex items-center justify-between rounded-xl px-3 py-2 font-display text-3xl font-bold tracking-tight text-cream transition"
                 >
-                  <span>{label}</span>
+                  <span>{mobileLabel}</span>
                   <ArrowUpRight
                     className="h-7 w-7 opacity-40 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
                     strokeWidth={2}

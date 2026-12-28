@@ -68,3 +68,11 @@ it("shows the header Contact button in all caps", () => {
   expect(contact?.textContent).toContain("CONTACT");
   expect(contact?.textContent).not.toContain("Contact");
 });
+
+it("shows the mobile menu items in normal case", () => {
+  render(<SiteHeader />);
+  fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+  const navigation = screen.getByRole("navigation", { name: "Mobile links" });
+  const links = Array.from(navigation.querySelectorAll("a")).map((link) => link.textContent?.trim());
+  expect(links).toEqual(["About", "Events", "Media", "Contact"]);
+});
