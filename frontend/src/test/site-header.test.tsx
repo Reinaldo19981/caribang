@@ -48,9 +48,16 @@ it("links the main navigation to the Caribang content pages", () => {
   const navigation = screen.getByRole("navigation", { name: "Main navigation" });
   const links = Array.from(navigation.querySelectorAll("a")).map((link) => [link.getAttribute("href"), link.textContent?.trim()]);
   expect(links).toEqual([
-    ["/about", "About"],
-    ["/events", "Events"],
-    ["/media", "Media"],
-    ["/contact", "Contact"],
+    ["/about", "ABOUT"],
+    ["/events", "EVENTS"],
+    ["/media", "MEDIA"],
+    ["/contact", "CONTACT"],
   ]);
+});
+
+it("shows the header Contact button in all caps", () => {
+  render(<SiteHeader />);
+  const contact = screen.getAllByRole("link", { name: /CONTACT/i }).find((link) => link.classList.contains("island-tickets"));
+  expect(contact?.textContent).toContain("CONTACT");
+  expect(contact?.textContent).not.toContain("Contact");
 });

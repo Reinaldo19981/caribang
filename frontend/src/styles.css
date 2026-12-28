@@ -562,10 +562,17 @@ html {
   font-family: "Suisse Mono", ui-monospace, monospace;
   font-weight: 400;
   letter-spacing: 0;
+  text-transform: uppercase;
 }
 .island-tickets,
 .island-toggle {
   justify-self: end;
+}
+.island-tickets {
+  font-family: "Suisse Mono", ui-monospace, monospace;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
 }
 .island-mobile-content {
   display: grid;

@@ -10,10 +10,10 @@ import { SocialTooltip } from "@/components/ui/social-media";
 const announcements = [{ text: "CARIBBEAN MUSIC AND EVENTS" }, { text: "CARIBANG" }];
 
 const navLinks = [
-  { to: "/about", hash: "", label: "About" },
-  { to: "/events", hash: "", label: "Events" },
-  { to: "/media", hash: "", label: "Media" },
-  { to: "/contact", hash: "", label: "Contact" },
+  { to: "/about", hash: "", label: "ABOUT" },
+  { to: "/events", hash: "", label: "EVENTS" },
+  { to: "/media", hash: "", label: "MEDIA" },
+  { to: "/contact", hash: "", label: "CONTACT" },
 ] as const;
 
 export function SiteHeader() {
@@ -119,8 +119,8 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Link to="/contact" className="island-tickets hidden shrink-0 items-center justify-center gap-1.5 text-[13px] font-semibold transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream sm:inline-flex">
-          Contact
+        <Link to="/contact" className="island-tickets hidden shrink-0 items-center justify-center gap-1.5 text-[13px] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream sm:inline-flex">
+          CONTACT
           <ArrowUpRight className="size-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
         </Link>
         <button

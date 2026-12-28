@@ -6,14 +6,15 @@ export function DesignCredit() {
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center justify-center gap-2 text-cream/60"
+        aria-label="Design in collaboration with, studiocreativo.nl"
       >
         Design in collaboration with
         <img
           src="/studio-creativo-logo.png"
-          alt="Studio Creativo"
-          width={1873}
-          height={199}
-          className="h-3.5 w-auto"
+          alt=""
+          width={216}
+          height={156}
+          className="h-4 w-auto"
         />
       </a>
     </p>
