@@ -3,15 +3,6 @@ import { MotionConfig } from "framer-motion";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import logoWit from "@/assets/caribang-woordmerk-wit.png.asset.json";
 import palmWit from "@/assets/caribang-palm-wit.png.asset.json";
-import adeA from "@/assets/caribang-partner-ade.png.asset.json";
-import vunzigeA from "@/assets/caribang-partner-vunzige-deuntjes.png.asset.json";
-import paradisoA from "@/assets/caribang-partner-paradiso.png.asset.json";
-import basshallA from "@/assets/caribang-partner-basshall.png.asset.json";
-import villaThaliaA from "@/assets/caribang-partner-villa-thalia.png.asset.json";
-import voltageA from "@/assets/caribang-partner-voltage.png.asset.json";
-import paardA from "@/assets/caribang-partner-paard.png.asset.json";
-import bitterzoetA from "@/assets/caribang-partner-bitterzoet.png.asset.json";
-import maassiloA from "@/assets/caribang-partner-maassilo.png.asset.json";
 import islandRootsImage from "@/assets/caribang-stage-night.jpg.asset.json";
 import islandFamilyImage from "@/assets/caribang-djs-crowd.jpg.asset.json";
 import danceFloorImage from "@/assets/caribang-dance-floor.jpg.asset.json";
@@ -30,20 +21,6 @@ import { SocialTooltip } from "@/components/ui/social-media";
 import { DesignCredit } from "@/components/DesignCredit";
 import { socialItems } from "@/lib/social-links";
 import { pageSeo } from "@/lib/seo";
-import partnerEA from "@/assets/partner-e-logo.webp.asset.json";
-
-const retailerLogos = [
-  { name: "Amsterdam Dance Event", src: adeA.url },
-  { name: "Vunzige Deuntjes", src: vunzigeA.url },
-  { name: "Paradiso", src: paradisoA.url },
-  { name: "Basshall", src: basshallA.url },
-  { name: "Villa Thalia", src: villaThaliaA.url },
-  { name: "Voltage", src: voltageA.url },
-  { name: "Paard", src: paardA.url },
-  { name: "Bitterzoet", src: bitterzoetA.url },
-  { name: "Maassilo", src: maassiloA.url },
-  { name: "Partner logo", src: partnerEA.url },
-] as const;
 
 const homeTitle = "Caribang | Caribbean Music & Events in Europe and the Caribbean";
 const homeDescription =
@@ -151,46 +128,9 @@ function Index() {
           </div>
         </section>
 
-        <section
-          id="available-in"
-          aria-label="Featured with"
-          className="overflow-hidden bg-background py-10"
-        >
-          <p className="ade-gutter text-sm font-medium text-ink/60">Featured with</p>
-          <div className="reels-track-wrap relative mt-5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-            <div className="logos-marquee flex w-max items-center py-2">
-              {[0, 1].map((dup) => (
-                <div
-                  key={dup}
-                  aria-hidden={dup === 1 || undefined}
-                  className="flex shrink-0 items-center pr-12 sm:pr-16"
-                >
-                  {[0, 1, 2].map((rep) =>
-                    retailerLogos.map((logo) => (
-                      <div
-                        key={`${dup}-${rep}-${logo.name}`}
-                        className="flex h-8 shrink-0 items-center justify-center px-5 sm:h-9 sm:px-7"
-                      >
-                        <img
-                          src={logo.src}
-                          alt={dup === 0 && rep === 0 ? logo.name : ""}
-                          loading="eager"
-                          decoding="async"
-                          className="h-full w-auto shrink-0 object-contain [filter:brightness(0)]"
-                        />
-                      </div>
-                    )),
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section id="menu" className="section-space bg-background">
           <div className="ade-gutter">
-            <p className="text-sm font-medium text-ink/60">Our Story</p>
-            <div className="mt-10 grid gap-6 md:grid-cols-2 md:items-end">
+            <div className="grid gap-6 md:grid-cols-2 md:items-end">
               {storyCards.slice(0, 2).map((card, index) => (
                 <article
                   key={card.title}
