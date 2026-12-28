@@ -18,6 +18,7 @@ import { Route as CuracaoRouteImport } from './routes/curacao'
 import { Route as DenHaagRouteImport } from './routes/den-haag'
 import { Route as FlavorsRouteImport } from './routes/flavors'
 import { Route as MediaRouteImport } from './routes/media'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RotterdamRouteImport } from './routes/rotterdam'
 import { Route as StoryRouteImport } from './routes/story'
 import { Route as EventsIndexRouteImport } from './routes/events/index'
@@ -68,6 +69,11 @@ const MediaRoute = MediaRouteImport.update({
   path: '/media',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RotterdamRoute = RotterdamRouteImport.update({
   id: '/rotterdam',
   path: '/rotterdam',
@@ -99,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/den-haag': typeof DenHaagRoute
   '/flavors': typeof FlavorsRoute
   '/media': typeof MediaRoute
+  '/privacy': typeof PrivacyRoute
   '/rotterdam': typeof RotterdamRoute
   '/story': typeof StoryRoute
   '/events/$slug': typeof EventsSlugRoute
@@ -114,6 +121,7 @@ export interface FileRoutesByTo {
   '/den-haag': typeof DenHaagRoute
   '/flavors': typeof FlavorsRoute
   '/media': typeof MediaRoute
+  '/privacy': typeof PrivacyRoute
   '/rotterdam': typeof RotterdamRoute
   '/story': typeof StoryRoute
   '/events/$slug': typeof EventsSlugRoute
@@ -130,6 +138,7 @@ export interface FileRoutesById {
   '/den-haag': typeof DenHaagRoute
   '/flavors': typeof FlavorsRoute
   '/media': typeof MediaRoute
+  '/privacy': typeof PrivacyRoute
   '/rotterdam': typeof RotterdamRoute
   '/story': typeof StoryRoute
   '/events/$slug': typeof EventsSlugRoute
@@ -147,6 +156,7 @@ export interface FileRouteTypes {
     | '/den-haag'
     | '/flavors'
     | '/media'
+    | '/privacy'
     | '/rotterdam'
     | '/story'
     | '/events/$slug'
@@ -162,6 +172,7 @@ export interface FileRouteTypes {
     | '/den-haag'
     | '/flavors'
     | '/media'
+    | '/privacy'
     | '/rotterdam'
     | '/story'
     | '/events/$slug'
@@ -177,6 +188,7 @@ export interface FileRouteTypes {
     | '/den-haag'
     | '/flavors'
     | '/media'
+    | '/privacy'
     | '/rotterdam'
     | '/story'
     | '/events/$slug'
@@ -193,6 +205,7 @@ export interface RootRouteChildren {
   DenHaagRoute: typeof DenHaagRoute
   FlavorsRoute: typeof FlavorsRoute
   MediaRoute: typeof MediaRoute
+  PrivacyRoute: typeof PrivacyRoute
   RotterdamRoute: typeof RotterdamRoute
   StoryRoute: typeof StoryRoute
   EventsSlugRoute: typeof EventsSlugRoute
@@ -264,6 +277,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MediaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rotterdam': {
       id: '/rotterdam'
       path: '/rotterdam'
@@ -305,6 +325,7 @@ const rootRouteChildren: RootRouteChildren = {
   DenHaagRoute: DenHaagRoute,
   FlavorsRoute: FlavorsRoute,
   MediaRoute: MediaRoute,
+  PrivacyRoute: PrivacyRoute,
   RotterdamRoute: RotterdamRoute,
   StoryRoute: StoryRoute,
   EventsSlugRoute: EventsSlugRoute,

@@ -35,6 +35,14 @@ export function FooterLinks({ lang = "en" }: { lang?: PageLang }) {
             Events
           </Link>
         </li>
+        <li>
+          <Link
+            to="/privacy"
+            className="rounded-sm transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
+          >
+            Privacy Policy
+          </Link>
+        </li>
       </ul>
     </nav>
   );

@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { CookiePopup } from "@/components/CookiePopup";
 import { SiteHeader } from "@/components/SiteHeader";
 import { langForPath } from "@/lib/seo";
 
@@ -145,6 +146,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SiteHeader />
       <Outlet />
+      <CookiePopup />
     </QueryClientProvider>
   );
 }

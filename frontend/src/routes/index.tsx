@@ -408,6 +408,11 @@ function Index() {
                       Contact
                     </Link>
                   </li>
+                  <li>
+                    <Link to="/privacy" className="hover:text-cream">
+                      Privacy Policy
+                    </Link>
+                  </li>
                 </ul>
               </div>
               <div>

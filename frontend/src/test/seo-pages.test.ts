@@ -16,6 +16,7 @@ const pages = [
   "/events",
   "/events/caribang-curacao-2026",
   "/events/caribang-festival-aruba-2026",
+  "/privacy",
 ];
 
 describe("SEO pages", () => {
