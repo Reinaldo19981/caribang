@@ -25,7 +25,6 @@ const linkClass =
 function CuracaoPage() {
   return (
     <CaribangPageLayout
-      eyebrow="Caribang Curaçao"
       title="Caribang Curaçao"
       description="Caribbean bangers on Dushi Kòrsou. Caribang brought the islands together this December."
       back={{ to: "/", label: "Back to home" }}

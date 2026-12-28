@@ -13,7 +13,7 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   return (
-    <CaribangPageLayout eyebrow="Caribang contact" title="Contact us" description={description}>
+    <CaribangPageLayout title="Contact us" description={description}>
       <section className="bg-background text-ink" aria-label="Ways to contact Caribang">
         <div className="ade-gutter section-space grid gap-6 md:grid-cols-2">
           <a

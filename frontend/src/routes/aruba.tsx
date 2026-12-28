@@ -26,7 +26,6 @@ const linkClass =
 function ArubaPage() {
   return (
     <CaribangPageLayout
-      eyebrow="Caribang Aruba"
       title="Caribang Aruba"
       description="Caribbean club music, island energy and the Caribang family on One Happy Island."
       back={{ to: "/", label: "Back to home" }}

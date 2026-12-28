@@ -101,10 +101,10 @@ const storyCards = [
 const globeMarkers: GlobeMarker[] = [];
 
 const festivalFrames = [
-  { name: "Stage", img: festival1.url, alt: "Performers on stage at Caribang Festival" },
-  { name: "Friends", img: festival2.url, alt: "Friends enjoying Caribang Festival" },
-  { name: "Selfie", img: festival3.url, alt: "Festival guests taking a selfie under blue lights" },
-  { name: "Dance", img: festival4.url, alt: "Guest dancing at Caribang Festival" },
+  { img: festival1.url, alt: "Performers on stage at Caribang Festival" },
+  { img: festival2.url, alt: "Friends enjoying Caribang Festival" },
+  { img: festival3.url, alt: "Festival guests taking a selfie under blue lights" },
+  { img: festival4.url, alt: "Guest dancing at Caribang Festival" },
 ] as const;
 
 const cities = [
@@ -135,8 +135,7 @@ function Index() {
           <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/25" aria-hidden="true" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/35" aria-hidden="true" />
           <div className="ade-gutter relative z-10 flex min-h-[calc(100vh-36px)] flex-col justify-end pb-16 pt-28 md:pb-20">
-            <p className="text-sm font-medium tracking-wide text-cream/80">Caribang</p>
-            <p className="mt-4 max-w-5xl font-display text-5xl leading-[0.92] tracking-[-0.04em] text-cream md:text-7xl lg:whitespace-nowrap">
+            <p className="max-w-5xl font-display text-5xl leading-[0.92] tracking-[-0.04em] text-cream md:text-7xl lg:whitespace-nowrap">
               Caribbean Music & Events
             </p>
             <p className="mt-6 max-w-xl text-base text-cream/80 md:text-lg">
@@ -233,9 +232,8 @@ function Index() {
             </div>
             <div className="mt-16 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
               {festivalFrames.map((frame) => (
-                <figure key={frame.name} className="min-w-0">
+                <figure key={frame.alt} className="min-w-0">
                   <img src={frame.img} alt={frame.alt} className="aspect-[3/4] w-full object-cover" />
-                  <figcaption className="mt-3 text-sm text-ink/70">{frame.name}</figcaption>
                 </figure>
               ))}
             </div>
@@ -247,9 +245,6 @@ function Index() {
             <h2 id="past-events-heading" className="border-b border-ink/20 pb-4 font-display text-3xl text-ink md:text-4xl">
               Previous events
             </h2>
-            <p className="mt-4 max-w-xl text-[15px] text-ink/70">
-              A look back at the nights we danced together, globally.
-            </p>
           </div>
           <Carousel opts={{ align: "start", slidesToScroll: 1 }} aria-label="Previous events" className="mt-10">
             <CarouselContent className="ml-0 pl-5 md:pl-10 lg:pl-[72px]">
@@ -386,7 +381,7 @@ function Index() {
         <footer className="bg-immersive-plain px-5 pb-10 pt-16 text-cream md:px-10 md:pt-20 lg:px-[72px]">
           <div className="grid gap-12 md:grid-cols-2">
             <div>
-              <p className="font-display text-5xl md:text-6xl">Follow us</p>
+              <p className="font-display text-5xl md:text-6xl">Social</p>
               <SocialTooltip className="mt-6 justify-start gap-3" items={socialItems} />
             </div>
             <div className="grid gap-10 sm:grid-cols-2">

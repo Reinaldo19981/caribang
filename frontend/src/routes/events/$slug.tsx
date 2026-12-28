@@ -59,7 +59,6 @@ function EventPage() {
 
   return (
     <CaribangPageLayout
-      eyebrow={event.title}
       title={event.title}
       description={text.intro}
       back={{ to: "/events", label: "Back to events" }}

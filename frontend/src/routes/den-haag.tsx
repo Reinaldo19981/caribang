@@ -25,7 +25,6 @@ function DenHaagPage() {
   return (
     <CaribangPageLayout
       lang="nl"
-      eyebrow="Caribang Den Haag"
       title="Caribang Den Haag"
       description="Caribische clubmuziek voor de Hofstad. Nog geen datum, wel een plek om op de hoogte te blijven."
       back={{ to: "/", label: "Terug naar home" }}

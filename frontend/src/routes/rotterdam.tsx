@@ -27,7 +27,6 @@ function RotterdamPage() {
   return (
     <CaribangPageLayout
       lang="nl"
-      eyebrow="Caribang Rotterdam"
       title="Caribang Rotterdam"
       description="Van clubnachten in de stad tot een strandfeest aan de kust: Caribang brengt Caribische muziek naar Rotterdam."
       back={{ to: "/", label: "Terug naar home" }}

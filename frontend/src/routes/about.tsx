@@ -14,7 +14,6 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   return (
     <CaribangPageLayout
-      eyebrow="About Caribang"
       title="Connecting Caribbean culture worldwide"
       description={description}
     >

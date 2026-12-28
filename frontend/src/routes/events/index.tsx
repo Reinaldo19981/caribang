@@ -15,7 +15,7 @@ export const Route = createFileRoute("/events/")({
 
 function EventsPage() {
   return (
-    <CaribangPageLayout eyebrow="Caribang events" title="Previous events" description={description}>
+    <CaribangPageLayout title="Previous events" description={description}>
       <PastEditions
         lang="en"
         heading="All nights"

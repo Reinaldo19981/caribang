@@ -13,7 +13,7 @@ export const Route = createFileRoute("/media")({
 
 function MediaPage() {
   return (
-    <CaribangPageLayout eyebrow="Caribang media" title="Live sets" description={description}>
+    <CaribangPageLayout title="Live sets" description={description}>
       <section className="bg-background text-ink" aria-label="Caribang live DJ sets">
         <div className="ade-gutter section-space grid gap-8 md:grid-cols-2">
           {caribangLiveSets.map((set, index) => (

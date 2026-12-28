@@ -9,7 +9,6 @@ import { socialItems } from "@/lib/social-links";
 import type { PageLang } from "@/lib/seo";
 
 type CaribangPageLayoutProps = {
-  eyebrow: string;
   title: string;
   description: string;
   children: ReactNode;
@@ -60,7 +59,7 @@ export function CaribangPageLayout({
           />
         </Link>
         <p className="mt-12 font-display text-2xl text-cream md:text-3xl">
-          {lang === "nl" ? "Volg ons" : "Follow us"}
+          Social
         </p>
         <SocialTooltip className="mt-5 justify-center gap-3" items={socialItems} />
         <FooterLinks lang={lang} />

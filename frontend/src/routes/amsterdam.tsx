@@ -20,7 +20,6 @@ function AmsterdamPage() {
   return (
     <CaribangPageLayout
       lang="nl"
-      eyebrow="Caribang Amsterdam"
       title="Caribang Amsterdam"
       description="Caribische clubmuziek, eilandgevoel en één grote familie op de dansvloer. Zo klinkt Caribang in de hoofdstad."
       back={{ to: "/", label: "Terug naar home" }}
