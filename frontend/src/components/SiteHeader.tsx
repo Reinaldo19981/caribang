@@ -119,7 +119,7 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Link to="/contact" className="island-tickets ml-auto hidden shrink-0 items-center justify-center gap-1.5 text-[13px] font-semibold transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream sm:inline-flex">
+        <Link to="/contact" className="island-tickets hidden shrink-0 items-center justify-center gap-1.5 text-[13px] font-semibold transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream sm:inline-flex">
           Contact
           <ArrowUpRight className="size-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
         </Link>

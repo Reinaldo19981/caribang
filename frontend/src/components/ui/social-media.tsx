@@ -28,11 +28,11 @@ const SocialTooltip = React.forwardRef<HTMLUListElement, SocialTooltipProps>(
               aria-label={item.ariaLabel}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-cream/25 bg-cream/5 transition-all duration-300 ease-in-out hover:scale-105 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-cream/60"
+              className="social-icon relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-cream/25 bg-cream/5 transition-all duration-300 ease-in-out hover:scale-105 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-cream/60"
             >
               <span
                 aria-hidden="true"
-                className="absolute bottom-0 left-0 h-0 w-full transition-all duration-300 ease-in-out group-hover:h-full"
+                className="social-icon-fill absolute bottom-0 left-0 h-0 w-full transition-all duration-300 ease-in-out group-hover:h-full"
                 style={{ backgroundColor: item.color }}
               />
               <span className="relative z-10 flex h-6 w-6 items-center justify-center text-cream transition-colors duration-300 group-hover:text-white">
