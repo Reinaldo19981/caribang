@@ -17,6 +17,22 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("/fonts/suisse-intl.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("/fonts/suisse-intl-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -38,8 +54,8 @@
  */
 
 @theme inline {
-  --font-display: "Plus Jakarta Sans", sans-serif;
-  --font-sans: "Inter", sans-serif;
+  --font-display: "Suisse Intl", sans-serif;
+  --font-sans: "Suisse Intl", sans-serif;
   --color-cream: var(--cream);
   --color-catalog-surface: var(--catalog-surface);
   --color-ink: var(--ink);
@@ -199,6 +215,7 @@
 }
 body {
   font-family: var(--font-sans);
+  font-weight: 400;
 }
 p {
   font-family: var(--font-sans);
@@ -211,11 +228,16 @@ h5,
 h6 {
   font-family: var(--font-display);
   text-transform: none;
-  font-weight: 700;
+  font-weight: 600;
 }
 .font-display {
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 600;
   letter-spacing: -0.03em;
+}
+.font-bold,
+.font-semibold {
+  font-weight: 600;
 }
 
 .content-shell {

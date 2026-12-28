@@ -32,7 +32,7 @@ function PrivacyPage() {
           <div>
             <h2 className="font-display text-2xl text-ink md:text-3xl">Fonts and media</h2>
             <p className="mt-4">
-              Pages load type from Google Fonts and from files served with this site. Event photos, posters, and videos
+              Pages load type from files served with this site. Event photos, posters, and videos
               on this site are served with the pages.
             </p>
           </div>
