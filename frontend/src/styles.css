@@ -9,6 +9,14 @@
 @source "../src";
 @import "tw-animate-css";
 
+@font-face {
+  font-family: "Suisse Mono";
+  src: url("/fonts/suisse-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -551,6 +559,9 @@ html {
 }
 .island-top > nav[aria-label="Main navigation"] {
   justify-self: center;
+  font-family: "Suisse Mono", ui-monospace, monospace;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 .island-tickets,
 .island-toggle {

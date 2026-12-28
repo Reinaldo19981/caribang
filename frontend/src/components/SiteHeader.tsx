@@ -112,7 +112,7 @@ export function SiteHeader() {
           <img data-mark="palm" src={palmWit.url} alt="" aria-hidden="true" className="h-6 w-6 object-contain" />
           <img data-mark="wordmark" src={logoWit.url} alt="Caribang" className="h-4 w-auto sm:h-[18px]" />
         </Link>
-        <nav aria-label="Main navigation" className="hidden items-center gap-6 font-display text-[13px] font-bold tracking-normal sm:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-6 text-[13px] tracking-normal sm:flex">
           {navLinks.map(({ to, hash, label }) => (
             <Link key={label} to={to} hash={hash} activeOptions={{ exact: true, includeHash: true }} className="island-link relative rounded-sm py-2.5 focus-visible:outline-2 focus-visible:outline-cream" aria-current={pathname === to && !hash ? "page" : undefined}>
               <span className="relative">{label}</span>
