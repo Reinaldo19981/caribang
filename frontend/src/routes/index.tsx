@@ -102,50 +102,67 @@ function Index() {
       <div ref={motionRef} className="caribang-motion min-h-screen bg-background text-foreground">
         <h1 className="sr-only">{homeTitle}</h1>
 
-        <section id="top" className="relative min-h-[calc(100vh-36px)] overflow-hidden bg-ink">
+        <section id="top" className="relative min-h-[calc(100svh-36px)] overflow-hidden bg-ink">
           <img
             src={islandRootsImage.url}
             alt=""
             aria-hidden="true"
             className="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/25" aria-hidden="true" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/35" aria-hidden="true" />
-          <div className="ade-gutter relative z-10 flex min-h-[calc(100vh-36px)] flex-col justify-end pb-52 pt-24 md:pb-20 md:pt-28">
-            <p className="max-w-5xl font-display text-[2.35rem] leading-[0.95] tracking-[-0.04em] text-cream sm:text-5xl md:text-7xl lg:whitespace-nowrap">
+          <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-transparent" aria-hidden="true" />
+          <div className="ade-gutter relative z-10 flex min-h-[calc(100svh-36px)] flex-col justify-center pb-28 pt-24 md:pb-24 md:pt-20">
+            <p className="font-display text-[2rem] leading-none tracking-[-0.04em] text-cream sm:text-5xl md:text-[4.75rem]">
+              Amsterdam to Curaçao
+            </p>
+            <p className="mt-2 max-w-5xl font-display text-[2.15rem] leading-[0.95] tracking-[-0.04em] text-cream sm:text-5xl md:mt-3 md:text-[4.75rem]">
               Caribbean Music & Events
             </p>
-            <p className="mt-5 max-w-xl text-base text-cream/80 md:mt-6 md:text-lg">
+            <p className="mt-5 max-w-xl text-sm text-cream/85 md:mt-6 md:text-base">
               Club nights, festivals and island energy from Amsterdam to Aruba and Curaçao.
             </p>
             <Link
               to="/about"
-              className="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cream md:mt-8"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cream md:text-base"
             >
+              <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
               Our story
-              <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
         </section>
 
-        <section id="menu" className="section-space bg-background">
-          <div className="ade-gutter">
-            <div className="grid gap-6 md:grid-cols-2 md:items-end">
-              {storyCards.slice(0, 2).map((card, index) => (
-                <article
-                  key={card.title}
-                  className={`relative overflow-hidden ${index === 0 ? "min-h-[280px] md:min-h-[340px]" : "min-h-[340px] md:mb-16 md:min-h-[420px]"}`}
-                >
-                  <img src={card.img} alt={card.alt} className="absolute inset-0 h-full w-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                  <div className={`relative flex h-full flex-col justify-end p-6 ${index === 0 ? "min-h-[280px] md:min-h-[340px]" : "min-h-[340px] md:min-h-[420px]"}`}>
-                    <h2 className="font-display text-3xl text-cream md:text-4xl">{card.title}</h2>
-                    <p className="mt-2 max-w-sm text-sm text-cream/80">{card.desc}</p>
-                  </div>
-                </article>
-              ))}
+        <section id="menu" aria-labelledby="story-cards-heading" className="section-space overflow-hidden bg-background">
+          <Carousel opts={{ align: "start", slidesToScroll: 1 }} aria-label="Caribang nights">
+            <div className="ade-gutter flex items-end justify-between gap-6">
+              <h2 id="story-cards-heading" className="font-display text-3xl text-ink md:text-4xl">
+                Caribang nights
+              </h2>
+              <div className="flex shrink-0 gap-3">
+                <CarouselPrevious
+                  aria-label="Previous story card"
+                  className="static size-11 translate-y-0 rounded-none border-ink/20 bg-transparent text-ink hover:bg-ink/5 hover:text-ink"
+                />
+                <CarouselNext
+                  aria-label="Next story card"
+                  className="static size-11 translate-y-0 rounded-none border-ink/20 bg-transparent text-ink hover:bg-ink/5 hover:text-ink"
+                />
+              </div>
             </div>
-          </div>
+            <CarouselContent className="ml-0 mt-10 pl-5 md:pl-10 lg:pl-[72px]">
+              {storyCards.map((card) => (
+                <CarouselItem key={card.title} className="basis-[78%] pl-4 sm:basis-[46%] lg:basis-[28%]">
+                  <article className="relative aspect-[3/4] overflow-hidden">
+                    <img src={card.img} alt={card.alt} className="absolute inset-0 h-full w-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent" />
+                    <div className="relative flex h-full flex-col justify-end p-5 md:p-6">
+                      <h3 className="font-display text-2xl text-cream md:text-3xl">{card.title}</h3>
+                      <p className="mt-2 max-w-sm text-sm text-cream/80">{card.desc}</p>
+                    </div>
+                  </article>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
         </section>
 
         <section className="section-space bg-background" aria-labelledby="family-heading">
