@@ -128,17 +128,18 @@ export function SiteHeader() {
         className="dynamic-island fixed z-20 text-cream"
       >
         <div className="island-top">
-        <Link to="/" aria-label="Caribang home" className="island-logo rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream">
-          <img src={logoWit.url} alt="Caribang" className="h-4 w-auto sm:h-[18px]" />
-        </Link>
-        <nav aria-label="Main navigation" className="hidden items-center gap-0.5 font-display text-[13px] font-bold tracking-normal sm:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-6 font-display text-[13px] font-bold tracking-normal sm:flex">
           {navLinks.map(({ to, hash, label }) => (
-            <Link key={label} to={to} hash={hash} activeOptions={{ exact: true, includeHash: true }} className="island-link relative rounded-full px-3 py-2.5 focus-visible:outline-2 focus-visible:outline-cream" aria-current={pathname === to && !hash ? "page" : undefined}>
+            <Link key={label} to={to} hash={hash} activeOptions={{ exact: true, includeHash: true }} className="island-link relative rounded-sm py-2.5 focus-visible:outline-2 focus-visible:outline-cream" aria-current={pathname === to && !hash ? "page" : undefined}>
               <span className="relative">{label}</span>
             </Link>
           ))}
         </nav>
-        <a href={TICKETS_URL} target="_blank" rel="noopener noreferrer" className="island-tickets ml-auto inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-cream px-3.5 py-2.5 text-[11px] font-semibold text-announcement-bg transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream sm:ml-0 sm:px-4 sm:text-xs">
+        <Link to="/" aria-label="Caribang home" className="island-logo flex items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream sm:absolute sm:left-1/2 sm:-translate-x-1/2">
+          <img src={palmWit.url} alt="" aria-hidden="true" className="h-6 w-6 object-contain" />
+          <img src={logoWit.url} alt="Caribang" className="h-4 w-auto sm:h-[18px]" />
+        </Link>
+        <a href={TICKETS_URL} target="_blank" rel="noopener noreferrer" className="island-tickets ml-auto inline-flex shrink-0 items-center justify-center gap-1.5 text-[13px] font-semibold text-cream transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream sm:ml-0">
           Get tickets
           <ArrowUpRight className="size-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
         </a>
@@ -213,7 +214,7 @@ export function SiteHeader() {
         </div>
       </motion.header>
 
-      {!heroPage && <div aria-hidden="true" className="h-[100px]" />}
+      {!heroPage && <div aria-hidden="true" className="h-14" />}
     </>
   );
 }

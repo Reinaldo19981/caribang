@@ -22,7 +22,7 @@ export function EventCard({ title, date, location, image, href }: {
   };
   const z = (d: number) => (fine ? `translateZ(${d}px)` : "none");
   return (
-    <div className="mx-auto flex w-full max-w-sm min-w-0 flex-col [perspective:1000px]">
+    <div className="flex w-full max-w-sm min-w-0 flex-col [perspective:1000px]">
       <motion.article data-m onMouseMove={move} onMouseLeave={reset}
         style={{ rotateX: fine ? rotateX : 0, rotateY: fine ? rotateY : 0, transformStyle: "preserve-3d" }}
         className="relative h-[30rem] w-full overflow-hidden rounded-2xl border border-cream/15 bg-black">

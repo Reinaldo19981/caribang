@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MotionConfig, motion } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
-import { WordReveal, ease, once, useFinePointer } from "@/components/motion-kit";
 import logoWit from "@/assets/caribang-woordmerk-wit.png.asset.json";
 import palmWit from "@/assets/caribang-palm-wit.png.asset.json";
 import adeA from "@/assets/caribang-partner-ade.png.asset.json";
@@ -21,7 +20,6 @@ import islandFamilyImage from "@/assets/caribang-djs-crowd.jpg.asset.json";
 import danceFloorImage from "@/assets/caribang-dance-floor.jpg.asset.json";
 import festivalMomentImage from "@/assets/caribang-dj-moment.jpg.asset.json";
 import { caribangPastEvents } from "@/lib/caribang-past-events";
-import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, BadgeCheck } from "lucide-react";
 import { EventGlobe, type GlobeMarker } from "@/components/ui/event-globe";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
@@ -33,10 +31,10 @@ import festival3 from "@/assets/caribang-festival-3.jpg.asset.json";
 import festival4 from "@/assets/caribang-festival-4.jpg.asset.json";
 import { SocialTooltip } from "@/components/ui/social-media";
 import { DesignCredit } from "@/components/DesignCredit";
-import { FooterLinks } from "@/components/FooterLinks";
 import { socialItems } from "@/lib/social-links";
 import { pageSeo } from "@/lib/seo";
 import partnerEA from "@/assets/partner-e-logo.webp.asset.json";
+
 const retailerLogos = [
   { name: "Amsterdam Dance Event", src: adeA.url },
   { name: "Vunzige Deuntjes", src: vunzigeA.url },
@@ -59,13 +57,17 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const dropTilts = [-6, 4, -3, 5];
-
-function StoryLink({ to, children }: { to: "/aruba" | "/curacao" | "/amsterdam" | "/rotterdam" | "/den-haag"; children: string }) {
+function StoryLink({
+  to,
+  children,
+}: {
+  to: "/aruba" | "/curacao" | "/amsterdam" | "/rotterdam" | "/den-haag";
+  children: string;
+}) {
   return (
     <Link
       to={to}
-      className="font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      className="font-semibold text-cream underline decoration-cream/30 underline-offset-4 transition-colors hover:decoration-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
     >
       {children}
     </Link>
@@ -99,53 +101,61 @@ const storyCards = [
   },
 ];
 
+const globeMarkers: GlobeMarker[] = [];
+
+const festivalFrames = [
+  { name: "Stage", img: festival1.url, alt: "Performers on stage at Caribang Festival" },
+  { name: "Friends", img: festival2.url, alt: "Friends enjoying Caribang Festival" },
+  { name: "Selfie", img: festival3.url, alt: "Festival guests taking a selfie under blue lights" },
+  { name: "Dance", img: festival4.url, alt: "Guest dancing at Caribang Festival" },
+] as const;
+
+const reels = Array.from({ length: 4 }, () => caribangReels).flat();
+
+function RailHeader({
+  id,
+  title,
+  count,
+}: {
+  id?: string;
+  title: string;
+  count: string;
+}) {
+  return (
+    <div className="flex items-end justify-between gap-6">
+      <h2 id={id} className="unvrs-rail-title font-display text-cream">
+        {title}
+        <sup className="ml-2 align-super text-sm font-medium tracking-normal text-cream/55">{count}</sup>
+      </h2>
+    </div>
+  );
+}
+
 function Index() {
   const motionRef = useScrollReveal();
-  const fine = useFinePointer();
+  const upcoming = upcomingCaribangEvents[0];
+
   return (
     <MotionConfig reducedMotion="user">
-      <div ref={motionRef} className="caribang-motion min-h-screen bg-background text-foreground">
+      <div ref={motionRef} className="caribang-motion min-h-screen bg-background text-cream">
         <h1 className="sr-only">{homeTitle}</h1>
-        <div className="bg-immersive-plain">
-          <section
-            id="top"
-            className="relative aspect-[9/16] overflow-hidden rounded-b-[20px] bg-ink md:aspect-auto md:min-h-[84vh]"
-          >
-            <HeroVideo />
-          </section>
-        </div>
 
-        <section id="events" aria-labelledby="events-heading" className="section-space bg-immersive px-6 text-cream">
-          <div className="content-shell">
-            <h2 id="events-heading" className="section-heading text-center font-display font-extrabold!">
-              Upcoming events
-            </h2>
-            <div className="mt-8 flex flex-col items-center md:mt-12">
-              <p className="mb-5 rounded-full bg-destructive px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-destructive-foreground">
-                LAST TICKETS
-              </p>
-              {upcomingCaribangEvents.map((event) => (
-                <EventCard key={event.title} {...event} />
-              ))}
-            </div>
-            <p className="mt-8 text-center md:mt-10">
-              <Link
-                to="/events"
-                className="inline-flex items-center gap-2 rounded-full text-sm font-semibold text-cream/80 transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
-              >
-                Event details and previous events
-                <ArrowRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
-              </Link>
-            </p>
+        <section id="top" className="relative min-h-[calc(100vh-92px)] overflow-hidden bg-ink">
+          <HeroVideo />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/25" aria-hidden="true" />
+          <div className="relative z-10 flex min-h-[calc(100vh-92px)] flex-col items-center justify-end px-6 pb-16 text-center md:pb-20">
+            <img src={palmWit.url} alt="" aria-hidden="true" className="mb-5 h-14 w-14 object-contain md:h-16 md:w-16" />
+            <p className="font-display text-4xl tracking-[-0.04em] text-cream md:text-6xl">Caribbean Music & Events</p>
+            <p className="mt-4 text-sm text-cream/75">Aruba · 27 December 2026 · Mainstreet</p>
           </div>
         </section>
 
         <section
           id="available-in"
           aria-label="Featured with"
-          className="overflow-hidden bg-immersive-plain pt-12 pb-3 md:pt-16 md:pb-5"
+          className="overflow-hidden bg-immersive-plain py-10"
         >
-          <p className="px-6 text-center text-sm font-medium tracking-normal text-white">Featured with</p>
+          <p className="unvrs-gutter text-center text-sm font-medium text-cream/70">Featured with</p>
           <div className="reels-track-wrap relative mt-5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
             <div className="logos-marquee flex w-max items-center py-2">
               {[0, 1].map((dup) => (
@@ -176,210 +186,121 @@ function Index() {
           </div>
         </section>
 
-        <section id="menu" className="relative overflow-hidden border-y border-cream/10 bg-immersive-plain">
-          <div className="content-shell px-6 pt-20 pb-10 md:pt-24 md:pb-16">
-            <div
-              data-reveal
-              className="flex flex-col items-start justify-between gap-6 text-cream md:flex-row md:items-end md:gap-10"
-            >
-              <h2 className="section-heading font-display">Our Story</h2>
-              <div className="contents md:flex md:items-center md:gap-6">
-                <div className="max-w-md">
-                  <p className="font-display text-xl text-white md:text-2xl">One Caribbean Family. Worldwide.</p>
-                  <p className="mt-3 text-[15px] text-white/80 md:text-base">
-                    From the islands of <StoryLink to="/aruba">Aruba</StoryLink> and{" "}
-                    <StoryLink to="/curacao">Curaçao</StoryLink> to the cities of{" "}
-                    <StoryLink to="/amsterdam">Amsterdam</StoryLink>, <StoryLink to="/rotterdam">Rotterdam</StoryLink>{" "}
-                    and <StoryLink to="/den-haag">The Hague</StoryLink>, Caribang brings Caribbean music, culture and
-                    people together across borders.
-                  </p>
-                </div>
-                <img
-                  src={palmWit.url}
-                  alt=""
-                  aria-hidden="true"
-                  className="kk-spin-slow order-first h-16 w-16 shrink-0 rounded-full border-4 border-white bg-ink p-2.5 md:order-none md:h-20 md:w-20"
-                />
+        <section id="events" aria-labelledby="events-heading" className="section-space bg-immersive-plain">
+          <div className="unvrs-gutter">
+            <RailHeader id="events-heading" title="Upcoming events" count={String(upcomingCaribangEvents.length).padStart(2, "0")} />
+            <p className="mt-4 max-w-xl text-[15px] text-cream/70">
+              LAST TICKETS for Caribang Festival Aruba. Event details and previous events are on the events page.
+            </p>
+            <div className="mt-8 flex flex-col items-start gap-8 md:flex-row md:items-end">
+              {upcomingCaribangEvents.map((event) => (
+                <EventCard key={event.title} {...event} />
+              ))}
+            </div>
+            <p className="mt-8">
+              <Link
+                to="/events"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-cream/80 transition-colors hover:text-cream"
+              >
+                Event details and previous events
+                <ArrowRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+              </Link>
+            </p>
+          </div>
+        </section>
+
+        <section id="menu" className="section-space overflow-hidden bg-immersive-plain">
+          <div className="unvrs-gutter">
+            <RailHeader title="Our Story" count="04" />
+            <div className="mt-4 flex items-start gap-4">
+              <img
+                src={palmWit.url}
+                alt=""
+                aria-hidden="true"
+                className="kk-spin-slow mt-1 h-12 w-12 shrink-0 object-contain"
+              />
+              <div className="max-w-2xl">
+                <p className="font-display text-xl text-cream md:text-2xl">One Caribbean Family. Worldwide.</p>
+                <p className="mt-3 text-[15px] text-cream/75 md:text-base">
+                  From the islands of <StoryLink to="/aruba">Aruba</StoryLink> and{" "}
+                  <StoryLink to="/curacao">Curaçao</StoryLink> to the cities of{" "}
+                  <StoryLink to="/amsterdam">Amsterdam</StoryLink>, <StoryLink to="/rotterdam">Rotterdam</StoryLink> and{" "}
+                  <StoryLink to="/den-haag">The Hague</StoryLink>, Caribang brings Caribbean music, culture and people
+                  together across borders.
+                </p>
               </div>
             </div>
           </div>
-          <div className="relative overflow-hidden pb-20 md:pb-24">
-            <div className="story-marquee flex w-max py-3">
-              {[0, 1].map((dup) => (
-                <div
-                  key={dup}
-                  aria-hidden={dup === 1 || undefined}
-                  className="flex shrink-0 gap-6 pr-6 sm:gap-8 sm:pr-8"
-                >
-                  {storyCards.map((card, i) => (
-                    <motion.article
-                      data-m
-                      key={`${dup}-${card.title}`}
-                      className="group w-[80vw] max-w-[360px] shrink-0 rounded-[2rem] bg-cream p-5 sm:w-[340px] sm:max-w-none md:w-[360px]"
-                      initial={{ opacity: 0, y: 48, rotate: dropTilts[i] ?? 0 }}
-                      whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
-                      transition={{ type: "spring", stiffness: 140, damping: 16, delay: i * 0.12 }}
-                      {...(fine ? { whileHover: { rotate: -1.5, transition: { duration: 0.35, ease } } } : {})}
-                    >
-                      <div className="overflow-hidden rounded-[12px]">
-                        <img
-                          src={card.img}
-                          alt={dup === 0 ? card.alt : ""}
-                          loading="lazy"
-                          className="zoom-on-hover aspect-[4/5] w-full object-cover"
-                        />
-                      </div>
-                      <div className="px-1 pt-5 text-ink">
-                        <h3 className="font-display text-2xl">{card.title}</h3>
-                        <p className="mt-2 text-[15px] leading-relaxed opacity-75">{card.desc}</p>
-                      </div>
-                    </motion.article>
-                  ))}
-                </div>
+          <Carousel opts={{ align: "start", slidesToScroll: 1 }} aria-label="Our Story" className="mt-8">
+            <CarouselContent className="ml-0 pl-5 md:pl-10">
+              {storyCards.map((card) => (
+                <CarouselItem key={card.title} className="basis-[78%] pl-4 sm:basis-[46%] lg:basis-[28%]">
+                  <article className="relative aspect-[3/4] overflow-hidden bg-ink">
+                    <img src={card.img} alt={card.alt} loading="lazy" className="h-full w-full object-cover" />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5">
+                      <h3 className="font-display text-2xl text-cream">{card.title}</h3>
+                      <p className="mt-2 text-sm text-cream/75">{card.desc}</p>
+                    </div>
+                  </article>
+                </CarouselItem>
               ))}
+            </CarouselContent>
+            <div className="unvrs-gutter mt-6 flex justify-end gap-3">
+              <CarouselPrevious
+                aria-label="Previous story"
+                className="static size-11 translate-y-0 rounded-none border-cream/20 bg-cream/5 text-cream hover:bg-cream/15 hover:text-cream"
+              />
+              <CarouselNext
+                aria-label="Next story"
+                className="static size-11 translate-y-0 rounded-none border-cream/20 bg-cream/5 text-cream hover:bg-cream/15 hover:text-cream"
+              />
+            </div>
+          </Carousel>
+        </section>
+
+        <section id="brand-showcase" aria-label="Caribang brand showcase" className="relative min-h-[70vh] overflow-hidden bg-ink">
+          <img
+            src={festivalFrames[0].img}
+            alt={festivalFrames[0].alt}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/35" aria-hidden="true" />
+          <div className="unvrs-gutter relative z-10 flex min-h-[70vh] flex-col justify-between py-10 md:py-14">
+            <div>
+              <p className="text-sm text-cream/70">Caribang Festival</p>
+              <h2 className="unvrs-rail-title mt-3 max-w-xl font-display text-cream">One island family</h2>
+            </div>
+            <div className="flex flex-col items-start gap-5 md:items-end md:text-right">
+              <p className="max-w-md font-display text-3xl text-cream md:text-5xl">Grab your tickets</p>
+              <a
+                href={upcoming?.href ?? "https://www.eventbrite.nl/e/caribang-festival-2026-tickets-2003819359646"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-cream px-8 py-3 text-sm font-semibold text-ink"
+              >
+                Get tickets
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </section>
 
-        <CaribangSections />
-
-        <footer className="relative bg-immersive-plain pt-20 pb-14 text-center text-cream md:pt-24 md:pb-16">
-          <div className="absolute top-0 left-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-cream bg-announcement-bg md:h-24 md:w-24">
-            <motion.img
-              data-m
-              src={palmWit.url}
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              className="h-12 w-auto md:h-14"
-              whileInView={{ rotate: [0, -16, 13, -9, 5, 0] }}
-              viewport={{ once: true, amount: 0.8 }}
-              transition={{ duration: 1, ease: "easeInOut", delay: 0.2 }}
+        <section id="flavors" aria-labelledby="past-events-heading" className="section-space bg-immersive-plain">
+          <div className="unvrs-gutter">
+            <RailHeader
+              id="past-events-heading"
+              title="Previous events"
+              count={String(caribangPastEvents.length).padStart(2, "0")}
             />
+            <p className="mt-4 max-w-xl text-[15px] text-cream/70">
+              A look back at the nights we danced together, globally.
+            </p>
           </div>
-          <img
-            src={logoWit.url}
-            alt="Caribang"
-            loading="lazy"
-            className="mx-auto h-16 w-auto max-w-[85%] object-contain md:h-24"
-          />
-          <p className="mt-12 font-display text-2xl font-semibold! tracking-normal! text-cream md:text-3xl">
-            Follow us
-          </p>
-          <SocialTooltip className="mt-5 gap-3" items={socialItems} />
-          <FooterLinks />
-          <p className="mt-6 text-sm opacity-60">© 2026 Caribang</p>
-          <DesignCredit />
-        </footer>
-      </div>
-    </MotionConfig>
-  );
-}
-
-const globeMarkers: GlobeMarker[] = [];
-
-const festivalFrames = [
-  {
-    name: "Stage",
-    img: festival1.url,
-    alt: "Performers on stage at Caribang Festival",
-    bgClass: "bg-club-4",
-  },
-  {
-    name: "Friends",
-    img: festival2.url,
-    alt: "Friends enjoying Caribang Festival",
-    bgClass: "bg-club-2",
-  },
-  {
-    name: "Selfie",
-    img: festival3.url,
-    alt: "Festival guests taking a selfie under blue lights",
-    bgClass: "bg-club-1",
-  },
-  {
-    name: "Dance",
-    img: festival4.url,
-    alt: "Guest dancing at Caribang Festival",
-    bgClass: "bg-club-3",
-  },
-] as const;
-
-const reels = Array.from({ length: 4 }, () => caribangReels).flat();
-
-function CaribangSections() {
-  const [frameIndex, setFrameIndex] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => {
-      setFrameIndex((i) => (i + 1) % festivalFrames.length);
-    }, 1500);
-    return () => window.clearInterval(id);
-  }, []);
-
-  const activeFrame = festivalFrames[frameIndex] ?? festivalFrames[0];
-
-  return (
-    <>
-      <section id="brand-showcase" aria-label="Caribang brand showcase" className="bg-background">
-        <div className="grid w-full grid-cols-1 md:grid-cols-2">
-          <div className="relative aspect-[4/5] overflow-hidden bg-ink sm:aspect-square md:aspect-auto md:h-[min(50vw,680px)]">
-            {festivalFrames.map((frame, i) => (
-              <img
-                key={frame.name}
-                src={frame.img}
-                alt={i === frameIndex ? frame.alt : ""}
-                aria-hidden={i !== frameIndex || undefined}
-                loading="lazy"
-                decoding="async"
-                className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ${i === frameIndex ? "opacity-100" : "opacity-0"}`}
-              />
-            ))}
-            <div
-              className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent"
-              aria-hidden="true"
-            />
-            <motion.img
-              data-m
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 3.4, ease: "easeInOut", repeat: Infinity }}
-              src={palmWit.url}
-              alt="Caribang icon"
-              className="absolute bottom-5 left-1/2 z-10 h-auto w-16 -translate-x-1/2 drop-shadow-lg sm:w-24 md:right-10 md:bottom-10 md:left-auto md:w-28 md:translate-x-0 lg:w-32"
-            />
-          </div>
-          <div
-            className={`flex h-40 items-center justify-center px-10 py-8 transition-colors sm:h-auto sm:aspect-[2/1] sm:p-10 duration-300 md:aspect-auto md:h-[min(50vw,680px)] md:p-16 ${activeFrame.bgClass}`}
-          >
-            <motion.img
-              data-m
-              key={frameIndex}
-              initial={{ scale: 0.94 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", stiffness: 420, damping: 14 }}
-              src={logoWit.url}
-              alt="Caribang"
-              className="h-auto w-[62%] max-w-[440px] md:w-[76%]"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section id="flavors" aria-labelledby="past-events-heading" className="bg-immersive text-cream">
-        <div className="content-shell section-space px-6">
-          <h2 id="past-events-heading" className="section-heading font-display">
-            <WordReveal text="Previous events" stagger={0.18} />
-          </h2>
-          <p className="mt-4 max-w-xl text-[15px] text-white md:text-base">
-            A look back at the nights we danced together, globally.
-          </p>
-          <Carousel opts={{ align: "start", slidesToScroll: 1 }} aria-label="Previous events" className="mt-8 md:mt-12">
-            <CarouselContent className="-ml-5">
+          <Carousel opts={{ align: "start", slidesToScroll: 1 }} aria-label="Previous events" className="mt-8">
+            <CarouselContent className="ml-0 pl-5 md:pl-10">
               {caribangPastEvents.map((ev) => (
-                <CarouselItem key={`${ev.title}-${ev.date}`} className="basis-[86%] pl-5 sm:basis-1/2 lg:basis-1/3">
-                  <article className="h-full overflow-hidden rounded-2xl border border-cream/15 bg-cream/5">
+                <CarouselItem key={`${ev.title}-${ev.date}`} className="basis-[78%] pl-4 sm:basis-[46%] lg:basis-[28%]">
+                  <article className="h-full overflow-hidden bg-cream/5">
                     <div className="aspect-[4/5] overflow-hidden bg-announcement-bg">
                       <img
                         src={ev.image}
@@ -401,89 +322,88 @@ function CaribangSections() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <div className="mt-6 flex justify-end gap-3">
+            <div className="unvrs-gutter mt-6 flex justify-end gap-3">
               <CarouselPrevious
                 aria-label="Previous event"
-                className="static size-11 translate-y-0 border-cream/20 bg-cream/5 text-cream hover:bg-cream/15 hover:text-cream"
+                className="static size-11 translate-y-0 rounded-none border-cream/20 bg-cream/5 text-cream hover:bg-cream/15 hover:text-cream"
               />
               <CarouselNext
                 aria-label="Next event"
-                className="static size-11 translate-y-0 border-cream/20 bg-cream/5 text-cream hover:bg-cream/15 hover:text-cream"
+                className="static size-11 translate-y-0 rounded-none border-cream/20 bg-cream/5 text-cream hover:bg-cream/15 hover:text-cream"
               />
             </div>
           </Carousel>
-        </div>
-      </section>
+        </section>
 
-      <section id="reels" className="section-space overflow-hidden bg-club-mix text-ink">
-        <div
-          data-reveal
-          className="content-shell flex flex-col items-center gap-6 px-6 text-center md:flex-row md:items-end md:justify-between md:text-left"
-        >
-          <div>
-            <h2 className="section-heading max-w-xl font-display text-white">Watch us on Instagram</h2>
-          </div>
-          <a
-            href="https://www.instagram.com/caribang/"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream"
+        <section id="reels" className="section-space overflow-hidden bg-club-mix text-ink">
+          <div
+            data-reveal
+            className="unvrs-gutter flex flex-col items-center gap-6 text-center md:flex-row md:items-end md:justify-between md:text-left"
           >
-            Follow us <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
-          </a>
-        </div>
-        <div className="reels-track-wrap relative mt-12 overflow-hidden">
-          <div className="reels-marquee flex w-max py-3">
-            {[0, 1].map((dup) => (
-              <div key={dup} aria-hidden={dup === 1 || undefined} className="flex shrink-0 gap-5 pr-5 sm:gap-6 sm:pr-6">
-                {reels.map((reel, index) => (
-                  <a
-                    key={`${dup}-${index}-${reel.id}`}
-                    href={reel.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    tabIndex={dup === 1 || index >= caribangReels.length ? -1 : undefined}
-                    aria-label={`View Caribang reel ${(index % caribangReels.length) + 1} on Instagram`}
-                    className="group relative isolate block aspect-[9/16] w-[240px] shrink-0 overflow-hidden rounded-[2rem] bg-ink/10 sm:w-[270px]"
-                  >
-                    <ReelVideo src={reel.src} poster={reel.poster} />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 z-10 h-20 bg-gradient-to-b from-ink/65 via-ink/25 to-transparent"
-                    />
-                    <div className="pointer-events-none absolute left-3.5 top-3.5 z-20 flex items-center gap-2.5">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-ink p-1.5 ring-1 ring-cream/40">
-                        <img src={palmWit.url} alt="" aria-hidden="true" className="h-full w-full object-contain" />
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-sm font-semibold tracking-tight text-cream drop-shadow-sm">
-                        caribang
-                        <BadgeCheck
-                          aria-hidden="true"
-                          className="h-4 w-4 shrink-0 fill-verified stroke-cream"
-                          strokeWidth={2.5}
-                        />
-                      </span>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            ))}
+            <div>
+              <h2 className="section-heading max-w-xl font-display text-white">Watch us on Instagram</h2>
+            </div>
+            <a
+              href="https://www.instagram.com/caribang/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream"
+            >
+              Follow us <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+            </a>
           </div>
-        </div>
-      </section>
+          <div className="reels-track-wrap relative mt-12 overflow-hidden">
+            <div className="reels-marquee flex w-max py-3">
+              {[0, 1].map((dup) => (
+                <div key={dup} aria-hidden={dup === 1 || undefined} className="flex shrink-0 gap-5 pr-5 sm:gap-6 sm:pr-6">
+                  {reels.map((reel, index) => (
+                    <a
+                      key={`${dup}-${index}-${reel.id}`}
+                      href={reel.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={dup === 1 || index >= caribangReels.length ? -1 : undefined}
+                      aria-label={`View Caribang reel ${(index % caribangReels.length) + 1} on Instagram`}
+                      className="group relative isolate block aspect-[9/16] w-[240px] shrink-0 overflow-hidden rounded-[2rem] bg-ink/10 sm:w-[270px]"
+                    >
+                      <ReelVideo src={reel.src} poster={reel.poster} />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-20 bg-gradient-to-b from-ink/65 via-ink/25 to-transparent"
+                      />
+                      <div className="pointer-events-none absolute left-3.5 top-3.5 z-20 flex items-center gap-2.5">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-ink p-1.5 ring-1 ring-cream/40">
+                          <img src={palmWit.url} alt="" aria-hidden="true" className="h-full w-full object-contain" />
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-sm font-semibold tracking-tight text-cream drop-shadow-sm">
+                          caribang
+                          <BadgeCheck
+                            aria-hidden="true"
+                            className="h-4 w-4 shrink-0 fill-verified stroke-cream"
+                            strokeWidth={2.5}
+                          />
+                        </span>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      <section id="visit" aria-labelledby="visit-heading" className="bg-immersive text-cream">
-        <div className="content-shell section-space px-6">
-          <div className="grid items-center gap-12 md:grid-cols-2">
+        <section id="visit" aria-labelledby="visit-heading" className="section-space bg-immersive-plain">
+          <div className="unvrs-gutter grid items-start gap-12 md:grid-cols-2 md:gap-16">
             <div className="min-w-0">
-              <h2 id="visit-heading" data-reveal className="section-heading font-display">
+              <h2 id="visit-heading" className="unvrs-rail-title font-display">
                 Where we go next
               </h2>
-              <p className="mt-4 max-w-md text-base text-white">
+              <p className="mt-4 max-w-md text-base text-cream/75">
                 Our upcoming events across the globe. Grab your tickets.
               </p>
+              <EventGlobe markers={globeMarkers} className="mt-10 w-full" />
             </div>
-            <ul className="grid gap-3">
+            <ul className="grid gap-3 bg-cream/5 p-6 md:p-8">
               {upcomingCaribangEvents.map((event) => (
                 <li key={event.title}>
                   <a
@@ -491,13 +411,13 @@ function CaribangSections() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Get tickets for ${event.title}`}
-                    className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-2xl border border-cream/15 bg-cream/5 p-4 transition-colors hover:bg-cream/10"
+                    className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-cream/15 py-4"
                   >
                     <span className="min-w-0">
                       <span className="block font-display text-xl">{event.title}</span>
-                      <span className="block text-sm text-white">{event.location}</span>
+                      <span className="block text-sm text-cream/70">{event.location}</span>
                     </span>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-cream px-4 py-2 text-sm font-semibold text-ink">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-cream">
                       Get tickets
                       <ArrowUpRight className="size-4" aria-hidden="true" />
                     </span>
@@ -506,9 +426,78 @@ function CaribangSections() {
               ))}
             </ul>
           </div>
-          <EventGlobe markers={globeMarkers} className="mt-14 w-full" />
-        </div>
-      </section>
-    </>
+        </section>
+
+        <footer className="bg-immersive-plain px-5 pb-10 pt-16 text-cream md:px-10 md:pt-20">
+          <div className="grid gap-10 md:grid-cols-3">
+            <div>
+              <p className="font-display text-lg">Follow us</p>
+              <SocialTooltip className="mt-4 justify-start gap-3" items={socialItems} />
+            </div>
+            <div>
+              <p className="font-display text-lg">Pages</p>
+              <ul className="mt-4 space-y-2 text-sm text-cream/70">
+                <li>
+                  <Link to="/about" className="hover:text-cream">
+                    About
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/events" className="hover:text-cream">
+                    Events
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/media" className="hover:text-cream">
+                    Media
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/contact" className="hover:text-cream">
+                    Contact
+                  </Link>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p className="font-display text-lg">Cities</p>
+              <ul className="mt-4 space-y-2 text-sm text-cream/70">
+                <li>
+                  <Link to="/amsterdam" className="hover:text-cream">
+                    Amsterdam
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/rotterdam" className="hover:text-cream">
+                    Rotterdam
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/den-haag" className="hover:text-cream">
+                    Den Haag
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/aruba" className="hover:text-cream">
+                    Aruba
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/curacao" className="hover:text-cream">
+                    Curaçao
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div className="mt-16 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+            <img src={palmWit.url} alt="" aria-hidden="true" className="h-12 w-12 object-contain" />
+            <img src={logoWit.url} alt="Caribang" loading="lazy" className="h-16 w-auto max-w-[85%] object-contain md:h-24" />
+          </div>
+          <p className="mt-6 text-sm text-cream/60">© 2026 Caribang</p>
+          <DesignCredit />
+        </footer>
+      </div>
+    </MotionConfig>
   );
 }

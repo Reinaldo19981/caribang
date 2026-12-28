@@ -25,13 +25,13 @@ export function CaribangPageLayout({
   back,
 }: CaribangPageLayoutProps) {
   return (
-    <div className="min-h-screen bg-background text-ink">
+    <div className="min-h-screen bg-background text-cream">
       <main>
-        <header className="content-shell px-6 pb-16 pt-10 md:pb-24 md:pt-16">
+        <header className="unvrs-gutter pb-16 pt-10 md:pb-24 md:pt-16">
           {back && (
             <Link
               to={back.to}
-              className="mb-8 inline-flex items-center gap-2 rounded-full text-sm font-semibold text-ink/70 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:mb-10"
+              className="mb-8 inline-flex items-center gap-2 rounded-full text-sm font-semibold text-cream/70 transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream md:mb-10"
             >
               <ArrowLeft className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
               {back.label}
@@ -40,7 +40,7 @@ export function CaribangPageLayout({
           <h1 className="max-w-4xl font-display text-5xl leading-[1.04] tracking-[-0.04em] md:text-8xl">
             {title}
           </h1>
-          <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-ink/70 md:text-lg">
+          <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-cream/70 md:text-lg">
             {description}
           </p>
         </header>
