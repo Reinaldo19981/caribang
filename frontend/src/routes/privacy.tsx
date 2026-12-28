@@ -13,7 +13,7 @@ export const Route = createFileRoute("/privacy")({
 function PrivacyPage() {
   return (
     <CaribangPageLayout title="Privacy Policy" description={description}>
-      <section className="ade-gutter pb-20 md:pb-28" aria-label="Privacy policy details">
+      <section className="ade-gutter pb-28 md:pb-28" aria-label="Privacy policy details">
         <div className="max-w-2xl space-y-10 text-[15px] leading-relaxed text-ink/75 md:text-base">
           <div>
             <h2 className="font-display text-2xl text-ink md:text-3xl">This website</h2>

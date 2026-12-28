@@ -43,6 +43,13 @@ it("announces Caribbean music and events without a festival countdown", () => {
   expect(container.textContent).not.toMatch(/CARIBANG FESTIVAL BEGINS IN:/);
 });
 
+it("paints the announcement bar yellow with black letters", () => {
+  const { container } = render(<SiteHeader />);
+  const bar = container.querySelector('[aria-label="Announcement"]');
+  expect(bar?.className).toContain("bg-[#ffff05]");
+  expect(bar?.className).toContain("text-black");
+});
+
 it("links the main navigation to the Caribang content pages", () => {
   render(<SiteHeader />);
   const navigation = screen.getByRole("navigation", { name: "Main navigation" });

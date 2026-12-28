@@ -70,7 +70,7 @@ export function SiteHeader() {
       <div
         role="region"
         aria-label="Announcement"
-        className="fixed inset-x-0 top-0 z-20 h-9 overflow-hidden bg-announcement-bg text-cream"
+        className="fixed inset-x-0 top-0 z-[60] h-9 overflow-hidden bg-[#ffff05] text-black"
       >
         <p className="sr-only">Caribang is Caribbean music and events.</p>
         <div
@@ -86,7 +86,7 @@ export function SiteHeader() {
                     className="flex shrink-0 items-center gap-5 pr-5 text-[11px] font-semibold uppercase tracking-widest md:text-xs"
                   >
                     {text}
-                    <img src={palmWit.url} alt="" className="h-5 w-auto" />
+                    <img src={palmWit.url} alt="" className="h-5 w-auto brightness-0" />
                   </span>
                 )),
               )}
@@ -105,7 +105,7 @@ export function SiteHeader() {
         aria-label={open ? "Mobile navigation" : undefined}
         data-open={open}
         data-compact={solid}
-        className="dynamic-island fixed z-20 text-cream"
+        className="dynamic-island fixed z-50 text-cream"
       >
         <div className="island-top">
         <Link to="/" aria-label="Caribang home" className="island-logo flex items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream">
@@ -125,7 +125,7 @@ export function SiteHeader() {
         </Link>
         <button
           type="button"
-          className="island-toggle rounded-full p-2.5 focus-visible:outline-2 focus-visible:outline-cream sm:hidden"
+          className="island-toggle inline-flex size-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-cream sm:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-controls="island-mobile-content"
           aria-expanded={open}
@@ -179,9 +179,9 @@ export function SiteHeader() {
           <Link
             to="/contact"
             onClick={() => setOpen(false)}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-cream px-5 py-3 font-semibold text-ink transition active:scale-[0.98]"
+            className="island-tickets-mobile inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-cream px-5 py-3 text-ink transition active:scale-[0.98]"
           >
-            Contact
+            CONTACT
             <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
           </Link>
           <div className="flex justify-center">

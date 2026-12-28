@@ -28,12 +28,12 @@ function ContactPage() {
 
   return (
     <CaribangPageLayout title="Contact" description={description} hideHeader>
-      <section className="ade-gutter pb-20 pt-10 md:pb-28 md:pt-16" aria-labelledby="contact-heading">
-        <div className="grid items-start gap-12 md:grid-cols-2 md:gap-16 lg:gap-24">
+      <section className="ade-gutter pb-36 pt-8 md:pb-28 md:pt-16" aria-labelledby="contact-heading">
+        <div className="grid items-start gap-8 md:grid-cols-2 md:gap-16 lg:gap-24">
           <div>
             <h1
               id="contact-heading"
-              className="max-w-xl font-display text-5xl leading-[1.04] tracking-[-0.04em] text-ink md:text-8xl"
+              className="max-w-xl font-display text-4xl leading-[1.04] tracking-[-0.04em] text-ink sm:text-5xl md:text-8xl"
             >
               Contact
             </h1>
@@ -59,7 +59,7 @@ function ContactPage() {
           </div>
           <form
             onSubmit={onSubmit}
-            className="border border-ink/10 bg-white/50 p-6 md:p-8"
+            className="w-full border border-ink/10 bg-white/50 p-4 sm:p-6 md:p-8"
             aria-label="Contact form"
           >
             <div className="grid gap-5">
@@ -95,7 +95,7 @@ function ContactPage() {
             </div>
             <button
               type="submit"
-              className="mt-6 inline-flex items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream"
+              className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream sm:w-auto"
             >
               Send
             </button>

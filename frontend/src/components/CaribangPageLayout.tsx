@@ -29,7 +29,7 @@ export function CaribangPageLayout({
     <div className="min-h-screen bg-background text-foreground">
       <main>
         {hideHeader ? null : (
-          <header className="ade-gutter pb-16 pt-10 md:pb-24 md:pt-16">
+          <header className="ade-gutter pb-12 pt-8 md:pb-24 md:pt-16">
             {back && (
               <Link
                 to={back.to}
@@ -39,7 +39,7 @@ export function CaribangPageLayout({
                 {back.label}
               </Link>
             )}
-            <h1 className="max-w-4xl font-display text-5xl leading-[1.04] tracking-[-0.04em] text-ink md:text-8xl">
+            <h1 className="max-w-4xl font-display text-4xl leading-[1.04] tracking-[-0.04em] text-ink sm:text-5xl md:text-8xl">
               {title}
             </h1>
             <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-ink/70 md:text-lg">
@@ -49,7 +49,7 @@ export function CaribangPageLayout({
         )}
         {children}
       </main>
-      <footer className="ade-gutter bg-immersive-plain pb-14 pt-20 text-center text-cream md:pb-16 md:pt-24">
+      <footer className="ade-gutter bg-immersive-plain pb-28 pt-16 text-center text-cream md:pb-16 md:pt-24">
         <Link
           to="/"
           aria-label="Caribang home"

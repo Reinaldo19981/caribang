@@ -5,7 +5,7 @@ export function DesignCredit() {
         href="https://studiocreativo.nl"
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-2 text-cream/60"
+        className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 text-cream/60"
         aria-label="Design in collaboration with, studiocreativo.nl"
       >
         Design in collaboration with

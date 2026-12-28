@@ -590,11 +590,20 @@ html {
 .island-toggle {
   justify-self: end;
 }
-.island-tickets {
+.island-tickets,
+.island-tickets-mobile {
   font-family: "Suisse Mono", ui-monospace, monospace;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: uppercase;
+}
+html.cookie-banner-open body {
+  padding-bottom: 11.5rem;
+}
+@media (min-width: 640px) {
+  html.cookie-banner-open body {
+    padding-bottom: 9rem;
+  }
 }
 .island-mobile-content {
   display: grid;
@@ -610,7 +619,7 @@ html {
 }
 .dynamic-island[data-open="true"] {
   border-radius: 0;
-  background: oklch(0.12 0 0 / 0.96);
+  background: oklch(0.12 0 0);
 }
 .dynamic-island[data-open="true"] .island-mobile-content {
   grid-template-rows: 1fr;
@@ -631,7 +640,7 @@ html {
   filter: brightness(0);
 }
 .dynamic-island[data-compact="true"][data-open="true"] {
-  background: oklch(0.12 0 0 / 0.96);
+  background: oklch(0.12 0 0);
   color: oklch(1 0 0);
 }
 .dynamic-island[data-compact="true"][data-open="true"] .island-link,
@@ -689,7 +698,16 @@ html {
     padding: 8px 16px;
   }
   .island-top {
+    grid-template-columns: 1fr auto;
     gap: 8px;
+  }
+  .dynamic-island[data-open="true"] {
+    min-height: calc(100dvh - 36px);
+    height: calc(100dvh - 36px);
+  }
+  .dynamic-island[data-open="true"] .island-mobile-content {
+    max-height: calc(100dvh - 110px);
+    overflow: auto;
   }
 }
 @media (prefers-reduced-motion: reduce) {

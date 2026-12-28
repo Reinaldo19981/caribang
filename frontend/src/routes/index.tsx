@@ -134,16 +134,16 @@ function Index() {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/25" aria-hidden="true" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/35" aria-hidden="true" />
-          <div className="ade-gutter relative z-10 flex min-h-[calc(100vh-36px)] flex-col justify-end pb-16 pt-28 md:pb-20">
-            <p className="max-w-5xl font-display text-5xl leading-[0.92] tracking-[-0.04em] text-cream md:text-7xl lg:whitespace-nowrap">
+          <div className="ade-gutter relative z-10 flex min-h-[calc(100vh-36px)] flex-col justify-end pb-52 pt-24 md:pb-20 md:pt-28">
+            <p className="max-w-5xl font-display text-[2.35rem] leading-[0.95] tracking-[-0.04em] text-cream sm:text-5xl md:text-7xl lg:whitespace-nowrap">
               Caribbean Music & Events
             </p>
-            <p className="mt-6 max-w-xl text-base text-cream/80 md:text-lg">
+            <p className="mt-5 max-w-xl text-base text-cream/80 md:mt-6 md:text-lg">
               Club nights, festivals and island energy from Amsterdam to Aruba and Curaçao.
             </p>
             <Link
               to="/about"
-              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-cream"
+              className="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cream md:mt-8"
             >
               Our story
               <ArrowRight className="size-4" aria-hidden="true" />
@@ -249,7 +249,7 @@ function Index() {
           <Carousel opts={{ align: "start", slidesToScroll: 1 }} aria-label="Previous events" className="mt-10">
             <CarouselContent className="ml-0 pl-5 md:pl-10 lg:pl-[72px]">
               {caribangPastEvents.map((ev, index) => (
-                <CarouselItem key={`${ev.title}-${ev.date}`} className="basis-[78%] pl-4 sm:basis-[46%] lg:basis-[28%]">
+                <CarouselItem key={`${ev.title}-${ev.date}`} className="basis-[86%] pl-4 sm:basis-[46%] lg:basis-[28%]">
                   <article className="relative h-full">
                     <span
                       aria-hidden="true"
@@ -323,7 +323,7 @@ function Index() {
                       rel="noreferrer"
                       tabIndex={dup === 1 || index >= caribangReels.length ? -1 : undefined}
                       aria-label={`View Caribang reel ${(index % caribangReels.length) + 1} on Instagram`}
-                      className="group relative isolate block aspect-[9/16] w-[240px] shrink-0 overflow-hidden rounded-[2rem] bg-ink/10 sm:w-[270px]"
+                      className="group relative isolate block aspect-[9/16] w-[min(72vw,240px)] shrink-0 overflow-hidden rounded-[2rem] bg-ink/10 sm:w-[270px]"
                     >
                       <ReelVideo src={reel.src} poster={reel.poster} />
                       <div
@@ -378,7 +378,7 @@ function Index() {
           </div>
         </section>
 
-        <footer className="bg-immersive-plain px-5 pb-10 pt-16 text-cream md:px-10 md:pt-20 lg:px-[72px]">
+        <footer className="bg-immersive-plain px-5 pb-28 pt-16 text-cream md:px-10 md:pb-16 md:pt-20 lg:px-[72px]">
           <div className="grid gap-12 md:grid-cols-2">
             <div>
               <p className="font-display text-5xl md:text-6xl">Social</p>
