@@ -107,20 +107,20 @@ function Index() {
             src={islandRootsImage.url}
             alt=""
             aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="kk-hero-img absolute inset-0 h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/20" aria-hidden="true" />
           <div className="hero-copy ade-gutter relative z-10 flex min-h-[calc(100svh-36px)] flex-col justify-end pt-28 md:pt-24">
-            <p className="max-w-5xl font-display text-[2.15rem] leading-[0.95] tracking-[-0.04em] text-cream sm:text-5xl md:text-[4.75rem]">
+            <p className="kk-rise max-w-5xl font-display text-[2.15rem] leading-[0.95] tracking-[-0.04em] text-cream sm:text-5xl md:text-[4.75rem]">
               Caribbean Music & Events
             </p>
-            <p className="mt-5 max-w-xl text-sm text-cream/85 md:mt-6 md:text-base">
+            <p className="kk-rise kk-rise-2 mt-5 max-w-xl text-sm text-cream/85 md:mt-6 md:text-base">
               Club nights, festivals and island energy from Amsterdam to Aruba and Curaçao.
             </p>
             <Link
               to="/about"
-              className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cream md:text-base"
+              className="kk-rise kk-rise-3 mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cream md:text-base"
             >
               <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
               Our story
@@ -130,7 +130,7 @@ function Index() {
 
         <section id="menu" aria-labelledby="story-cards-heading" className="section-space overflow-hidden bg-background">
           <Carousel opts={{ align: "start", slidesToScroll: 1 }} aria-label="Caribang nights">
-            <div className="ade-gutter flex items-end justify-between gap-6">
+            <div data-reveal className="ade-gutter flex items-end justify-between gap-6">
               <h2 id="story-cards-heading" className="font-display text-3xl text-ink md:text-4xl">
                 Caribang nights
               </h2>
@@ -148,7 +148,7 @@ function Index() {
             <CarouselContent className="ml-0 mt-10 pl-5 md:pl-10 lg:pl-[72px]">
               {storyCards.map((card) => (
                 <CarouselItem key={card.title} className="basis-[78%] pl-4 sm:basis-[46%] lg:basis-[28%]">
-                  <article className="relative aspect-[3/4] overflow-hidden">
+                  <article className="story-card relative aspect-[3/4] overflow-hidden">
                     <img src={card.img} alt={card.alt} className="absolute inset-0 h-full w-full object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent" />
                     <div className="relative flex h-full flex-col justify-end p-5 md:p-6">
@@ -164,10 +164,10 @@ function Index() {
 
         <section className="section-space bg-background" aria-labelledby="family-heading">
           <div className="ade-gutter">
-            <h2 id="family-heading" className="ade-title max-w-3xl font-display text-ink">
+            <h2 data-reveal id="family-heading" className="ade-title max-w-3xl font-display text-ink">
               One Caribbean Family. Worldwide.
             </h2>
-            <div className="mt-10 grid gap-8 md:grid-cols-3 md:items-start">
+            <div data-reveal className="mt-10 grid gap-8 md:grid-cols-3 md:items-start">
               <p className="font-display text-2xl text-ink">From the islands to the cities</p>
               <p className="text-[15px] leading-relaxed text-ink/75 md:text-base">
                 From the islands of <StoryLink to="/aruba">Aruba</StoryLink> and{" "}
@@ -184,9 +184,9 @@ function Index() {
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
-            <div className="mt-16 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            <div data-reveal-group className="mt-16 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
               {festivalFrames.map((frame) => (
-                <figure key={frame.alt} className="min-w-0">
+                <figure key={frame.alt} className="story-card min-w-0 overflow-hidden">
                   <img src={frame.img} alt={frame.alt} className="aspect-[3/4] w-full object-cover" />
                 </figure>
               ))}
@@ -196,7 +196,7 @@ function Index() {
 
         <section id="flavors" aria-labelledby="past-events-heading" className="section-space overflow-hidden bg-background">
           <div className="ade-gutter">
-            <h2 id="past-events-heading" className="border-b border-ink/20 pb-4 font-display text-3xl text-ink md:text-4xl">
+            <h2 data-reveal id="past-events-heading" className="border-b border-ink/20 pb-4 font-display text-3xl text-ink md:text-4xl">
               Previous events
             </h2>
           </div>
@@ -211,7 +211,7 @@ function Index() {
                     >
                       {index + 1}
                     </span>
-                    <div className="relative z-10 overflow-hidden bg-ink/5">
+                    <div className="event-poster relative z-10 overflow-hidden bg-ink/5">
                       <div className="aspect-[4/5] overflow-hidden bg-announcement-bg">
                         <img
                           src={ev.image}
@@ -307,7 +307,7 @@ function Index() {
 
         <section id="visit" aria-labelledby="visit-heading" className="section-space bg-background">
           <div className="ade-gutter grid items-start gap-12 md:grid-cols-2 md:gap-16">
-            <div className="min-w-0">
+            <div data-reveal className="min-w-0">
               <h2 id="visit-heading" className="ade-title font-display text-ink">
                 Where we gather
               </h2>
@@ -316,12 +316,12 @@ function Index() {
               </p>
               <EventGlobe markers={globeMarkers} className="mt-10 w-full" />
             </div>
-            <ul className="grid gap-3">
+            <ul data-reveal-group className="grid gap-3">
               {cities.map((city) => (
                 <li key={city.to}>
                   <Link
                     to={city.to}
-                    className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-ink/15 py-4"
+                    className="city-row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-ink/15 py-4"
                   >
                     <span className="font-display text-xl text-ink">{city.label}</span>
                     <ArrowRight className="size-4 text-ink" aria-hidden="true" />
@@ -333,7 +333,7 @@ function Index() {
         </section>
 
         <footer className="bg-immersive-plain px-5 pb-28 pt-16 text-cream md:px-10 md:pb-16 md:pt-20 lg:px-[72px]">
-          <div className="grid gap-12 md:grid-cols-2">
+          <div data-reveal className="grid gap-12 md:grid-cols-2">
             <div>
               <p className="font-display text-5xl md:text-6xl">Social</p>
               <SocialTooltip className="mt-6 justify-start gap-3" items={socialItems} />

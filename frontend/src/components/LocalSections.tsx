@@ -53,7 +53,7 @@ export function LocalIntro({
     <section className="bg-background text-ink" aria-labelledby={id}>
       <div className="ade-gutter section-space grid items-center gap-12 md:grid-cols-2 md:gap-16">
         <div className="min-w-0">
-          <h2 id={id} className="section-heading font-display">
+          <h2 data-reveal id={id} className="section-heading font-display">
             {heading}
           </h2>
           <div className="mt-6 space-y-5 text-[15px] leading-relaxed text-ink/75 md:text-base">
@@ -89,18 +89,18 @@ export function BrandPanel({ bgClass }: { bgClass: string }) {
   );
 }
 
-/** Dutch notice for cities without announced dates. */
+/** Notice for cities without announced dates. */
 export function NoDatesListed({ city }: { city: string }) {
   return (
     <section className="bg-background text-ink" aria-labelledby="dates-heading">
       <div className="ade-gutter pb-20 md:pb-28">
-        <div className={`${card} p-6 md:p-10`}>
+        <div data-reveal className={`${card} p-6 md:p-10`}>
           <h2 id="dates-heading" className="font-display text-3xl md:text-4xl">
-            Data in {city}
+            Dates in {city}
           </h2>
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink/75 md:text-base">
-            Er staan op dit moment geen data gepland voor {city}. Nieuwe edities kondigen we als
-            eerste aan op Instagram, dus volg @caribang om niets te missen.
+            There are no dates planned for {city} right now. We announce new editions first on
+            Instagram, so follow @caribang so you do not miss them.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
@@ -110,18 +110,18 @@ export function NoDatesListed({ city }: { city: string }) {
               className={primaryButton}
             >
               <Instagram className="size-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-              Volg @caribang op Instagram
+              Follow @caribang on Instagram
             </a>
             <Link to="/events" className={secondaryButton}>
-              Bekijk alle events
+              See all events
               <ArrowRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
             </Link>
           </div>
           <p className="mt-10 border-t border-ink/15 pt-6 text-sm text-ink/70">
-            Recente Caribang-nachten in het Caribisch gebied:{" "}
+            Recent Caribang nights in the Caribbean:{" "}
             {caribangEvents.map((event, i) => (
               <span key={event.slug}>
-                {i > 0 && " en "}
+                {i > 0 && " and "}
                 <Link
                   to="/events/$slug"
                   params={{ slug: event.slug }}
@@ -155,7 +155,7 @@ export function PastEditions({
   return (
     <section className="bg-background text-ink" aria-labelledby="past-heading">
       <div className="ade-gutter pb-20 md:pb-28">
-        <h2 id="past-heading" className="font-display text-3xl md:text-4xl">
+        <h2 data-reveal id="past-heading" className="font-display text-3xl md:text-4xl">
           {heading}
         </h2>
         {intro && <p className="mt-4 max-w-xl text-[15px] text-ink/75 md:text-base">{intro}</p>}
@@ -281,9 +281,9 @@ export function LiveSetsFor({
 }
 
 const placeLinks = [
-  { to: "/amsterdam", label: "Amsterdam", lang: "nl" },
-  { to: "/rotterdam", label: "Rotterdam", lang: "nl" },
-  { to: "/den-haag", label: "Den Haag", lang: "nl" },
+  { to: "/amsterdam", label: "Amsterdam", lang: "en" },
+  { to: "/rotterdam", label: "Rotterdam", lang: "en" },
+  { to: "/den-haag", label: "The Hague", lang: "en" },
   { to: "/aruba", label: "Aruba", lang: "en" },
   { to: "/curacao", label: "Curaçao", lang: "en" },
 ] as const;
@@ -294,7 +294,7 @@ export function OtherPlaces({ current, lang }: { current: string; lang: PageLang
     <section className="bg-background text-ink" aria-labelledby="places-heading">
       <div className="ade-gutter border-t border-ink/10 py-16 md:py-20">
         <h2 id="places-heading" className="font-display text-2xl md:text-3xl">
-          {lang === "nl" ? "Caribang op andere plekken" : "Caribang in other places"}
+          Caribang in other places
         </h2>
         <ul className="mt-6 flex flex-wrap gap-3">
           {placeLinks

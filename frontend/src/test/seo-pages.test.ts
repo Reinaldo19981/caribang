@@ -27,10 +27,10 @@ describe("SEO pages", () => {
     }
   });
 
-  it("marks only the Dutch city pages as nl", () => {
-    expect(langForPath("/amsterdam")).toBe("nl");
-    expect(langForPath("/den-haag/")).toBe("nl");
-    expect(langForPath("/rotterdam")).toBe("nl");
+  it("marks every page as English", () => {
+    expect(langForPath("/amsterdam")).toBe("en");
+    expect(langForPath("/den-haag/")).toBe("en");
+    expect(langForPath("/rotterdam")).toBe("en");
     expect(langForPath("/aruba")).toBe("en");
     expect(langForPath("/events/caribang-curacao-2026")).toBe("en");
   });

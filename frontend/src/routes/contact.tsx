@@ -33,11 +33,11 @@ function ContactPage() {
           <div>
             <h1
               id="contact-heading"
-              className="max-w-xl font-display text-4xl leading-[1.04] tracking-[-0.04em] text-ink sm:text-5xl md:text-8xl"
+              className="kk-rise max-w-xl font-display text-4xl leading-[1.04] tracking-[-0.04em] text-ink sm:text-5xl md:text-8xl"
             >
               Contact
             </h1>
-            <p className="mt-6 max-w-md text-[15px] leading-relaxed text-ink/70 md:text-lg">
+            <p className="kk-rise kk-rise-2 mt-6 max-w-md text-[15px] leading-relaxed text-ink/70 md:text-lg">
               Questions about Caribang nights, bookings, or this website? Send a message and we will get back to you.
             </p>
             <p className="mt-6 text-sm text-ink/60">
@@ -59,7 +59,7 @@ function ContactPage() {
           </div>
           <form
             onSubmit={onSubmit}
-            className="w-full border border-ink/10 bg-white/50 p-4 sm:p-6 md:p-8"
+            className="kk-rise kk-rise-3 w-full border border-ink/10 bg-white/50 p-4 sm:p-6 md:p-8"
             aria-label="Contact form"
           >
             <div className="grid gap-5">

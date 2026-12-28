@@ -5,12 +5,11 @@ export const SOCIAL_IMAGE = `${SITE_ORIGIN}/social-image.png?v=palm-95f89af`;
 
 export type PageLang = "en" | "nl";
 
-// Dutch-language city pages. Every other page is English.
-export const DUTCH_PATHS = ["/amsterdam", "/den-haag", "/rotterdam"] as const;
+// Every public page is English.
+export const DUTCH_PATHS = [] as const;
 
-export function langForPath(pathname: string): PageLang {
-  const clean = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-  return (DUTCH_PATHS as readonly string[]).includes(clean) ? "nl" : "en";
+export function langForPath(_pathname: string): PageLang {
+  return "en";
 }
 
 export function absoluteUrl(path: string) {

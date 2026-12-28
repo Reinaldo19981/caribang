@@ -17,21 +17,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Suisse Intl";
-  src: url("/fonts/suisse-intl.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Suisse Intl";
-  src: url("/fonts/suisse-intl-600.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -54,8 +39,8 @@
  */
 
 @theme inline {
-  --font-display: "Suisse Intl", sans-serif;
-  --font-sans: "Suisse Intl", sans-serif;
+  --font-display: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
   --color-cream: var(--cream);
   --color-catalog-surface: var(--catalog-surface);
   --color-ink: var(--ink);
@@ -228,16 +213,16 @@ h5,
 h6 {
   font-family: var(--font-display);
   text-transform: none;
-  font-weight: 600;
+  font-weight: 700;
 }
 .font-display {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.03em;
 }
 .font-bold,
 .font-semibold {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .content-shell {
@@ -327,12 +312,24 @@ html {
   .caribang-motion a.rounded-full > svg {
     transition: translate 220ms ease;
   }
+  .story-card img,
+  .event-poster img,
+  .city-row svg {
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
   @media (hover: hover) and (pointer: fine) {
     .caribang-motion a.rounded-full:hover {
       translate: 0 -2px;
     }
     .caribang-motion a.rounded-full:hover > svg {
       translate: 2px -2px;
+    }
+    .story-card:hover img,
+    .event-poster:hover img {
+      transform: scale(1.04);
+    }
+    .city-row:hover svg {
+      transform: translateX(4px);
     }
     .caribang-motion a.arrow-swap:hover > svg {
       translate: none;
@@ -466,6 +463,12 @@ html {
 .kk-rise-2 {
   animation-delay: 0.35s;
 }
+.kk-rise-3 {
+  animation-delay: 0.52s;
+}
+.cookie-popup {
+  animation: kk-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 .kk-spin-slow {
   animation: kk-spin 18s linear infinite;
 }
@@ -517,8 +520,15 @@ html {
   .kk-hero-img,
   .kk-rise,
   .kk-spin-slow,
-  .kk-bob {
+  .kk-bob,
+  .cookie-popup {
     animation: none !important;
+  }
+  .story-card img,
+  .event-poster img,
+  .city-row svg {
+    transition: none;
+    transform: none;
   }
   .caribang-motion a.rounded-full:hover,
   .kk-pop:hover {

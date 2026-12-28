@@ -7,6 +7,7 @@ import logoWit from "@/assets/caribang-woordmerk-wit.png.asset.json";
 import { SocialTooltip } from "@/components/ui/social-media";
 import { socialItems } from "@/lib/social-links";
 import type { PageLang } from "@/lib/seo";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 type CaribangPageLayoutProps = {
   title: string;
@@ -25,24 +26,25 @@ export function CaribangPageLayout({
   back,
   hideHeader = false,
 }: CaribangPageLayoutProps) {
+  const motionRef = useScrollReveal();
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div ref={motionRef} className="caribang-motion min-h-screen bg-background text-foreground">
       <main>
         {hideHeader ? null : (
           <header className="ade-gutter pb-12 pt-8 md:pb-24 md:pt-16">
             {back && (
               <Link
                 to={back.to}
-                className="mb-8 inline-flex items-center gap-2 rounded-full text-sm font-semibold text-ink/70 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:mb-10"
+                className="kk-rise mb-8 inline-flex items-center gap-2 rounded-full text-sm font-semibold text-ink/70 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:mb-10"
               >
                 <ArrowLeft className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
                 {back.label}
               </Link>
             )}
-            <h1 className="max-w-4xl font-display text-4xl leading-[1.04] tracking-[-0.04em] text-ink sm:text-5xl md:text-8xl">
+            <h1 className="kk-rise max-w-4xl font-display text-4xl leading-[1.04] tracking-[-0.04em] text-ink sm:text-5xl md:text-8xl">
               {title}
             </h1>
-            <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-ink/70 md:text-lg">
+            <p className="kk-rise kk-rise-2 mt-6 max-w-2xl text-[15px] leading-relaxed text-ink/70 md:text-lg">
               {description}
             </p>
           </header>
@@ -62,7 +64,7 @@ export function CaribangPageLayout({
             className="mx-auto h-16 w-auto max-w-[85%] object-contain md:h-24"
           />
         </Link>
-        <p className="mt-12 font-display text-2xl text-cream md:text-3xl">
+        <p data-reveal className="mt-12 font-display text-2xl text-cream md:text-3xl">
           Social
         </p>
         <SocialTooltip className="mt-5 justify-center gap-3" items={socialItems} />

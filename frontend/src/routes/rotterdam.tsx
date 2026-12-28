@@ -10,12 +10,12 @@ import {
 import { caribangPastEvents } from "@/lib/caribang-past-events";
 import { pageSeo } from "@/lib/seo";
 
-const title = "Caribang Rotterdam | Caribische clubavonden aan de Maas";
+const title = "Caribang Rotterdam | Caribbean club nights on the Maas";
 const description =
-  "Caribang in Rotterdam: eerdere avonden in Sahara, Superdisco en Hoek van Holland. Nog geen nieuwe data, volg @caribang op Instagram voor aankondigingen.";
+  "Caribang in Rotterdam: earlier nights at Sahara, Superdisco and Hoek van Holland. No new dates yet; follow @caribang on Instagram for announcements.";
 
 export const Route = createFileRoute("/rotterdam")({
-  head: () => pageSeo(title, description, "/rotterdam", { lang: "nl" }),
+  head: () => pageSeo(title, description, "/rotterdam"),
   component: RotterdamPage,
 });
 
@@ -26,45 +26,44 @@ const pastInCity = caribangPastEvents.filter(
 function RotterdamPage() {
   return (
     <CaribangPageLayout
-      lang="nl"
       title="Caribang Rotterdam"
-      description="Van clubnachten in de stad tot een strandfeest aan de kust: Caribang brengt Caribische muziek naar Rotterdam."
-      back={{ to: "/", label: "Terug naar home" }}
+      description="From club nights in the city to a beach party on the coast: Caribang brings Caribbean music to Rotterdam."
+      back={{ to: "/", label: "Back to home" }}
     >
       <LocalIntro
         id="intro-heading"
-        heading="Caribische energie aan de Maas"
+        heading="Caribbean energy on the Maas"
         media={<BrandPanel bgClass="bg-club-4" />}
       >
         <p>
-          Rotterdam is een stad met een grote Caribische gemeenschap, en dat voel je op de
-          dansvloer. In november 2025 stond Caribang in Sahara met Caribang presents Essovilla, rond
-          de DJ die je kent van onze live sets.
+          Rotterdam is a city with a large Caribbean community, and you feel that on the dance
+          floor. In November 2025 Caribang played Sahara with Caribang presents Essovilla, around
+          the DJ you know from our live sets.
         </p>
         <p>
-          Een maand eerder was Caribang onderdeel van de Pikaboo Halloween Party in Superdisco. En
-          aan de kust, in het Rotterdamse Hoek van Holland, vierden we in september 2025 Caribang At
-          The Beach bij Beachclub Pep.
+          A month earlier Caribang was part of the Pikaboo Halloween Party at Superdisco. And on
+          the coast, in Rotterdam's Hoek van Holland, we celebrated Caribang At The Beach at
+          Beachclub Pep in September 2025.
         </p>
         <p>
-          Wil je de sets van Essovilla terugkijken? Ze staan op onze{" "}
+          Want to watch the Essovilla sets again? They are on our{" "}
           <Link
             to="/media"
             className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
           >
-            mediapagina
+            media page
           </Link>
           .
         </p>
       </LocalIntro>
       <NoDatesListed city="Rotterdam" />
       <PastEditions
-        lang="nl"
-        heading="Eerdere edities in Rotterdam"
-        intro="Caribang-avonden in Rotterdam en Hoek van Holland, zoals vermeld op openbare evenementenlijsten."
+        lang="en"
+        heading="Earlier editions in Rotterdam"
+        intro="Caribang nights in Rotterdam and Hoek van Holland, as listed on public event listings."
         events={pastInCity}
       />
-      <OtherPlaces current="/rotterdam" lang="nl" />
+      <OtherPlaces current="/rotterdam" lang="en" />
     </CaribangPageLayout>
   );
 }

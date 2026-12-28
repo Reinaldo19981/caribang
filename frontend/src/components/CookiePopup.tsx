@@ -27,7 +27,7 @@ export function CookiePopup() {
       role="dialog"
       aria-labelledby="cookie-popup-title"
       aria-describedby="cookie-popup-copy"
-      className="fixed inset-x-3 bottom-3 z-40 mx-auto max-w-xl border border-cream/15 bg-ink p-4 text-cream shadow-[0_18px_50px_rgba(0,0,0,0.35)] sm:inset-x-4 sm:bottom-4 sm:p-5 md:inset-x-auto md:right-6 md:bottom-6 md:p-6"
+      className="cookie-popup fixed inset-x-3 bottom-3 z-40 mx-auto max-w-xl border border-cream/15 bg-ink p-4 text-cream shadow-[0_18px_50px_rgba(0,0,0,0.35)] sm:inset-x-4 sm:bottom-4 sm:p-5 md:inset-x-auto md:right-6 md:bottom-6 md:p-6"
     >
       <p id="cookie-popup-title" className="font-display text-xl tracking-[-0.03em]">
         Cookies

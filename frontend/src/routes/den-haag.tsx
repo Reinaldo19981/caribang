@@ -10,12 +10,12 @@ import {
 import { caribangPastEvents } from "@/lib/caribang-past-events";
 import { pageSeo } from "@/lib/seo";
 
-const title = "Caribang Den Haag | Caribische muziek dichtbij huis";
+const title = "Caribang The Hague | Caribbean music close to home";
 const description =
-  "Caribang voor Den Haag: nog geen data aangekondigd. Volg @caribang op Instagram voor nieuwe edities en bekijk de aankomende events in het Caribisch gebied.";
+  "Caribang for The Hague: no dates announced yet. Follow @caribang on Instagram for new editions and see events in the Caribbean.";
 
 export const Route = createFileRoute("/den-haag")({
-  head: () => pageSeo(title, description, "/den-haag", { lang: "nl" }),
+  head: () => pageSeo(title, description, "/den-haag"),
   component: DenHaagPage,
 });
 
@@ -24,52 +24,49 @@ const nearby = caribangPastEvents.filter((event) => event.city === "Hoek van Hol
 function DenHaagPage() {
   return (
     <CaribangPageLayout
-      lang="nl"
-      title="Caribang Den Haag"
-      description="Caribische clubmuziek voor de Hofstad. Nog geen datum, wel een plek om op de hoogte te blijven."
-      back={{ to: "/", label: "Terug naar home" }}
+      title="Caribang The Hague"
+      description="Caribbean club music for The Hague. No date yet, and a place to stay up to date."
+      back={{ to: "/", label: "Back to home" }}
     >
       <LocalIntro
         id="intro-heading"
-        heading="Caribang voor de Hofstad"
+        heading="Caribang for The Hague"
         media={<BrandPanel bgClass="bg-club-3" />}
       >
         <p>
-          Den Haag heeft een grote Caribische gemeenschap, met veel Arubanen en Curaçaoënaars die de
-          muziek van de eilanden een warm hart toedragen. Precies het publiek waar Caribang voor
-          bestaat.
+          The Hague has a large Caribbean community, with many Arubans and Curaçaoans who hold the
+          music of the islands close. That is exactly the crowd Caribang exists for.
         </p>
         <p>
-          Er staat nog geen Caribang-editie in Den Haag op de agenda. Dichtbij waren we wel: in
-          september 2025 vierden we Caribang At The Beach in Hoek van Holland, en in{" "}
+          There is no Caribang edition in The Hague on the calendar yet. We have been nearby: in
+          September 2025 we celebrated Caribang At The Beach in Hoek van Holland, and in{" "}
           <Link
             to="/rotterdam"
-            hrefLang="nl"
             className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
           >
             Rotterdam
           </Link>{" "}
-          stonden we in Sahara en Superdisco.
+          we played Sahara and Superdisco.
         </p>
         <p>
-          Tot die tijd kun je de live sets van Essovilla terugkijken op onze{" "}
+          Until then you can watch Essovilla's live sets on our{" "}
           <Link
             to="/media"
             className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
           >
-            mediapagina
+            media page
           </Link>
           .
         </p>
       </LocalIntro>
-      <NoDatesListed city="Den Haag" />
+      <NoDatesListed city="The Hague" />
       <PastEditions
-        lang="nl"
-        heading="In de buurt van Den Haag"
-        intro="De dichtstbijzijnde eerdere Caribang-editie, aan de kust van Hoek van Holland."
+        lang="en"
+        heading="Near The Hague"
+        intro="The closest earlier Caribang edition, on the coast of Hoek van Holland."
         events={nearby}
       />
-      <OtherPlaces current="/den-haag" lang="nl" />
+      <OtherPlaces current="/den-haag" lang="en" />
     </CaribangPageLayout>
   );
 }
