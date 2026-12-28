@@ -145,9 +145,10 @@ function Index() {
                 />
               </div>
             </div>
-            <CarouselContent className="ml-0 mt-10 pl-5 md:pl-10 lg:pl-[72px]">
+            <div className="ade-gutter mt-10">
+            <CarouselContent className="mt-0">
               {storyCards.map((card) => (
-                <CarouselItem key={card.title} className="basis-[78%] pl-4 sm:basis-[46%] lg:basis-[28%]">
+                <CarouselItem key={card.title} className="basis-[78%] sm:basis-[46%] lg:basis-[28%]">
                   <article className="story-card relative aspect-[3/4] overflow-hidden">
                     <img src={card.img} alt={card.alt} className="absolute inset-0 h-full w-full object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent" />
@@ -159,6 +160,7 @@ function Index() {
                 </CarouselItem>
               ))}
             </CarouselContent>
+            </div>
           </Carousel>
         </section>
 
@@ -201,9 +203,10 @@ function Index() {
             </h2>
           </div>
           <Carousel opts={{ align: "start", slidesToScroll: 1 }} aria-label="Previous events" className="mt-10">
-            <CarouselContent className="ml-0 pl-5 md:pl-10 lg:pl-[72px]">
+            <div className="ade-gutter">
+            <CarouselContent>
               {caribangPastEvents.map((ev, index) => (
-                <CarouselItem key={`${ev.title}-${ev.date}`} className="basis-[86%] pl-4 sm:basis-[46%] lg:basis-[28%]">
+                <CarouselItem key={`${ev.title}-${ev.date}`} className="basis-[86%] sm:basis-[46%] lg:basis-[28%]">
                   <article className="relative h-full">
                     <span
                       aria-hidden="true"
@@ -235,6 +238,7 @@ function Index() {
                 </CarouselItem>
               ))}
             </CarouselContent>
+            </div>
             <div className="ade-gutter mt-6 flex justify-end gap-3">
               <CarouselPrevious
                 aria-label="Previous event"
@@ -265,7 +269,7 @@ function Index() {
               Follow us <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
             </a>
           </div>
-          <div className="reels-track-wrap relative mt-12 overflow-hidden">
+          <div className="reels-track-wrap ade-gutter relative mt-12 overflow-hidden">
             <div className="reels-marquee flex w-max py-3">
               {[0, 1].map((dup) => (
                 <div key={dup} aria-hidden={dup === 1 || undefined} className="flex shrink-0 gap-5 pr-5 sm:gap-6 sm:pr-6">
@@ -332,7 +336,7 @@ function Index() {
           </div>
         </section>
 
-        <footer className="bg-immersive-plain px-5 pb-28 pt-16 text-cream md:px-10 md:pb-16 md:pt-20 lg:px-[72px]">
+        <footer className="ade-gutter bg-immersive-plain pb-28 pt-16 text-cream md:pb-16 md:pt-20">
           <div data-reveal className="grid gap-12 md:grid-cols-2">
             <div>
               <p className="font-display text-5xl md:text-6xl">Social</p>
