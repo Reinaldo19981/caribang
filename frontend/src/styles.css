@@ -253,6 +253,13 @@ h6 {
   letter-spacing: -0.012em;
   line-height: 1.65;
 }
+.hero-copy .hero-title {
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+.hero-copy .hero-support {
+  line-height: 1.35;
+}
 @media (min-width: 768px) {
   .section-space {
     padding-block: 120px;

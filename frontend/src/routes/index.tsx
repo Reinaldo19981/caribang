@@ -112,19 +112,21 @@ function Index() {
           <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/20" aria-hidden="true" />
           <div className="hero-copy ade-gutter relative z-10 flex min-h-[calc(100svh-36px)] flex-col justify-end pt-28 md:pt-24">
-            <p className="kk-rise max-w-5xl font-display text-[2.15rem] leading-[0.95] tracking-[-0.04em] text-cream sm:text-5xl md:text-[4.75rem]">
-              Caribbean Music & Events
-            </p>
-            <p className="kk-rise kk-rise-2 mt-5 max-w-xl text-sm text-cream/85 md:mt-6 md:text-base">
-              Club nights, festivals and island energy from Amsterdam to Aruba and Curaçao.
-            </p>
-            <Link
-              to="/about"
-              className="kk-rise kk-rise-3 mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cream md:text-base"
-            >
-              <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
-              Our story
-            </Link>
+            <div className="hero-copy-group flex max-w-5xl flex-col items-start gap-2">
+              <p className="kk-rise hero-title font-display text-[2.15rem] leading-[0.95] tracking-[-0.04em] text-cream sm:text-5xl md:text-[4.75rem]">
+                Caribbean Music & Events
+              </p>
+              <p className="kk-rise kk-rise-2 hero-support max-w-xl text-sm text-cream/85 md:text-base">
+                Club nights, festivals and island energy from Amsterdam to Aruba and Curaçao.
+              </p>
+              <Link
+                to="/about"
+                className="kk-rise kk-rise-3 hero-story inline-flex items-center gap-2 text-sm font-semibold leading-none text-cream md:text-base"
+              >
+                Our story
+                <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </section>
 
