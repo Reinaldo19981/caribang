@@ -414,9 +414,16 @@ html {
 .reels-marquee:focus-within {
   animation-play-state: paused;
 }
+.logos-marquee {
+  animation: story-marquee 60s linear infinite;
+}
+.logos-marquee:hover {
+  animation-play-state: paused;
+}
 @media (prefers-reduced-motion: reduce) {
   .story-marquee,
-  .reels-marquee {
+  .reels-marquee,
+  .logos-marquee {
     animation: none;
   }
   .reels-track-wrap {
