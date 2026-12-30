@@ -1,48 +1,28 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CONTACT_INBOX, parseContactSubmission } from "@/lib/contact";
+import { buildContactEmail } from "@/lib/contact-email";
+import { readLastContactEmailHtml, sendContactEmail } from "@/lib/contact-mail";
 
-async function sendWithFormSubmit(submission: { name: string; email: string; message: string }) {
-  const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_INBOX}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({
-      name: submission.name,
-      email: submission.email,
-      message: submission.message,
-      _replyto: submission.email,
-      _subject: `Caribang contact from ${submission.name}`,
-      _template: "table",
-      _captcha: "false",
-    }),
-  });
-  return response.ok;
-}
-
-async function sendWithNetlifyForm(
-  request: Request,
-  submission: { name: string; email: string; message: string },
-) {
-  const origin = new URL(request.url).origin;
-  const body = new URLSearchParams({
-    "form-name": "contact",
-    name: submission.name,
-    email: submission.email,
-    message: submission.message,
-  });
-  const response = await fetch(`${origin}/`, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body,
-  });
-  return response.ok;
+function isLocalPreview(request: Request) {
+  const host = new URL(request.url).hostname;
+  return host === "127.0.0.1" || host === "localhost";
 }
 
 export const Route = createFileRoute("/api/contact")({
   server: {
     handlers: {
+      GET: async ({ request }) => {
+        if (!isLocalPreview(request)) {
+          return new Response("Not found.", { status: 404 });
+        }
+        const html = readLastContactEmailHtml();
+        if (!html) {
+          return new Response("No contact email has been sent yet.", { status: 404 });
+        }
+        return new Response(html, {
+          headers: { "content-type": "text/html; charset=utf-8" },
+        });
+      },
       POST: async ({ request }) => {
         let payload: unknown;
         try {
@@ -60,39 +40,17 @@ export const Route = createFileRoute("/api/contact")({
           return Response.json({ ok: true, to: CONTACT_INBOX });
         }
 
-        const host = new URL(request.url).hostname;
-        const localPreview = host === "127.0.0.1" || host === "localhost";
-
+        const email = buildContactEmail(submission);
         try {
-          if (await sendWithFormSubmit(submission)) {
-            return Response.json({ ok: true, to: CONTACT_INBOX });
-          }
-        } catch {
-          // FormSubmit can be unreachable from some hosts; try the site form next.
-        }
-
-        if (!localPreview) {
-          try {
-            if (await sendWithNetlifyForm(request, submission)) {
-              return Response.json({ ok: true, to: CONTACT_INBOX });
-            }
-          } catch {
-            // Fall through to the error response.
-          }
-        } else {
-          // Local preview cannot reach FormSubmit or Netlify Forms. Keep the
-          // destination explicit so the form can still be checked here.
-          console.info(`Contact form submission addressed to ${CONTACT_INBOX}`, {
-            name: submission.name,
-            email: submission.email,
-          });
+          await sendContactEmail(email, isLocalPreview(request));
           return Response.json({ ok: true, to: CONTACT_INBOX });
+        } catch (error) {
+          console.error("Contact email could not be sent.", error);
+          return Response.json(
+            { ok: false, error: "The message could not be sent. Please email us directly." },
+            { status: 502 },
+          );
         }
-
-        return Response.json(
-          { ok: false, error: "The message could not be sent. Please email us directly." },
-          { status: 502 },
-        );
       },
     },
   },
