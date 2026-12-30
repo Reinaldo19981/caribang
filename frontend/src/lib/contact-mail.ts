@@ -135,6 +135,13 @@ export async function sendContactEmail(
   }
 
   try {
+    await sendWithSmtp(email, { host: "smtp.mijndomein.nl", port: 587 });
+    return "smtp587";
+  } catch (error) {
+    errors.push(error);
+  }
+
+  try {
     await sendWithFormSubmit(email, submission);
     return "formsubmit";
   } catch (error) {
