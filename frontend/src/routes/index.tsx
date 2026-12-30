@@ -346,7 +346,7 @@ function Index() {
             </div>
             <div className="grid gap-10 sm:grid-cols-2">
               <div>
-                <p className="font-display text-lg">Pages</p>
+                <p className="font-display text-lg">Information</p>
                 <ul className="mt-4 space-y-2 text-sm text-cream/70">
                   <li>
                     <Link to="/about" className="hover:text-cream">
