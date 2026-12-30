@@ -19,8 +19,10 @@ it("opens a past event card from the calendar and links the Instagram post", asy
   render(<EventCalendar now={now} />);
   expect(screen.getByRole("heading", { name: "Upcoming" })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "Past" })).toBeInTheDocument();
-  const festivalButtons = screen.getAllByRole("button", { name: /Caribang Festival/i });
-  fireEvent.click(festivalButtons[0]!);
+  expect(screen.getByText("MON")).toBeInTheDocument();
+  expect(screen.getByText("SUN")).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Switch calendar to light" })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Caribang Festival, 27 Dec 2026" }));
   expect(screen.getByRole("dialog", { name: "Caribang Festival" })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /View on Instagram/i })).toHaveAttribute(
     "href",
