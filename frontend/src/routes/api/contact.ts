@@ -47,7 +47,11 @@ export const Route = createFileRoute("/api/contact")({
         } catch (error) {
           console.error("Contact email could not be sent.", error);
           return Response.json(
-            { ok: false, error: "The message could not be sent. Please email us directly." },
+            {
+              ok: false,
+              error: "The message could not be sent. Please email us directly.",
+              detail: error instanceof Error ? error.message : String(error),
+            },
             { status: 502 },
           );
         }

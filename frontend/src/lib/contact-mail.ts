@@ -64,6 +64,8 @@ async function sendWithFormSubmit(email: ContactEmail, submission: Pick<ContactS
     headers: {
       "Content-Type": "application/json",
       Accept: "application/json",
+      Origin: "https://caribang.com",
+      Referer: "https://caribang.com/contact",
     },
     body: JSON.stringify({
       name: submission.name,
@@ -139,12 +141,8 @@ export async function sendContactEmail(
     errors.push(error);
   }
 
-  try {
-    await sendWithNetlifyForm(request, submission);
-    return "netlify";
-  } catch (error) {
-    errors.push(error);
-  }
-
-  throw errors[0] instanceof Error ? errors[0] : new Error("The contact email could not be sent.");
+  const detail = errors
+    .map((error) => (error instanceof Error ? error.message : String(error)))
+    .join(" | ");
+  throw new Error(detail || "The contact email could not be sent.");
 }
