@@ -21,6 +21,7 @@ import { Route as MediaRouteImport } from './routes/media'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RotterdamRouteImport } from './routes/rotterdam'
 import { Route as StoryRouteImport } from './routes/story'
+import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as EventsIndexRouteImport } from './routes/events/index'
 import { Route as EventsSlugRouteImport } from './routes/events/$slug'
 
@@ -84,6 +85,11 @@ const StoryRoute = StoryRouteImport.update({
   path: '/story',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiContactRoute = ApiContactRouteImport.update({
+  id: '/api/contact',
+  path: '/api/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EventsIndexRoute = EventsIndexRouteImport.update({
   id: '/events/',
   path: '/events/',
@@ -108,6 +114,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/rotterdam': typeof RotterdamRoute
   '/story': typeof StoryRoute
+  '/api/contact': typeof ApiContactRoute
   '/events/$slug': typeof EventsSlugRoute
   '/events/': typeof EventsIndexRoute
 }
@@ -124,6 +131,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/rotterdam': typeof RotterdamRoute
   '/story': typeof StoryRoute
+  '/api/contact': typeof ApiContactRoute
   '/events/$slug': typeof EventsSlugRoute
   '/events': typeof EventsIndexRoute
 }
@@ -141,6 +149,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/rotterdam': typeof RotterdamRoute
   '/story': typeof StoryRoute
+  '/api/contact': typeof ApiContactRoute
   '/events/$slug': typeof EventsSlugRoute
   '/events/': typeof EventsIndexRoute
 }
@@ -159,6 +168,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/rotterdam'
     | '/story'
+    | '/api/contact'
     | '/events/$slug'
     | '/events/'
   fileRoutesByTo: FileRoutesByTo
@@ -175,6 +185,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/rotterdam'
     | '/story'
+    | '/api/contact'
     | '/events/$slug'
     | '/events'
   id:
@@ -191,6 +202,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/rotterdam'
     | '/story'
+    | '/api/contact'
     | '/events/$slug'
     | '/events/'
   fileRoutesById: FileRoutesById
@@ -208,6 +220,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   RotterdamRoute: typeof RotterdamRoute
   StoryRoute: typeof StoryRoute
+  ApiContactRoute: typeof ApiContactRoute
   EventsSlugRoute: typeof EventsSlugRoute
   EventsIndexRoute: typeof EventsIndexRoute
 }
@@ -298,6 +311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/contact': {
+      id: '/api/contact'
+      path: '/api/contact'
+      fullPath: '/api/contact'
+      preLoaderRoute: typeof ApiContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/events/': {
       id: '/events/'
       path: '/events'
@@ -328,6 +348,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   RotterdamRoute: RotterdamRoute,
   StoryRoute: StoryRoute,
+  ApiContactRoute: ApiContactRoute,
   EventsSlugRoute: EventsSlugRoute,
   EventsIndexRoute: EventsIndexRoute,
 }

@@ -47,7 +47,7 @@ function PrivacyPage() {
           <div>
             <h2 className="font-display text-2xl text-ink md:text-3xl">Contact</h2>
             <p className="mt-4">
-              The contact form opens your email app with the name, email, and message you typed, addressed to{" "}
+              The contact form sends the name, email, and message you typed to{" "}
               <a href="mailto:info@caribang.com" className="underline decoration-ink/30 underline-offset-4 hover:text-ink">
                 info@caribang.com
               </a>

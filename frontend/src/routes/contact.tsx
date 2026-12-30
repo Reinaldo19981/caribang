@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { type FormEvent, useState } from "react";
 import { CaribangPageLayout } from "@/components/CaribangPageLayout";
+import { CONTACT_INBOX } from "@/lib/contact";
 import { pageSeo } from "@/lib/seo";
 
 const description =
@@ -12,18 +13,34 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
-    const subject = encodeURIComponent(`Caribang contact from ${name}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-    window.location.href = `mailto:info@caribang.com?subject=${subject}&body=${body}`;
-    setSent(true);
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: String(data.get("name") ?? "").trim(),
+          email: String(data.get("email") ?? "").trim(),
+          message: String(data.get("message") ?? "").trim(),
+          company: String(data.get("company") ?? "").trim(),
+        }),
+      });
+      const result = (await response.json()) as { ok?: boolean; to?: string };
+      if (!response.ok || !result.ok || result.to !== CONTACT_INBOX) {
+        setStatus("error");
+        return;
+      }
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -42,8 +59,8 @@ function ContactPage() {
             </p>
             <p className="mt-6 text-sm text-ink/60">
               Or email{" "}
-              <a href="mailto:info@caribang.com" className="underline decoration-ink/30 underline-offset-4 hover:text-ink">
-                info@caribang.com
+              <a href={`mailto:${CONTACT_INBOX}`} className="underline decoration-ink/30 underline-offset-4 hover:text-ink">
+                {CONTACT_INBOX}
               </a>{" "}
               or DM{" "}
               <a
@@ -92,16 +109,26 @@ function ContactPage() {
                   className="min-h-36 resize-y border border-ink/15 bg-background px-3 py-3 text-base text-ink outline-none focus-visible:border-ink"
                 />
               </label>
+              <label className="sr-only" aria-hidden="true">
+                Company
+                <input name="company" type="text" tabIndex={-1} autoComplete="off" />
+              </label>
             </div>
             <button
               type="submit"
-              className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream sm:w-auto"
+              disabled={status === "sending"}
+              className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream disabled:opacity-60 sm:w-auto"
             >
-              Send
+              {status === "sending" ? "Sending" : "Send"}
             </button>
-            {sent ? (
+            {status === "sent" ? (
               <p className="mt-4 text-sm text-ink/70" role="status">
-                Your email app should open with this message addressed to Caribang.
+                Thanks. Your message was sent to {CONTACT_INBOX}.
+              </p>
+            ) : null}
+            {status === "error" ? (
+              <p className="mt-4 text-sm text-ink/70" role="status">
+                The message could not be sent. Please email {CONTACT_INBOX} directly.
               </p>
             ) : null}
           </form>
