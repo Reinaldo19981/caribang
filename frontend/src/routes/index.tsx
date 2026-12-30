@@ -17,6 +17,7 @@ import islandFamilyImage from "@/assets/caribang-djs-crowd.jpg.asset.json";
 import danceFloorImage from "@/assets/caribang-dance-floor.jpg.asset.json";
 import festivalMomentImage from "@/assets/caribang-dj-moment.jpg.asset.json";
 import { caribangPastEvents } from "@/lib/caribang-past-events";
+import { EventCalendar } from "@/components/ui/event-calendar";
 import { ArrowRight, ArrowUpRight, BadgeCheck } from "lucide-react";
 import { EventGlobe, type GlobeMarker } from "@/components/ui/event-globe";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
@@ -261,6 +262,9 @@ function Index() {
             <h2 data-reveal id="past-events-heading" className="border-b border-ink/20 pb-4 font-display text-3xl text-ink md:text-4xl">
               Previous events
             </h2>
+            <div className="mt-8">
+              <EventCalendar />
+            </div>
           </div>
           <Carousel opts={{ align: "start", slidesToScroll: 1 }} aria-label="Previous events" className="mt-10">
             <div className="ade-gutter">
