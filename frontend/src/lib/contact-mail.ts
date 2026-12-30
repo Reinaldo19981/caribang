@@ -112,7 +112,7 @@ export async function sendContactEmail(
 
   if (localPreview) {
     await sendWithSmtp(email, LOCAL_CATCHER);
-    return;
+    return "local";
   }
 
   const smtpHost = env("CONTACT_SMTP_HOST");
@@ -121,27 +121,27 @@ export async function sendContactEmail(
   if (smtpHost && smtpUser && smtpPass) {
     const port = Number(env("CONTACT_SMTP_PORT") || "587");
     await sendWithSmtp(email, { host: smtpHost, port, user: smtpUser, pass: smtpPass });
-    return;
+    return "smtp";
   }
 
   const errors: unknown[] = [];
   try {
     await sendWithMx(email);
-    return;
+    return "mx";
   } catch (error) {
     errors.push(error);
   }
 
   try {
     await sendWithFormSubmit(email, submission);
-    return;
+    return "formsubmit";
   } catch (error) {
     errors.push(error);
   }
 
   try {
     await sendWithNetlifyForm(request, submission);
-    return;
+    return "netlify";
   } catch (error) {
     errors.push(error);
   }
