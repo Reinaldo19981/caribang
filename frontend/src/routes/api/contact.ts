@@ -42,7 +42,7 @@ export const Route = createFileRoute("/api/contact")({
 
         const email = buildContactEmail(submission);
         try {
-          await sendContactEmail(email, isLocalPreview(request));
+          await sendContactEmail(email, submission, request, isLocalPreview(request));
           return Response.json({ ok: true, to: CONTACT_INBOX });
         } catch (error) {
           console.error("Contact email could not be sent.", error);

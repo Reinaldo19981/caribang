@@ -1,5 +1,5 @@
 import { createTransport } from "nodemailer";
-import { CONTACT_INBOX } from "@/lib/contact";
+import { CONTACT_INBOX, type ContactSubmission } from "@/lib/contact";
 import type { ContactEmail } from "@/lib/contact-email";
 
 const LOCAL_CATCHER = { host: "127.0.0.1", port: 2525 };
@@ -30,9 +30,9 @@ async function sendWithSmtp(
     auth: options.user && options.pass ? { user: options.user, pass: options.pass } : undefined,
     ignoreTLS: !options.user,
     tls: { rejectUnauthorized: false },
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 15000,
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 12000,
   });
   await transporter.sendMail({
     from: `Caribang <${CONTACT_INBOX}>`,
@@ -58,7 +58,56 @@ async function sendWithMx(email: ContactEmail) {
   throw lastError instanceof Error ? lastError : new Error("The inbox mail server did not accept the message.");
 }
 
-export async function sendContactEmail(email: ContactEmail, localPreview: boolean) {
+async function sendWithFormSubmit(email: ContactEmail, submission: Pick<ContactSubmission, "name" | "email" | "message">) {
+  const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_INBOX}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      name: submission.name,
+      email: submission.email,
+      message: submission.message,
+      _replyto: submission.email,
+      _subject: email.subject,
+      _template: "box",
+      _captcha: "false",
+    }),
+  });
+  const payload = (await response.json().catch(() => null)) as { success?: boolean | string } | null;
+  if (!response.ok || payload?.success === false || payload?.success === "false") {
+    throw new Error("FormSubmit did not accept the contact email.");
+  }
+}
+
+async function sendWithNetlifyForm(
+  request: Request,
+  submission: Pick<ContactSubmission, "name" | "email" | "message">,
+) {
+  const origin = new URL(request.url).origin;
+  const body = new URLSearchParams({
+    "form-name": "contact",
+    name: submission.name,
+    email: submission.email,
+    message: submission.message,
+  });
+  const response = await fetch(`${origin}/`, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body,
+  });
+  if (!response.ok) {
+    throw new Error("The site form did not accept the contact message.");
+  }
+}
+
+export async function sendContactEmail(
+  email: ContactEmail,
+  submission: Pick<ContactSubmission, "name" | "email" | "message">,
+  request: Request,
+  localPreview: boolean,
+) {
   rememberContactEmail(email.html);
 
   if (localPreview) {
@@ -75,5 +124,27 @@ export async function sendContactEmail(email: ContactEmail, localPreview: boolea
     return;
   }
 
-  await sendWithMx(email);
+  const errors: unknown[] = [];
+  try {
+    await sendWithMx(email);
+    return;
+  } catch (error) {
+    errors.push(error);
+  }
+
+  try {
+    await sendWithFormSubmit(email, submission);
+    return;
+  } catch (error) {
+    errors.push(error);
+  }
+
+  try {
+    await sendWithNetlifyForm(request, submission);
+    return;
+  } catch (error) {
+    errors.push(error);
+  }
+
+  throw errors[0] instanceof Error ? errors[0] : new Error("The contact email could not be sent.");
 }
