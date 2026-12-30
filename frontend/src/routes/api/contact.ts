@@ -42,16 +42,12 @@ export const Route = createFileRoute("/api/contact")({
 
         const email = buildContactEmail(submission);
         try {
-          const via = await sendContactEmail(email, submission, request, isLocalPreview(request));
-          return Response.json({ ok: true, to: CONTACT_INBOX, via });
+          await sendContactEmail(email, submission, request, isLocalPreview(request));
+          return Response.json({ ok: true, to: CONTACT_INBOX });
         } catch (error) {
           console.error("Contact email could not be sent.", error);
           return Response.json(
-            {
-              ok: false,
-              error: "The message could not be sent. Please email us directly.",
-              detail: error instanceof Error ? error.message : String(error),
-            },
+            { ok: false, error: "The message could not be sent. Please email us directly." },
             { status: 502 },
           );
         }

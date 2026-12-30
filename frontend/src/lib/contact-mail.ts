@@ -21,15 +21,15 @@ function env(name: string) {
 
 async function sendWithSmtp(
   email: ContactEmail,
-  options: { host: string; port: number; user?: string; pass?: string },
+  options: { host: string; port: number; user?: string; pass?: string; ignoreTLS?: boolean },
 ) {
   const transporter = createTransport({
     host: options.host,
     port: options.port,
     secure: options.port === 465,
+    requireTLS: options.port === 587,
     auth: options.user && options.pass ? { user: options.user, pass: options.pass } : undefined,
-    ignoreTLS: !options.user,
-    tls: { rejectUnauthorized: false },
+    ignoreTLS: Boolean(options.ignoreTLS),
     connectionTimeout: 8000,
     greetingTimeout: 8000,
     socketTimeout: 12000,
@@ -42,45 +42,6 @@ async function sendWithSmtp(
     text: email.text,
     html: email.html,
   });
-}
-
-async function sendWithMx(email: ContactEmail) {
-  const hosts = ["mx1.mijndomein.nl", "mx2.mijndomein.nl"];
-  let lastError: unknown;
-  for (const host of hosts) {
-    try {
-      await sendWithSmtp(email, { host, port: 25 });
-      return;
-    } catch (error) {
-      lastError = error;
-    }
-  }
-  throw lastError instanceof Error ? lastError : new Error("The inbox mail server did not accept the message.");
-}
-
-async function sendWithFormSubmit(email: ContactEmail, submission: Pick<ContactSubmission, "name" | "email" | "message">) {
-  const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_INBOX}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-      Origin: "https://caribang.com",
-      Referer: "https://caribang.com/contact",
-    },
-    body: JSON.stringify({
-      name: submission.name,
-      email: submission.email,
-      message: submission.message,
-      _replyto: submission.email,
-      _subject: email.subject,
-      _template: "box",
-      _captcha: "false",
-    }),
-  });
-  const payload = (await response.json().catch(() => null)) as { success?: boolean | string } | null;
-  if (!response.ok || payload?.success === false || payload?.success === "false") {
-    throw new Error("FormSubmit did not accept the contact email.");
-  }
 }
 
 async function sendWithNetlifyForm(
@@ -113,43 +74,18 @@ export async function sendContactEmail(
   rememberContactEmail(email.html);
 
   if (localPreview) {
-    await sendWithSmtp(email, LOCAL_CATCHER);
-    return "local";
+    await sendWithSmtp(email, { ...LOCAL_CATCHER, ignoreTLS: true });
+    return;
   }
 
-  const smtpHost = env("CONTACT_SMTP_HOST");
+  const smtpHost = env("CONTACT_SMTP_HOST") || "smtp.mijndomein.nl";
   const smtpUser = env("CONTACT_SMTP_USER");
   const smtpPass = env("CONTACT_SMTP_PASS");
-  if (smtpHost && smtpUser && smtpPass) {
+  if (smtpUser && smtpPass) {
     const port = Number(env("CONTACT_SMTP_PORT") || "587");
     await sendWithSmtp(email, { host: smtpHost, port, user: smtpUser, pass: smtpPass });
-    return "smtp";
+    return;
   }
 
-  const errors: unknown[] = [];
-  try {
-    await sendWithMx(email);
-    return "mx";
-  } catch (error) {
-    errors.push(error);
-  }
-
-  try {
-    await sendWithSmtp(email, { host: "smtp.mijndomein.nl", port: 587 });
-    return "smtp587";
-  } catch (error) {
-    errors.push(error);
-  }
-
-  try {
-    await sendWithFormSubmit(email, submission);
-    return "formsubmit";
-  } catch (error) {
-    errors.push(error);
-  }
-
-  const detail = errors
-    .map((error) => (error instanceof Error ? error.message : String(error)))
-    .join(" | ");
-  throw new Error(detail || "The contact email could not be sent.");
+  await sendWithNetlifyForm(request, submission);
 }
