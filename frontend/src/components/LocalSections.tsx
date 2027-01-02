@@ -192,7 +192,7 @@ export function UpcomingEventFeature({ event }: { event: CaribangEvent }) {
               rel="noopener noreferrer"
               className={primaryButton}
             >
-              Get tickets
+              Get Tickets
               <ArrowUpRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
             </a>
             <Link to="/events/$slug" params={{ slug: event.slug }} className={secondaryButton}>

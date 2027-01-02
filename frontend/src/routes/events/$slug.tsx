@@ -97,7 +97,7 @@ function EventPage() {
                 rel="noopener noreferrer"
                 className={primaryButton}
               >
-                {upcoming ? "Get tickets" : "View event"}
+                {upcoming ? "Get Tickets" : "View event"}
                 <ArrowUpRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
               </a>
               <Link to={event.islandPath} className={secondaryButton}>

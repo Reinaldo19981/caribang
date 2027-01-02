@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { CaribangPageLayout } from "@/components/CaribangPageLayout";
 import { OtherPlaces, PastEditions } from "@/components/LocalSections";
 import { EventCard } from "@/components/ui/event-card";
@@ -44,7 +44,16 @@ function EventsPage() {
                   </p>
                 </div>
                 <EventCard {...event} />
-                <div className="mt-4 max-w-sm">
+                <div className="mt-4 flex max-w-sm flex-col gap-3">
+                  <a
+                    href={event.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream"
+                  >
+                    Get Tickets
+                    <ArrowUpRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+                  </a>
                   <Link
                     to="/events/$slug"
                     params={{ slug: event.slug }}

@@ -155,6 +155,62 @@ function Index() {
         </section>
 
         <section
+          id="events"
+          aria-labelledby="upcoming-events-heading"
+          className="section-space bg-background"
+        >
+          <div className="ade-gutter">
+            <h2
+              data-reveal
+              id="upcoming-events-heading"
+              className="border-b border-ink/20 pb-4 font-display text-3xl text-ink md:text-4xl"
+            >
+              Upcoming events
+            </h2>
+            <div className="mt-10 grid gap-8 md:grid-cols-2">
+              {upcomingCaribangEvents.map((event) => (
+                <article
+                  key={event.slug}
+                  className="event-poster max-w-xl overflow-hidden bg-ink/5"
+                >
+                  <Link to="/events/$slug" params={{ slug: event.slug }} className="block">
+                    <div className="overflow-hidden bg-announcement-bg">
+                      <img
+                        src={event.image}
+                        alt={`${event.title} official event artwork`}
+                        width={1680}
+                        height={652}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-auto w-full"
+                      />
+                    </div>
+                    <div className="p-5">
+                      <h3 className="font-display text-xl text-ink">{event.title}</h3>
+                      <p className="mt-2 text-sm text-ink/70">
+                        {event.venue}, {event.country}
+                      </p>
+                      <p className="mt-1 text-sm text-ink/55">{event.date}</p>
+                    </div>
+                  </Link>
+                  <div className="px-5 pb-5">
+                    <a
+                      href={event.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream"
+                    >
+                      Get Tickets
+                      <ArrowUpRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
           id="available-in"
           aria-label="Partner logos"
           className="overflow-hidden bg-background py-10"
@@ -252,51 +308,6 @@ function Index() {
                 <figure key={frame.alt} className="story-card min-w-0 overflow-hidden">
                   <img src={frame.img} alt={frame.alt} className="aspect-[3/4] w-full object-cover" />
                 </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="events"
-          aria-labelledby="upcoming-events-heading"
-          className="section-space bg-background"
-        >
-          <div className="ade-gutter">
-            <h2
-              data-reveal
-              id="upcoming-events-heading"
-              className="border-b border-ink/20 pb-4 font-display text-3xl text-ink md:text-4xl"
-            >
-              Upcoming events
-            </h2>
-            <div className="mt-10 grid gap-8 md:grid-cols-2">
-              {upcomingCaribangEvents.map((event) => (
-                <article
-                  key={event.slug}
-                  className="event-poster max-w-xl overflow-hidden bg-ink/5"
-                >
-                  <Link to="/events/$slug" params={{ slug: event.slug }} className="block">
-                    <div className="overflow-hidden bg-announcement-bg">
-                      <img
-                        src={event.image}
-                        alt={`${event.title} official event artwork`}
-                        width={1680}
-                        height={652}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-auto w-full"
-                      />
-                    </div>
-                    <div className="p-5">
-                      <h3 className="font-display text-xl text-ink">{event.title}</h3>
-                      <p className="mt-2 text-sm text-ink/70">
-                        {event.venue}, {event.country}
-                      </p>
-                      <p className="mt-1 text-sm text-ink/55">{event.date}</p>
-                    </div>
-                  </Link>
-                </article>
               ))}
             </div>
           </div>
