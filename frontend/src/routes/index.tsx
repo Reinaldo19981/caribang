@@ -16,6 +16,7 @@ import islandRootsImage from "@/assets/caribang-stage-night.jpg.asset.json";
 import islandFamilyImage from "@/assets/caribang-djs-crowd.jpg.asset.json";
 import danceFloorImage from "@/assets/caribang-dance-floor.jpg.asset.json";
 import festivalMomentImage from "@/assets/caribang-dj-moment.jpg.asset.json";
+import { upcomingCaribangEvents } from "@/lib/caribang-events";
 import { caribangPastEvents } from "@/lib/caribang-past-events";
 import { ArrowRight, ArrowUpRight, BadgeCheck } from "lucide-react";
 import { EventGlobe, type GlobeMarker } from "@/components/ui/event-globe";
@@ -251,6 +252,51 @@ function Index() {
                 <figure key={frame.alt} className="story-card min-w-0 overflow-hidden">
                   <img src={frame.img} alt={frame.alt} className="aspect-[3/4] w-full object-cover" />
                 </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="events"
+          aria-labelledby="upcoming-events-heading"
+          className="section-space bg-background"
+        >
+          <div className="ade-gutter">
+            <h2
+              data-reveal
+              id="upcoming-events-heading"
+              className="border-b border-ink/20 pb-4 font-display text-3xl text-ink md:text-4xl"
+            >
+              Upcoming events
+            </h2>
+            <div className="mt-10 grid gap-8 md:grid-cols-2">
+              {upcomingCaribangEvents.map((event) => (
+                <article
+                  key={event.slug}
+                  className="event-poster max-w-xl overflow-hidden bg-ink/5"
+                >
+                  <Link to="/events/$slug" params={{ slug: event.slug }} className="block">
+                    <div className="overflow-hidden bg-announcement-bg">
+                      <img
+                        src={event.image}
+                        alt={`${event.title} official event artwork`}
+                        width={1680}
+                        height={652}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-auto w-full"
+                      />
+                    </div>
+                    <div className="p-5">
+                      <h3 className="font-display text-xl text-ink">{event.title}</h3>
+                      <p className="mt-2 text-sm text-ink/70">
+                        {event.venue}, {event.country}
+                      </p>
+                      <p className="mt-1 text-sm text-ink/55">{event.date}</p>
+                    </div>
+                  </Link>
+                </article>
               ))}
             </div>
           </div>

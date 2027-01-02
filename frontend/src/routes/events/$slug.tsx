@@ -8,7 +8,7 @@ import {
   secondaryButton,
 } from "@/components/LocalSections";
 import { EventCard } from "@/components/ui/event-card";
-import { caribangEvents, type CaribangEvent } from "@/lib/caribang-events";
+import { caribangEvents, upcomingCaribangEvents, type CaribangEvent } from "@/lib/caribang-events";
 import { musicEventJsonLd } from "@/lib/event-schema";
 import { pageSeo } from "@/lib/seo";
 
@@ -28,6 +28,13 @@ const copy: Record<CaribangEvent["slug"], EventCopy> = {
       "Caribang Festival on Mainstreet, Aruba on 27 December 2026 from 19:00 to 01:00. Event details from the night.",
     intro:
       "Caribang Festival took place on Sunday 27 December 2026, on Mainstreet from 19:00 to 01:00.",
+  },
+  "caribang-papiamentu-aruba-2027": {
+    title: "Caribang X Papiamentu/o.tv | The Village, 8 January",
+    description:
+      "Caribang X Papiamentu/o.tv at The Village, Aruba on 8 January 2027 from 22:00 to 04:00. Official tickets.",
+    intro:
+      "Caribang X Papiamentu/o.tv is on Friday 8 January 2027 at The Village, Aruba, from 22:00 to 04:00.",
   },
 };
 
@@ -55,7 +62,8 @@ function EventPage() {
   const { slug } = Route.useLoaderData();
   const event = caribangEvents.find((item) => item.slug === slug)!;
   const text = copy[event.slug];
-  const other = caribangEvents.find((item) => item.slug !== event.slug);
+  const upcoming = upcomingCaribangEvents.some((item) => item.slug === event.slug);
+  const others = caribangEvents.filter((item) => item.slug !== event.slug);
 
   return (
     <CaribangPageLayout
@@ -74,7 +82,9 @@ function EventPage() {
             </h2>
             <EventFacts event={event} className="mt-8" />
             <p className="mt-6 text-[15px] leading-relaxed text-ink/75 md:text-base">
-              This night has already taken place. For questions, see our{" "}
+              {upcoming
+                ? "Tickets are on the official event page. For questions, see our "
+                : "This night has already taken place. For questions, see our "}
               <Link to="/contact" className={linkClass}>
                 contact page
               </Link>
@@ -87,7 +97,7 @@ function EventPage() {
                 rel="noopener noreferrer"
                 className={primaryButton}
               >
-                View event
+                {upcoming ? "Get tickets" : "View event"}
                 <ArrowUpRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
               </a>
               <Link to={event.islandPath} className={secondaryButton}>
@@ -98,18 +108,22 @@ function EventPage() {
           </div>
         </div>
       </section>
-      {other && (
+      {others.length > 0 && (
         <section className="bg-background text-ink" aria-labelledby="also-heading">
           <div className="ade-gutter pb-20 md:pb-28">
             <h2 id="also-heading" className="font-display text-2xl md:text-3xl">
               Also from this season
             </h2>
-            <p className="mt-4 text-[15px] text-ink/75 md:text-base">
-              <Link to="/events/$slug" params={{ slug: other.slug }} className={linkClass}>
-                {other.title}
-              </Link>
-              , {other.location}, {other.date}.
-            </p>
+            <ul className="mt-4 space-y-2 text-[15px] text-ink/75 md:text-base">
+              {others.map((item) => (
+                <li key={item.slug}>
+                  <Link to="/events/$slug" params={{ slug: item.slug }} className={linkClass}>
+                    {item.title}
+                  </Link>
+                  , {item.location}, {item.date}.
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}

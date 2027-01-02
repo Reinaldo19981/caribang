@@ -6,13 +6,14 @@ import {
   LocalIntro,
   OtherPlaces,
   PastEventFeature,
+  UpcomingEventFeature,
 } from "@/components/LocalSections";
 import { caribangEvents } from "@/lib/caribang-events";
 import { pageSeo } from "@/lib/seo";
 
-const title = "Caribang Aruba | Caribang Festival and Live Sets";
+const title = "Caribang Aruba | Caribang X Papiamentu/o.tv and Live Sets";
 const description =
-  "Caribang Festival took place on Mainstreet, Aruba on 27 December 2026. Watch live sets from Caribang nights on Aruba.";
+  "Caribang X Papiamentu/o.tv is at The Village, Aruba on 8 January 2027. Watch live sets from earlier Caribang nights on Aruba.";
 
 export const Route = createFileRoute("/aruba")({
   head: () => pageSeo(title, description, "/aruba"),
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/aruba")({
 });
 
 const festival = caribangEvents.find((event) => event.slug === "caribang-festival-aruba-2026")!;
+const upcoming = caribangEvents.find((event) => event.slug === "caribang-papiamentu-aruba-2027")!;
 const linkClass =
   "font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink";
 
@@ -41,6 +43,10 @@ function ArubaPage() {
           Essovilla also played Aruba's Carnival Grand Parade 2026.
         </p>
         <p>
+          On Friday 8 January 2027, Caribang X Papiamentu/o.tv is at The Village from 22:00 to
+          04:00.
+        </p>
+        <p>
           On 27 December 2026, Caribang Festival took over Mainstreet from 19:00 to 01:00,
           eight days after{" "}
           <Link to="/curacao" className={linkClass}>
@@ -60,6 +66,7 @@ function ArubaPage() {
           .
         </p>
       </LocalIntro>
+      <UpcomingEventFeature event={upcoming} />
       <PastEventFeature event={festival} />
       <LiveSetsFor
         match="Aruba"
