@@ -175,6 +175,40 @@ export function PastEditions({
   );
 }
 
+/** Upcoming island event with poster, details and a ticket link. */
+export function UpcomingEventFeature({ event }: { event: CaribangEvent }) {
+  return (
+    <section className="bg-background text-ink" aria-labelledby="upcoming-event-heading">
+      <div className="ade-gutter grid items-center gap-12 pb-20 md:grid-cols-2 md:gap-16 md:pb-28">
+        <div className="min-w-0 md:order-2">
+          <h2 id="upcoming-event-heading" className="font-display text-3xl md:text-4xl">
+            {event.title}
+          </h2>
+          <EventFacts event={event} className="mt-6" />
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={event.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={primaryButton}
+            >
+              Get Tickets
+              <ArrowUpRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+            </a>
+            <Link to="/events/$slug" params={{ slug: event.slug }} className={secondaryButton}>
+              Event details
+              <ArrowRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+        <div className="min-w-0 md:order-1">
+          <EventCard {...event} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** Past island event with poster, details and links. */
 export function PastEventFeature({ event }: { event: CaribangEvent }) {
   return (

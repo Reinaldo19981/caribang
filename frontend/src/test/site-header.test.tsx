@@ -62,11 +62,11 @@ it("links the main navigation to the Caribang content pages", () => {
   ]);
 });
 
-it("shows the header Contact button in all caps", () => {
+it("opens tickets from the header Get Tickets button", () => {
   render(<SiteHeader />);
-  const contact = screen.getAllByRole("link", { name: /CONTACT/i }).find((link) => link.classList.contains("island-tickets"));
-  expect(contact?.textContent).toContain("CONTACT");
-  expect(contact?.textContent).not.toContain("Contact");
+  const tickets = screen.getAllByRole("link", { name: /Get Tickets/i }).find((link) => link.classList.contains("island-tickets"));
+  expect(tickets?.textContent).toContain("Get Tickets");
+  expect(tickets).toHaveAttribute("href", "https://theeventoapp.com/@caribang/caribang");
 });
 
 it("shows the mobile menu items in normal case", () => {

@@ -16,6 +16,7 @@ import islandRootsImage from "@/assets/caribang-stage-night.jpg.asset.json";
 import islandFamilyImage from "@/assets/caribang-djs-crowd.jpg.asset.json";
 import danceFloorImage from "@/assets/caribang-dance-floor.jpg.asset.json";
 import festivalMomentImage from "@/assets/caribang-dj-moment.jpg.asset.json";
+import { upcomingCaribangEvents } from "@/lib/caribang-events";
 import { caribangPastEvents } from "@/lib/caribang-past-events";
 import { ArrowRight, ArrowUpRight, BadgeCheck } from "lucide-react";
 import { EventGlobe, type GlobeMarker } from "@/components/ui/event-globe";
@@ -31,6 +32,7 @@ import { DesignCredit } from "@/components/DesignCredit";
 import { socialItems } from "@/lib/social-links";
 import { pageSeo } from "@/lib/seo";
 import partnerEA from "@/assets/partner-e-logo.webp.asset.json";
+import heroFlyer from "@/assets/caribang-hero-event-flyer.png.asset.json";
 
 const retailerLogos = [
   { name: "Amsterdam Dance Event", src: adeA.url },
@@ -125,30 +127,103 @@ function Index() {
       <div ref={motionRef} className="caribang-motion min-h-screen bg-background text-foreground">
         <h1 className="sr-only">{homeTitle}</h1>
 
-        <section id="top" className="relative min-h-[calc(100svh-36px)] overflow-hidden bg-ink">
+        <section id="top" className="relative overflow-hidden bg-ink pt-[4.75rem]">
           <img
-            src={islandRootsImage.url}
+            src={heroFlyer.url}
             alt=""
             aria-hidden="true"
-            className="kk-hero-img absolute inset-0 h-full w-full object-cover"
+            className="hero-flyer-fill absolute inset-0 hidden h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/20" aria-hidden="true" />
-          <div className="hero-copy ade-gutter relative z-10 flex min-h-[calc(100svh-36px)] flex-col justify-end pt-28 md:pt-24">
-            <div className="hero-copy-group flex max-w-5xl flex-col items-start gap-2">
+          <img
+            src={heroFlyer.url}
+            alt="Caribang X Papiamentu/o.tv flyer for Friday 8 January 2027 at The Village, Aruba"
+            width={1152}
+            height={447}
+            className="hero-flyer relative z-[1] block h-auto w-full"
+          />
+          <div className="hero-flyer-shade absolute inset-x-0 bottom-0 top-[4.75rem] z-[2] bg-gradient-to-t from-black/80 via-black/25 to-transparent" aria-hidden="true" />
+          <div className="hero-copy ade-gutter absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end pt-16 md:pt-24">
+            <div className="hero-copy-group flex max-w-5xl flex-col items-start gap-3">
               <p className="kk-rise hero-title font-display text-[2.15rem] leading-[0.95] tracking-[-0.04em] text-cream sm:text-5xl md:text-[4.75rem]">
                 Caribbean Music & Events
               </p>
               <p className="kk-rise kk-rise-2 hero-support max-w-xl text-sm text-cream/85 md:text-base">
                 Club nights, festivals and island energy from Amsterdam to Aruba and Curaçao.
               </p>
-              <Link
-                to="/about"
-                className="kk-rise kk-rise-3 hero-story inline-flex items-center gap-2 text-sm font-semibold leading-none text-cream md:text-base"
-              >
-                Our story
-                <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
-              </Link>
+              <div className="kk-rise kk-rise-3 flex flex-wrap items-center gap-4">
+                <Link
+                  to="/about"
+                  className="hero-story inline-flex items-center gap-2 text-sm font-semibold leading-none text-cream md:text-base"
+                >
+                  Our story
+                  <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+                </Link>
+                <a
+                  href={upcomingCaribangEvents[0]?.href ?? "https://theeventoapp.com/@caribang/caribang"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-cream px-6 py-3 text-sm font-semibold text-ink"
+                >
+                  Get Tickets
+                  <ArrowUpRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="events"
+          aria-labelledby="upcoming-events-heading"
+          className="section-space bg-background"
+        >
+          <div className="ade-gutter">
+            <h2
+              data-reveal
+              id="upcoming-events-heading"
+              className="border-b border-ink/20 pb-4 font-display text-3xl text-ink md:text-4xl"
+            >
+              Upcoming events
+            </h2>
+            <div className="mt-10 grid gap-8 md:grid-cols-2">
+              {upcomingCaribangEvents.map((event) => (
+                <article
+                  key={event.slug}
+                  className="event-poster max-w-xl overflow-hidden bg-ink/5"
+                >
+                  <Link to="/events/$slug" params={{ slug: event.slug }} className="block">
+                    <div className="overflow-hidden bg-announcement-bg">
+                      <img
+                        src={event.image}
+                        alt={`${event.title} official event artwork`}
+                        width={1680}
+                        height={652}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-auto w-full"
+                      />
+                    </div>
+                    <div className="p-5">
+                      <h3 className="font-display text-xl text-ink">{event.title}</h3>
+                      <p className="mt-2 text-sm text-ink/70">
+                        {event.venue}, {event.country}
+                      </p>
+                      <p className="mt-1 text-sm text-ink/55">{event.date}</p>
+                    </div>
+                  </Link>
+                  <div className="px-5 pb-5">
+                    <a
+                      href={event.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream"
+                    >
+                      Get Tickets
+                      <ArrowUpRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>

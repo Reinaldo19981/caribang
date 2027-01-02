@@ -1,5 +1,6 @@
 import curacao from "@/assets/caribang-event-1.png.asset.json";
 import aruba from "@/assets/caribang-event-2.png.asset.json";
+import papiamentu from "@/assets/caribang-papiamentu-event.png.asset.json";
 
 // Confirmed details as listed on caribang.com and the official ticket pages.
 // Aruba and Curaçao both use Atlantic Standard Time (UTC−4) all year.
@@ -34,10 +35,27 @@ export const caribangEvents = [
     image: aruba.url,
     href: "https://www.eventbrite.nl/e/caribang-festival-2026-tickets-2003819359646",
   },
+  {
+    title: "Caribang X Papiamentu/o.tv",
+    slug: "caribang-papiamentu-aruba-2027",
+    date: "8 January 2027",
+    location: "The Village, Aruba",
+    venue: "The Village",
+    country: "Aruba",
+    countryCode: "AW",
+    islandPath: "/aruba",
+    time: "22:00 to 04:00",
+    startDate: "2027-01-08T22:00:00-04:00",
+    endDate: "2027-01-09T04:00:00-04:00",
+    image: papiamentu.url,
+    href: "https://theeventoapp.com/@caribang/caribang",
+  },
 ] as const;
 
 export type CaribangEvent = (typeof caribangEvents)[number];
 
-// Both December 2026 island nights have taken place. Keep the catalog so the
-// island and event pages still resolve, and list no remaining upcoming dates.
-export const upcomingCaribangEvents: CaribangEvent[] = [];
+// The December 2026 island nights have taken place. Keep them in the catalog
+// so the island and event pages still resolve, and list the January night as upcoming.
+export const upcomingCaribangEvents = caribangEvents.filter(
+  (event) => event.slug === "caribang-papiamentu-aruba-2027",
+);

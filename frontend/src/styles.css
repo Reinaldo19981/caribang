@@ -620,6 +620,24 @@ html.cookie-banner-open body {
 #top .hero-copy {
   padding-bottom: 20px;
 }
+@media (max-width: 767px) {
+  #top .hero-flyer-fill {
+    display: block;
+    filter: blur(18px) brightness(0.45);
+    transform: scale(1.08);
+  }
+  #top .hero-flyer {
+    margin-top: 0.75rem;
+  }
+  #top .hero-flyer-shade {
+    display: none;
+  }
+  #top .hero-copy {
+    position: relative;
+    padding-top: 1rem;
+    padding-bottom: 1.25rem;
+  }
+}
 html.cookie-banner-open #top .hero-copy {
   padding-bottom: 13.5rem;
 }
