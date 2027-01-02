@@ -32,6 +32,7 @@ import { DesignCredit } from "@/components/DesignCredit";
 import { socialItems } from "@/lib/social-links";
 import { pageSeo } from "@/lib/seo";
 import partnerEA from "@/assets/partner-e-logo.webp.asset.json";
+import heroFlyer from "@/assets/caribang-hero-event-flyer.png.asset.json";
 
 const retailerLogos = [
   { name: "Amsterdam Dance Event", src: adeA.url },
@@ -136,20 +137,40 @@ function Index() {
           <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/20" aria-hidden="true" />
           <div className="hero-copy ade-gutter relative z-10 flex min-h-[calc(100svh-36px)] flex-col justify-end pt-28 md:pt-24">
-            <div className="hero-copy-group flex max-w-5xl flex-col items-start gap-2">
-              <p className="kk-rise hero-title font-display text-[2.15rem] leading-[0.95] tracking-[-0.04em] text-cream sm:text-5xl md:text-[4.75rem]">
-                Caribbean Music & Events
-              </p>
-              <p className="kk-rise kk-rise-2 hero-support max-w-xl text-sm text-cream/85 md:text-base">
-                Club nights, festivals and island energy from Amsterdam to Aruba and Curaçao.
-              </p>
-              <Link
-                to="/about"
-                className="kk-rise kk-rise-3 hero-story inline-flex items-center gap-2 text-sm font-semibold leading-none text-cream md:text-base"
-              >
-                Our story
-                <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
-              </Link>
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+              <div className="hero-copy-group flex max-w-5xl flex-col items-start gap-2">
+                <p className="kk-rise hero-title font-display text-[2.15rem] leading-[0.95] tracking-[-0.04em] text-cream sm:text-5xl md:text-[4.75rem]">
+                  Caribbean Music & Events
+                </p>
+                <p className="kk-rise kk-rise-2 hero-support max-w-xl text-sm text-cream/85 md:text-base">
+                  Club nights, festivals and island energy from Amsterdam to Aruba and Curaçao.
+                </p>
+                <Link
+                  to="/about"
+                  className="kk-rise kk-rise-3 hero-story inline-flex items-center gap-2 text-sm font-semibold leading-none text-cream md:text-base"
+                >
+                  Our story
+                  <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+                </Link>
+              </div>
+              <div className="hero-event flex w-full max-w-xl flex-col items-start gap-4">
+                <img
+                  src={heroFlyer.url}
+                  alt="Caribang X Papiamentu/o.tv flyer for Friday 8 January 2027 at The Village, Aruba"
+                  width={1152}
+                  height={447}
+                  className="h-auto w-full"
+                />
+                <a
+                  href={upcomingCaribangEvents[0]?.href ?? "https://theeventoapp.com/@caribang/caribang"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-cream px-6 py-3 text-sm font-semibold text-ink"
+                >
+                  Get Tickets
+                  <ArrowUpRight className="size-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
         </section>

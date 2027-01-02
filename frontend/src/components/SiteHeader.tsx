@@ -119,10 +119,15 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Link to="/contact" className="island-tickets hidden shrink-0 items-center justify-center gap-1.5 text-[13px] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream sm:inline-flex">
-          CONTACT
+        <a
+          href="https://theeventoapp.com/@caribang/caribang"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="island-tickets hidden shrink-0 items-center justify-center gap-1.5 text-[13px] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream sm:inline-flex"
+        >
+          Get Tickets
           <ArrowUpRight className="size-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
-        </Link>
+        </a>
         <button
           type="button"
           className="island-toggle inline-flex size-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-cream sm:hidden"
@@ -176,14 +181,16 @@ export function SiteHeader() {
           style={{ transitionDelay: open ? "240ms" : "0ms" }}
           className={`mt-4 space-y-4 border-t border-cream/15 px-2 pb-3 pt-4 transition-all duration-300 ease-out ${open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
         >
-          <Link
-            to="/contact"
+          <a
+            href="https://theeventoapp.com/@caribang/caribang"
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => setOpen(false)}
             className="island-tickets-mobile inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-cream px-5 py-3 text-ink transition active:scale-[0.98]"
           >
-            CONTACT
+            Get Tickets
             <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
-          </Link>
+          </a>
           <div className="flex justify-center">
             <SocialTooltip className="justify-center gap-3" items={socialItems} />
           </div>
